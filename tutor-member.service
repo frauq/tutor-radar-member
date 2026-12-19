@@ -1,0 +1,21 @@
+[Unit]
+Description=Tutor Radar - single tab
+After=network-online.target
+StartLimitIntervalSec=900
+StartLimitBurst=3
+
+[Service]
+Type=simple
+WorkingDirectory=%h/tutor-radar-member
+ExecStart=%h/tutor-radar-member/.venv/bin/python -B -u -X utf8 %h/tutor-radar-member/member_radar.py --run
+Restart=on-failure
+RestartSec=90
+RestartPreventExitStatus=2
+MemoryAccounting=yes
+MemoryHigh=1024M
+MemoryMax=1344M
+UMask=0077
+TimeoutStopSec=30
+
+[Install]
+WantedBy=default.target

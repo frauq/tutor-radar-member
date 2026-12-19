@@ -1,0 +1,7 @@
+member.env
+member-data/
+.venv/
+*.sqlite3*
+.radar-browser/
+__pycache__/
+.pytest_cache/
