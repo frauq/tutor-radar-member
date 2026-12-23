@@ -11,7 +11,7 @@ if not exist ".venv\installed-8ffbfb46a4" (
 )
 set "mode=%~1"
 if not defined mode set "mode=--start"
-for %%m in (--tg --tg-login --status --top --leads --discover) do if "%mode%"=="%%m" goto run
+for %%m in (--tg --tg-login --sites --daily --status --top --leads --discover) do if "%mode%"=="%%m" goto run
 if not exist ".venv\chromium-1.66.0" (
     ".venv\Scripts\python.exe" -m playwright install chromium || goto failure
     type nul > ".venv\chromium-1.66.0"

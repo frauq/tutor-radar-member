@@ -5,6 +5,42 @@ from classifier import decision
 from niches import Preferences, SUBJECTS
 
 
+@pytest.mark.parametrize("subject,text",[
+    ("math","Кто может взять меня на подготовку к ОГЭ по математике онлайн?"),
+    ("chem","Нужен человек, который сможет подготовить к ЕГЭ по химии онлайн."),
+    ("math","Нужен математик онлайн для подготовки к ЕГЭ."),
+    ("english","Хочу подтянуть английский онлайн с преподавателем, порекомендуйте кого-нибудь."),
+    ("math","Ищу репетитора для себя. Подготовка к экзамену по математике. Только онлайн."),
+    ("physics","Кто-нибудь занимается с хорошим репетитором по физике онлайн? Можно контакт?"),
+    ("english","Есть кто может заниматься с ребёнком английским по зуму 2 раза в неделю?"),
+    ("chem","Посоветуйте репетитора.\nПодготовка к ОГЭ по химии.\nЗанятия дистанционно."),
+])
+def test_short_student_posts(subject,text):
+    assert decision(text,profile=Preferences({subject}))=="lead"
+    assert decision(text,profile=Preferences(set(SUBJECTS)-{subject}))!="lead"
+    assert decision(text,profile=Preferences({subject},{"ge"}),country="ru")!="lead"
+
+@pytest.mark.parametrize("text",[
+    "Нужен репетитор по математике онлайн? Жду вас в личных сообщениях.",
+    "Нужен преподаватель по математике онлайн? Записывайся на пробный урок.",
+    "Кто занимается с репетитором по физике онлайн? Расскажите, сколько платите.",
+    "Нужен математик для решения задачи онлайн.",
+    "Математик онлайн для подготовки к ЕГЭ. Педагог с опытом. Пишите мне.",
+    "Хочу подтянуть английский онлайн самостоятельно. Нужна книга.",
+    "Нужен человек, который сдаст ЕГЭ по химии онлайн за меня.",
+    "Нужен человек, который поможет решить контрольную по химии онлайн.",
+    "Кто может взять меня на работу? Подготовка к ОГЭ по математике онлайн.",
+    "Кто может заниматься с ребёнком шахматами онлайн в нашей школе? Ищем в штат.",
+    "Кто может взять меня на подготовку к ОГЭ по математике? Только очно.",
+])
+def test_no_ad_or_homework_in_elliptical_requests(text):
+    assert decision(text,profile=Preferences(allow_unknown_format=True))!="lead"
+
+def test_do_not_carry_subject_from_adjoining_anecdote():
+    body="Нужен репетитор для сына, 9 класс. Подготовка к ЕГЭ по физике у нас уже есть. Онлайн."
+    assert decision(body,profile=Preferences({"physics"}))!="lead"
+
+
 REQUESTS = {
     "math": "Посоветуйте репа по профмату",
     "english": "Нужен репетитор по англу",
@@ -134,3 +170,33 @@ def test_subject_and_remote_in_different_requests():
     msg = "Кто подготовит к ОГЭ по физике онлайн? Ищу репа по профмату только очно."
     assert decision(msg, profile=Preferences({"physics"})) == "lead"
     assert decision(msg, profile=Preferences({"math"}, allow_unknown_format=True)) != "lead"
+
+
+@pytest.mark.parametrize("text", [
+    "Ищем преподавателя математики онлайн. Кого ищем: педагог со стажем, готовность работать 20 часов в неделю.",
+    "Нужен репетитор по математике для сотрудничества на постоянной основе за комиссию, онлайн.",
+    "Ищу репетитора по математике онлайн за небольшую комиссию.",
+    "Ищем учителя математики онлайн, требования к кандидату стандартные.",
+])
+def test_reject_paid_referrals_and_vacancy_templates(text):
+    assert decision(text,profile=Preferences({"math"})) in {"intermediary","vacancy"}
+
+
+@pytest.mark.parametrize("text,target,other", [
+    ("Ищу преподавателя гитары онлайн, который знает английский.", "music", "english"),
+    ("Посоветуйте учителя по алгебре на английском языке онлайн.", "math", "english"),
+    ("Нужен репетитор по физике со знанием французского онлайн.", "physics", "languages"),
+    ("Ищу преподавателя химии онлайн на русском.", "chem", "russian"),
+    ("Ищу репетитора по немец онлайн с нуля.", "languages", "russian"),
+    ("Кто посоветует преподавателя по арфе онлайн?", "music", "math"),
+    ("Нужен учитель по губной гармошке онлайн.", "music", "english"),
+])
+def test_match_lesson_subject_without_teachers_second_language(text,target,other):
+    assert decision(text, profile=Preferences({target}))=="lead"
+    assert decision(text, profile=Preferences({other}))!="lead"
+
+
+def test_two_requested_languages_are_not_medium_of_instruction():
+    for s in ("english","russian"):
+        assert decision("Ищу репетитора по английскому и русскому онлайн без комиссии.",profile=Preferences({s}))=="lead"
+    assert decision("Нужен репетитор на английский язык онлайн.",profile=Preferences({"english"}))=="lead"

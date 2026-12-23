@@ -62,7 +62,7 @@ def test_catalog_unique_only_groups(tmp_path,radar):
     assert len(groups)==1
     tg.configure(radar,groups)
     assert radar.counts["telegram"]==1 and radar.metadata["telegram:math_help"]["country"]=="ru"
-    assert len(setup_catalog(tmp_path,[dict(ROW,username=f"math_{i}") for i in range(120)]))==100
+    assert len(setup_catalog(tmp_path,[dict(ROW,username=f"math_{i}") for i in range(430)]))==400
 
 
 def test_interactive_login_only_explicit(tmp_path,client,radar):
@@ -133,6 +133,12 @@ def test_no_cross_chat_history_or_alias_reassignment(tmp_path,client,radar):
     client.get_entity.return_value=public_group(id=101)
     assert asyncio.run(tg.Reader(client,radar,groups).cycle())["error"]==1
     assert client.get_messages.await_count==2
+
+def test_catalog_title_switched_to_unrelated_topic(tmp_path,client,radar):
+    groups=setup_catalog(tmp_path)
+    client.get_entity.return_value=public_group(title="Муниципальные новости и события")
+    assert asyncio.run(tg.Reader(client,radar,groups).cycle())["error"]==1
+    client.get_messages.assert_not_awaited()
 
 
 def test_monitor_writes_report_and_disconnects(tmp_path,client,radar,monkeypatch):

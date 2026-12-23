@@ -28,8 +28,8 @@ SUBJECTS = {
     "social": ("Обществознание", r"обществознан\w*|обществу|(?<=по )общаге"),
     "geo": ("География", r"географ\w*"),
     "primary": ("Начальная школа", r"начальн\w* (?:школ\w*|класс\w*)|подготовк\w* к школе|первоклассни[кц]\w*"),
-    "languages": ("Другие иностранные языки", r"(?:немецк|французск|испанск|итальянск|турецк|сербск|польск|греческ|китайск|корейск|японск|арабск|португальск|узбекск|грузинск)\w*|delf|dalf"),
-    "music": ("Музыка и вокал", r"музык\w*|пианино|фортеп(?:иа|ья)но|гитар\w*|вокал\w*|сольфеджио|скрипк[аеуи]|флейт[аеуы]|виолончел[ьи]"),
+    "languages": ("Другие иностранные языки", r"(?:немецк|французск|испанск|итальянск|турецк|сербск|польск|греческ|китайск|корейск|японск|арабск|португальск|узбекск|грузинск)\w*|(?<=по )немец|delf|dalf"),
+    "music": ("Музыка и вокал", r"музык\w*|пианино|фортеп(?:иа|ья)но|гитар\w*|вокал\w*|сольфеджио|скрипк[аеуи]|флейт[аеуы]|виолончел[ьи]|арф[аеуы]|гармошк[аеуи]|саксофон\w*|ударны[мех] инструмент\w*|барабан\w*"),
     "speech": ("Логопедия", r"логопед\w*|дисграф\w*|дислекс\w*|постановк\w* звук\w*"),
     "chess": ("Шахматы", r"шахмат\w*"),
     "sat": ("SAT", r"sat"),
@@ -50,6 +50,11 @@ SUBJECT_PATTERNS = {key: re.compile(rf"\b(?:{pattern})\b")
                     for key, (_, pattern) in SUBJECTS.items()}
 RULES = json.loads(Path(__file__).with_name("rules.json").read_text(encoding="utf-8"))
 SUBJECT = re.compile(r"\b(?:" + "|".join(p for _, p in SUBJECTS.values()) + r")\b")
+_LANG = "(?:" + "|".join(SUBJECTS[k][1] for k in ("english","russian","languages")) + ")"
+# «Уроки математики на английском» не являются запросом на урок английского.
+INSTRUCTION_LANGUAGE = re.compile(
+    rf"\b(?:на(?=\s+(?:\w+ком|англ|рус)\b)|со? знанием|владеющ\w*|(?:котор\w+ |чтобы )?(?:знает|знал[аи]?|владеет|владел[аи]?))"
+    rf"\s+(?:хорошо |свободно )?{_LANG}\b(?: язык\w*)?")
 ASK = re.compile(RULES["запрос"] + r"|\b(?:кто|есть|посоветовать|посоветует|подскажет)\b")
 TEACHING = re.compile(RULES["специалист"] + r"|\b(?:урок|занят|позанима|подтян|подготов|помо[гж]|преподает)")
 NOT_ASK = re.compile(r"\b(?:сколько (?:стоит|берет)|есть ли на сайте|у меня есть|у нас есть знаком\w*)\b"
@@ -81,7 +86,7 @@ def inquiry_text(text):
         if ASK.search(remaining) and TEACHING.search(remaining):
             requested = {k for k, p in SUBJECT_PATTERNS.items() if p.search(remaining)}
             for i in closed:
-                if requested and not any(SUBJECT_PATTERNS[k].search(clauses[i]) for k in requested):
+                if not any(SUBJECT_PATTERNS[k].search(clauses[i]) for k in requested):
                     clauses[i] = ""
             return "".join(clauses)
     return text
@@ -98,6 +103,8 @@ BREAK = re.compile(
 SUBJECT_LINE = re.compile(
     r"(?:\d{1,2} кл(?:асс\w*)?[, ]+)?(?:(?:предмет\w*|дисциплин\w*)\s*[:—-]?\s*)?(?:по[ -])?#(?: язык\w*)?"
     r"(?:\s*(?:,|/|\bи\b|\bили\b)\s*(?:по[ -])?#(?: язык\w*)?)*")
+GOAL_LINE = re.compile(
+    r"(?:нужна |цель[ :—-]+)?подготовка к (?:[ео]гэ|впр|мцко|экзамену|дви|олимпиаде) по #(?: языку)?")
 INCIDENTAL = re.compile(
     r",\s*(?:а\s+)?(?:с\s+\w+\s+(?:все|уже)|в школе|сами |я |у нас |сын |дочь |"
     r"(?:по\s+)?\w+\s+(?:уже |не нужна|не нужен)|раньше |до этого )[^,]*")
@@ -106,6 +113,7 @@ INCIDENTAL = re.compile(
 def request_parts(text):
     """Привязываем предмет и формат к одной просьбе, в том числе в нескольких строках."""
     text = re.sub(r"\b(рус|доп|англ|яз|кл)\.(?=\s|занятия|яз)", r"\1 ", text)
+    text = INSTRUCTION_LANGUAGE.sub(" ",text)
     parts = []
     prefix = ""
     for raw in BREAK.split(text):
@@ -120,7 +128,9 @@ def request_parts(text):
             prefix = ""
         elif SUBJECT.search(part):
             label = SUBJECT.sub("#", part)
-            if parts and label.startswith("а по #"):
+            if parts and GOAL_LINE.fullmatch(label):
+                parts[-1]+=" "+part
+            elif parts and label.startswith("а по #"):
                 parts.append(part)
             elif SUBJECT_LINE.fullmatch(label):
                 if parts:

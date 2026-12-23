@@ -47,7 +47,8 @@ def catalog_rows(directory):
                 isinstance(s, str) and 1 <= len(s.strip()) <= 160
                 for s in [row.get("name"), row.get("invite_title", row.get("name")), *row.get("aliases", [])]):
             raise ValueError("Проверьте названия групп.")
-        if not re.fullmatch(r"https://[a-zA-Z0-9.-]+/[^\s]+", row.get("evidence", "")):
+        # Для отдельных олимпиад объявление и приглашение находятся на главной.
+        if not re.fullmatch(r"https://[a-zA-Z0-9.-]+/[^\s]*", row.get("evidence", "")):
             raise ValueError("Нужна ссылка на публикацию.")
         key = sha256(row["url"].encode()).hexdigest()[:16]
         if key in ids:

@@ -17,12 +17,28 @@
       "evidence": "https://t.me/chat_repetitori_help"
     },
     {
+      "username": "repetitorsonline",
+      "name": "РЕПЕТИТОРЫ ОНЛАЙН",
+      "country": null,
+      "topic": "tutoring",
+      "subjects": [],
+      "evidence": "https://t.me/repetitorsonline"
+    },
+    {
       "username": "xoy_repetitor",
       "name": "ХОУ Репетиторы - Онлайн чат.",
       "country": null,
       "topic": "tutoring",
       "subjects": [],
       "evidence": "https://t.me/xoy_repetitor"
+    },
+    {
+      "username": "offers_for_tutor",
+      "name": "ЗАЯВКИ ЯРЕПЕТИТОР",
+      "country": null,
+      "topic": "tutoring",
+      "subjects": [],
+      "evidence": "https://t.me/offers_for_tutor"
     },
     {
       "username": "tutorss_online",
@@ -186,12 +202,28 @@
       "evidence": "https://t.me/repetitori_surgut"
     },
     {
+      "username": "repetitor_student",
+      "name": "РЕПЕТИТОРЫ & СТУДЕНТЫ 📚",
+      "country": null,
+      "topic": "tutoring",
+      "subjects": [],
+      "evidence": "https://t.me/repetitor_student"
+    },
+    {
       "username": "repetitori_tumen",
       "name": "Репетиторы Тюмень. Онлайн чат. Группа.",
       "country": "ru",
       "topic": "tutoring",
       "subjects": [],
       "evidence": "https://t.me/repetitori_tumen"
+    },
+    {
+      "username": "online_prepod",
+      "name": "Онлайн репетиторы, уроки и курсы!",
+      "country": null,
+      "topic": "tutoring",
+      "subjects": [],
+      "evidence": "https://t.me/online_prepod"
     },
     {
       "username": "repetitori_sankt_peterburg",
@@ -202,6 +234,14 @@
       "evidence": "https://t.me/repetitori_sankt_peterburg"
     },
     {
+      "username": "repetitopy",
+      "name": "Ищу репетитора /Ищу учеников",
+      "country": null,
+      "topic": "tutoring",
+      "subjects": [],
+      "evidence": "https://t.me/repetitopy"
+    },
+    {
       "username": "repetitori_Niznii_Novgorod",
       "name": "Репетиторы Нижний Новгород. Онлайн Чат. Группа.",
       "country": "ru",
@@ -210,12 +250,28 @@
       "evidence": "https://t.me/repetitori_Niznii_Novgorod"
     },
     {
+      "username": "repetitory_tuva_kyzyl",
+      "name": "📚📚РЕПЕТИТОРЫ, КРУЖКИ, СЕКЦИИ КЫЗЫЛ ТЫВА",
+      "country": "ru",
+      "topic": "tutoring",
+      "subjects": [],
+      "evidence": "https://t.me/repetitory_tuva_kyzyl"
+    },
+    {
       "username": "repetitori_ekaterinburg",
       "name": "Репетиторы Екатеринбург. Чат. Группа.",
       "country": "ru",
       "topic": "tutoring",
       "subjects": [],
       "evidence": "https://t.me/repetitori_ekaterinburg"
+    },
+    {
+      "username": "zayavki_rep",
+      "name": "ЗАЯВКИ от УЧЕНИКОВ репетиторам/предложения с комиссией/бартер/обмен учениками/Belarus",
+      "country": null,
+      "topic": "tutoring",
+      "subjects": [],
+      "evidence": "https://t.me/zayavki_rep"
     },
     {
       "username": "repetitorhmao",
@@ -322,6 +378,14 @@
       "evidence": "https://t.me/repetitori_samara"
     },
     {
+      "username": "onlinerepetitors",
+      "name": "Онлайн репетитори. Для пошуку репетиторів та учнів",
+      "country": null,
+      "topic": "tutoring",
+      "subjects": [],
+      "evidence": "https://t.me/onlinerepetitors"
+    },
+    {
       "username": "repetitori_vladivostok",
       "name": "Репетиторы Владивосток. Онлайн чат.",
       "country": "ru",
@@ -338,12 +402,60 @@
       "evidence": "https://t.me/repetitori_kazan"
     },
     {
+      "username": "Repetitori_Murmansk",
+      "name": "Репетиторы Мурманск. Онлайн чат.",
+      "country": "ru",
+      "topic": "tutoring",
+      "subjects": [],
+      "evidence": "https://t.me/Repetitori_Murmansk"
+    },
+    {
+      "username": "repetitor_ufa",
+      "name": "Репетиторы Уфа. Онлайн чат. Группа.",
+      "country": "ru",
+      "topic": "tutoring",
+      "subjects": [],
+      "evidence": "https://t.me/repetitor_ufa"
+    },
+    {
+      "username": "repetitori_novii_urengoi",
+      "name": "Репетиторы Новый Уренгой. Чат. Группа.",
+      "country": "ru",
+      "topic": "tutoring",
+      "subjects": [],
+      "evidence": "https://t.me/repetitori_novii_urengoi"
+    },
+    {
+      "username": "repetitori_kolomna",
+      "name": "Репетиторы Коломна. Чат. Группа.",
+      "country": "ru",
+      "topic": "tutoring",
+      "subjects": [],
+      "evidence": "https://t.me/repetitori_kolomna"
+    },
+    {
+      "username": "repetitori_rostov",
+      "name": "Репетиторы Ростов-на-Дону. Онлайн чат. Группа.",
+      "country": "ru",
+      "topic": "tutoring",
+      "subjects": [],
+      "evidence": "https://t.me/repetitori_rostov"
+    },
+    {
       "username": "reperitorNovayaMos",
       "name": "Репетиторы/тренеры👩‍💻👨🏼‍🔬👩🏻‍🎨Новая Москва",
       "country": "ru",
       "topic": "tutoring",
       "subjects": [],
       "evidence": "https://t.me/reperitorNovayaMos"
+    },
+    {
+      "username": "tutorandstudent",
+      "name": "Репетиторы по всем предметам",
+      "country": null,
+      "topic": "tutoring",
+      "subjects": [],
+      "evidence": "https://t.me/tutorandstudent"
     },
     {
       "username": "repetitoriucheniki",
@@ -428,6 +540,548 @@
   ],
   "exam_groups": [
     {
+      "username": "danirmathh",
+      "name": "ЧАТ Данир на связи | МАТЕМАТИКА ОГЭ 2026",
+      "country": null,
+      "topic": "exam",
+      "subjects": [
+        "math"
+      ],
+      "evidence": "https://t.me/danirmathh"
+    },
+    {
+      "username": "AV_EGE_chat",
+      "name": "Уютный чат для физиков",
+      "country": null,
+      "topic": "exam",
+      "subjects": [
+        "physics"
+      ],
+      "evidence": "https://t.me/AV_EGE_chat"
+    },
+    {
+      "username": "trainer_ege",
+      "name": "ЕГЭ Тренажёр | Новая Школа 💙",
+      "country": "ru",
+      "topic": "exam",
+      "subjects": [],
+      "evidence": "https://t.me/trainer_ege"
+    },
+    {
+      "username": "digital_sat",
+      "name": "Digital SAT Подготовка/советы",
+      "country": null,
+      "topic": "exam",
+      "subjects": [
+        "sat"
+      ],
+      "evidence": "https://t.me/digital_sat"
+    },
+    {
+      "username": "english_club_moscow",
+      "name": "English Speaking Club (Moscow) - Английский разговорный клуб",
+      "country": null,
+      "topic": "exam",
+      "subjects": [
+        "english"
+      ],
+      "evidence": "https://t.me/english_club_moscow"
+    },
+    {
+      "username": "repspb",
+      "name": "Rep Chess чат | Питерские шахматы",
+      "country": "ru",
+      "topic": "exam",
+      "subjects": [
+        "chess"
+      ],
+      "evidence": "https://t.me/repspb"
+    },
+    {
+      "username": "ege100ballov_chat",
+      "name": "Реальный ЕГЭ 2026: ЕГЭ 100баллов",
+      "country": "ru",
+      "topic": "exam",
+      "subjects": [],
+      "evidence": "https://t.me/ege100ballov_chat"
+    },
+    {
+      "username": "interactive_math",
+      "name": "Інтерактивна математика",
+      "country": null,
+      "topic": "exam",
+      "subjects": [
+        "math"
+      ],
+      "evidence": "https://t.me/interactive_math"
+    },
+    {
+      "username": "olymp_mephi_chat",
+      "name": "Чат Олимпиады НИЯУ МИФИ",
+      "country": "ru",
+      "topic": "exam",
+      "subjects": [],
+      "evidence": "https://t.me/olymp_mephi_chat"
+    },
+    {
+      "username": "fpmi_future_chat",
+      "name": "Чат ФПМИ.Будущее | Математика",
+      "country": "ru",
+      "topic": "exam",
+      "subjects": [
+        "math"
+      ],
+      "evidence": "https://t.me/fpmi_future_chat"
+    },
+    {
+      "username": "ege_task38_chat",
+      "name": "ЕГЭгешечная: чат",
+      "country": null,
+      "topic": "exam",
+      "subjects": [
+        "english"
+      ],
+      "evidence": "https://t.me/ege_task38_chat"
+    },
+    {
+      "username": "math_shtilman",
+      "name": "Математика Штильмана",
+      "country": null,
+      "topic": "exam",
+      "subjects": [
+        "math"
+      ],
+      "evidence": "https://t.me/math_shtilman"
+    },
+    {
+      "username": "chessclubsochi",
+      "name": "Шахматы в Сочи♟️ Школа шахмат города Сочи \"White&chess\"",
+      "country": "ru",
+      "topic": "exam",
+      "subjects": [
+        "chess"
+      ],
+      "evidence": "https://t.me/chessclubsochi"
+    },
+    {
+      "username": "olymp_econ",
+      "name": "Чат подготовки к олимпиадам (Олимпиады по экономике, олимпиадная экономика)",
+      "country": null,
+      "topic": "exam",
+      "subjects": [],
+      "evidence": "https://t.me/olymp_econ"
+    },
+    {
+      "username": "chategeoge100ballov",
+      "name": "чатик ЕГЭ 100 баллов",
+      "country": "ru",
+      "topic": "exam",
+      "subjects": [],
+      "evidence": "https://t.me/chategeoge100ballov"
+    },
+    {
+      "username": "litumsch_chat",
+      "name": "Чат | Даша Королёва | Литература | ЕГЭ",
+      "country": "ru",
+      "topic": "exam",
+      "subjects": [
+        "literature"
+      ],
+      "evidence": "https://t.me/litumsch_chat"
+    },
+    {
+      "username": "flash_ege_chat",
+      "name": "Артем Флэш | информатика ЕГЭ чат",
+      "country": "ru",
+      "topic": "exam",
+      "subjects": [
+        "cs"
+      ],
+      "evidence": "https://t.me/flash_ege_chat"
+    },
+    {
+      "username": "chem_olimp_chat",
+      "name": "Химики-олимпиадники | Alles",
+      "country": null,
+      "topic": "exam",
+      "subjects": [
+        "chem"
+      ],
+      "evidence": "https://t.me/chem_olimp_chat"
+    },
+    {
+      "username": "han_ort_math",
+      "name": "Математика ОРТ",
+      "country": null,
+      "topic": "exam",
+      "subjects": [
+        "math",
+        "physics"
+      ],
+      "evidence": "https://t.me/han_ort_math"
+    },
+    {
+      "username": "brainflexchat",
+      "name": "Онлайн-школа BrainFlex. Подготовка к ЕГЭ",
+      "country": "ru",
+      "topic": "exam",
+      "subjects": [
+        "math",
+        "russian"
+      ],
+      "evidence": "https://t.me/brainflexchat"
+    },
+    {
+      "username": "ChatOgeSPB",
+      "name": "Чат ОГЭ СПБ 78 регион",
+      "country": "ru",
+      "topic": "exam",
+      "subjects": [],
+      "evidence": "https://t.me/ChatOgeSPB"
+    },
+    {
+      "username": "alenabiochat",
+      "name": "БиоЧат | Алена Май | Биология ЕГЭ | МайШкола",
+      "country": null,
+      "topic": "exam",
+      "subjects": [
+        "bio"
+      ],
+      "evidence": "https://t.me/alenabiochat"
+    },
+    {
+      "username": "egemathege",
+      "name": "ПОДГОТОВКА К ЕГЭ/ОГЭ ПО МАТЕМАТИКЕ",
+      "country": null,
+      "topic": "exam",
+      "subjects": [
+        "math"
+      ],
+      "evidence": "https://t.me/egemathege"
+    },
+    {
+      "username": "math_olimp_chat",
+      "name": "Математики-олимпиадники | Alles",
+      "country": null,
+      "topic": "exam",
+      "subjects": [
+        "math"
+      ],
+      "evidence": "https://t.me/math_olimp_chat"
+    },
+    {
+      "username": "tybchat",
+      "name": "TYB English Chat / Английский язык - чат",
+      "country": null,
+      "topic": "exam",
+      "subjects": [
+        "english"
+      ],
+      "evidence": "https://t.me/tybchat"
+    },
+    {
+      "username": "historyandcats_chat",
+      "name": "коты-историки огэ егэ / чат",
+      "country": null,
+      "topic": "exam",
+      "subjects": [
+        "history"
+      ],
+      "evidence": "https://t.me/historyandcats_chat"
+    },
+    {
+      "username": "chessinschools",
+      "name": "Шахматы в школах",
+      "country": null,
+      "topic": "exam",
+      "subjects": [
+        "chess"
+      ],
+      "evidence": "https://t.me/chessinschools"
+    },
+    {
+      "username": "kruzhok_association",
+      "name": "Национальная технологическая олимпиада и Кружковое движение",
+      "country": null,
+      "topic": "exam",
+      "subjects": [
+        "cs"
+      ],
+      "evidence": "https://t.me/kruzhok_association"
+    },
+    {
+      "username": "bio_olimp_chat",
+      "name": "Биологи-олимпиадники | Аллес",
+      "country": null,
+      "topic": "exam",
+      "subjects": [
+        "bio"
+      ],
+      "evidence": "https://t.me/bio_olimp_chat"
+    },
+    {
+      "username": "phys_olimp_chat",
+      "name": "Физики-олимпиадники | Alles",
+      "country": null,
+      "topic": "exam",
+      "subjects": [
+        "physics"
+      ],
+      "evidence": "https://t.me/phys_olimp_chat"
+    },
+    {
+      "username": "lingora_en",
+      "name": "Lingora Английский | учим вместе",
+      "country": null,
+      "topic": "exam",
+      "subjects": [
+        "english"
+      ],
+      "evidence": "https://t.me/lingora_en"
+    },
+    {
+      "username": "egehub_legend",
+      "name": "ЕГЭХАБЕРЫ | Чат школы | EGE hub",
+      "country": null,
+      "topic": "exam",
+      "subjects": [],
+      "evidence": "https://t.me/egehub_legend"
+    },
+    {
+      "username": "englishevn",
+      "name": "🗣️ English Speaking Club in Yerevan / Английский разговорный клуб в Ереване",
+      "country": null,
+      "topic": "exam",
+      "subjects": [
+        "english"
+      ],
+      "evidence": "https://t.me/englishevn"
+    },
+    {
+      "username": "webcaegechat",
+      "name": "Чатиус ботаем ЕГЭ webcaege.ru",
+      "country": "ru",
+      "topic": "exam",
+      "subjects": [],
+      "evidence": "https://t.me/webcaegechat"
+    },
+    {
+      "username": "ChatMathKZN",
+      "name": "Обсуждаем Математику в Казани",
+      "country": null,
+      "topic": "exam",
+      "subjects": [
+        "math"
+      ],
+      "evidence": "https://t.me/ChatMathKZN"
+    },
+    {
+      "username": "chem_ege_alles_chat",
+      "name": "Химики сдают ЕГЭ | Alles",
+      "country": null,
+      "topic": "exam",
+      "subjects": [
+        "chem"
+      ],
+      "evidence": "https://t.me/chem_ege_alles_chat"
+    },
+    {
+      "username": "FrEnglish_club",
+      "name": "fr ENGLISH speaking club 🇬🇧Английский клуб Адлер (Сочи)",
+      "country": null,
+      "topic": "exam",
+      "subjects": [
+        "english"
+      ],
+      "evidence": "https://t.me/FrEnglish_club"
+    },
+    {
+      "username": "chemege2023",
+      "name": "ЕГЭ 2027 | ХИМИЯ | ЧАТ",
+      "country": null,
+      "topic": "exam",
+      "subjects": [
+        "chem"
+      ],
+      "evidence": "https://t.me/chemege2023"
+    },
+    {
+      "username": "globalee_phys_chat",
+      "name": "Физика. Global_EE. Чат",
+      "country": null,
+      "topic": "exam",
+      "subjects": [
+        "physics"
+      ],
+      "evidence": "https://t.me/globalee_phys_chat"
+    },
+    {
+      "username": "EnglishBATUMI",
+      "name": "🔥 English speaking club BATUMI 🇬🇧 / Батуми английский",
+      "country": null,
+      "topic": "exam",
+      "subjects": [
+        "english"
+      ],
+      "evidence": "https://t.me/EnglishBATUMI"
+    },
+    {
+      "username": "fizika_community",
+      "name": "Физика - совместное решение задач",
+      "country": null,
+      "topic": "exam",
+      "subjects": [
+        "physics"
+      ],
+      "evidence": "https://t.me/fizika_community"
+    },
+    {
+      "username": "matematikareshy",
+      "name": "Математика Помощь Студентам.",
+      "country": null,
+      "topic": "exam",
+      "subjects": [
+        "math"
+      ],
+      "evidence": "https://t.me/matematikareshy"
+    },
+    {
+      "username": "khakaton",
+      "name": "Международный Хакатон по дисциплине «Химия и физика полимеров»",
+      "country": null,
+      "topic": "exam",
+      "subjects": [
+        "chem"
+      ],
+      "evidence": "https://t.me/khakaton"
+    },
+    {
+      "username": "physicss_chat",
+      "name": "Чат с физиками, бро",
+      "country": null,
+      "topic": "exam",
+      "subjects": [
+        "physics"
+      ],
+      "evidence": "https://t.me/physicss_chat"
+    },
+    {
+      "username": "ege_oge_english_anastasia",
+      "name": "ЕГЭ|ОГЭ АНГЛИЙСКИЙ с Анастасией Chat",
+      "country": null,
+      "topic": "exam",
+      "subjects": [
+        "english"
+      ],
+      "evidence": "https://t.me/ege_oge_english_anastasia"
+    },
+    {
+      "username": "vischa_matematika",
+      "name": "ВЫСШАЯ МАТЕМАТИКА ПОМОЩЬ РЕШЕНИЕ",
+      "country": null,
+      "topic": "exam",
+      "subjects": [
+        "math"
+      ],
+      "evidence": "https://t.me/vischa_matematika"
+    },
+    {
+      "username": "ege_discussion",
+      "name": "ЕГЭ и ОГЭ 2026",
+      "country": null,
+      "topic": "exam",
+      "subjects": [],
+      "evidence": "https://t.me/ege_discussion"
+    },
+    {
+      "username": "matemaks",
+      "name": "Математика и наставничество с Максимом Долговым",
+      "country": null,
+      "topic": "exam",
+      "subjects": [
+        "math"
+      ],
+      "evidence": "https://t.me/matemaks"
+    },
+    {
+      "username": "chess_vertical",
+      "name": "Школа шахмат ВЕРТИКАЛЬ",
+      "country": "ru",
+      "topic": "exam",
+      "subjects": [
+        "chess"
+      ],
+      "evidence": "https://t.me/chess_vertical"
+    },
+    {
+      "username": "chatmashianddimi",
+      "name": "чат Маши и Димы | егэ'26",
+      "country": null,
+      "topic": "exam",
+      "subjects": [],
+      "evidence": "https://t.me/chatmashianddimi"
+    },
+    {
+      "username": "tbilisi_math",
+      "name": "Математика в Тбилиси",
+      "country": "ge",
+      "topic": "exam",
+      "subjects": [
+        "math"
+      ],
+      "evidence": "https://t.me/tbilisi_math"
+    },
+    {
+      "username": "belpho_by",
+      "name": "Белорусские Физические Олимпиады",
+      "country": "by",
+      "topic": "exam",
+      "subjects": [
+        "physics"
+      ],
+      "evidence": "https://t.me/belpho_by"
+    },
+    {
+      "username": "JustScience_astronomy",
+      "name": "чат JustScience | Олимпиадная Астрономия",
+      "country": null,
+      "topic": "exam",
+      "subjects": [
+        "physics"
+      ],
+      "evidence": "https://t.me/JustScience_astronomy"
+    },
+    {
+      "username": "ege_inf2025",
+      "name": "ЕГЭ Информатика 2027 | Полный курс",
+      "country": null,
+      "topic": "exam",
+      "subjects": [
+        "cs"
+      ],
+      "evidence": "https://t.me/ege_inf2025"
+    },
+    {
+      "username": "bioctege",
+      "name": "Биология (ЦТ и ЕГЭ) 🍀",
+      "country": null,
+      "topic": "exam",
+      "subjects": [
+        "bio"
+      ],
+      "evidence": "https://t.me/bioctege"
+    },
+    {
+      "username": "repetitory_frantsuzkiy_yazyk",
+      "name": "Французский язык ( Репетиторы по французскому языку )",
+      "country": null,
+      "topic": "exam",
+      "subjects": [
+        "languages"
+      ],
+      "evidence": "https://t.me/repetitory_frantsuzkiy_yazyk"
+    },
+    {
       "username": "B2_C2_Deutsch",
       "name": "Немецкий язык В2 - С2",
       "country": null,
@@ -436,6 +1090,26 @@
         "languages"
       ],
       "evidence": "https://t.me/B2_C2_Deutsch"
+    },
+    {
+      "username": "ieltspracticeband9",
+      "name": "IELTS Practice Online | Global Community",
+      "country": null,
+      "topic": "exam",
+      "subjects": [
+        "english"
+      ],
+      "evidence": "https://t.me/ieltspracticeband9"
+    },
+    {
+      "username": "B2Prufungstraining",
+      "name": "B2 Deutsch Prüfungstraining",
+      "country": null,
+      "topic": "exam",
+      "subjects": [
+        "languages"
+      ],
+      "evidence": "https://t.me/B2Prufungstraining"
     },
     {
       "username": "a1_b1_deutsch",
@@ -448,6 +1122,66 @@
       "evidence": "https://t.me/a1_b1_deutsch"
     },
     {
+      "username": "karpovcourseschat",
+      "name": "karpov.courses: чат",
+      "country": null,
+      "topic": "exam",
+      "subjects": [
+        "cs"
+      ],
+      "evidence": "https://t.me/karpovcourseschat"
+    },
+    {
+      "username": "satelbekchat",
+      "name": "SAT chat",
+      "country": "uz",
+      "topic": "exam",
+      "subjects": [
+        "sat"
+      ],
+      "evidence": "https://t.me/satelbekchat"
+    },
+    {
+      "username": "grammatika_attestatsiyaaa_C1",
+      "name": "ИЗУЧАЕМ ГРАММАТИКУ И ГОТОВИМСЯ К АТТЕСТАЦИИ ❗️",
+      "country": null,
+      "topic": "exam",
+      "subjects": [
+        "russian"
+      ],
+      "evidence": "https://t.me/grammatika_attestatsiyaaa_C1"
+    },
+    {
+      "username": "B1Prufungstraining",
+      "name": "B1 Deutsch Prüfungstraining",
+      "country": null,
+      "topic": "exam",
+      "subjects": [
+        "languages"
+      ],
+      "evidence": "https://t.me/B1Prufungstraining"
+    },
+    {
+      "username": "ru_python_beginners",
+      "name": "Python beginners",
+      "country": null,
+      "topic": "exam",
+      "subjects": [
+        "cs"
+      ],
+      "evidence": "https://t.me/ru_python_beginners"
+    },
+    {
+      "username": "Rusovediuzb",
+      "name": "«Русоведы Узбекистана»",
+      "country": "uz",
+      "topic": "exam",
+      "subjects": [
+        "russian"
+      ],
+      "evidence": "https://t.me/Rusovediuzb"
+    },
+    {
       "username": "luchshiye_rusovedi",
       "name": "Лучшие русоведы️️",
       "country": null,
@@ -456,6 +1190,76 @@
         "russian"
       ],
       "evidence": "https://t.me/luchshiye_rusovedi"
+    },
+    {
+      "username": "pythonstepikchat",
+      "name": "🐍 Python Stepik Chat",
+      "country": null,
+      "topic": "exam",
+      "subjects": [
+        "cs"
+      ],
+      "evidence": "https://t.me/pythonstepikchat"
+    },
+    {
+      "username": "FrauHend",
+      "name": "Frau Hend 🇩🇪Von A1 bis B2 🇩🇪",
+      "country": null,
+      "topic": "exam",
+      "subjects": [
+        "languages"
+      ],
+      "evidence": "https://t.me/FrauHend"
+    },
+    {
+      "username": "Spoken_English_Learn_Group",
+      "name": "English Speaking Practice Group",
+      "country": null,
+      "topic": "exam",
+      "subjects": [
+        "english"
+      ],
+      "evidence": "https://t.me/Spoken_English_Learn_Group"
+    },
+    {
+      "username": "englishspeakingpracticeclub",
+      "name": "English Speaking Practice Club",
+      "country": null,
+      "topic": "exam",
+      "subjects": [
+        "english"
+      ],
+      "evidence": "https://t.me/englishspeakingpracticeclub"
+    },
+    {
+      "username": "japanbooks",
+      "name": "ЯПОНИЯ. БИБЛИОТЕКА. Японский Язык, История, Культура, Литература.",
+      "country": null,
+      "topic": "exam",
+      "subjects": [
+        "languages"
+      ],
+      "evidence": "https://t.me/japanbooks"
+    },
+    {
+      "username": "infbu_chat",
+      "name": "Информатик БУ – Тёплый ламповый чатик",
+      "country": null,
+      "topic": "exam",
+      "subjects": [
+        "cs"
+      ],
+      "evidence": "https://t.me/infbu_chat"
+    },
+    {
+      "username": "matolimp5",
+      "name": "matolimp про пocтупление в 5 класс",
+      "country": null,
+      "topic": "exam",
+      "subjects": [
+        "math"
+      ],
+      "evidence": "https://t.me/matolimp5"
     },
     {
       "username": "neofamily_chat",
@@ -500,22 +1304,304 @@
       "evidence": "https://t.me/matolimp_chat"
     },
     {
-      "username": "digital_sat",
-      "name": "Digital SAT Подготовка/советы",
+      "username": "learningrussian23",
+      "name": "Learn russian",
+      "country": null,
+      "topic": "exam",
+      "subjects": [
+        "russian"
+      ],
+      "evidence": "https://t.me/learningrussian23"
+    },
+    {
+      "username": "python_selfedu",
+      "name": "python_selfedu",
+      "country": null,
+      "topic": "exam",
+      "subjects": [
+        "cs"
+      ],
+      "evidence": "https://t.me/python_selfedu"
+    },
+    {
+      "username": "deutschegruppe2003",
+      "name": "Deutsche Gruppe",
+      "country": null,
+      "topic": "exam",
+      "subjects": [
+        "languages"
+      ],
+      "evidence": "https://t.me/deutschegruppe2003"
+    },
+    {
+      "username": "B2sprachniveau",
+      "name": "\"Goethe\" B2 Sprachniveau Vorbereitung",
+      "country": null,
+      "topic": "exam",
+      "subjects": [
+        "languages"
+      ],
+      "evidence": "https://t.me/B2sprachniveau"
+    },
+    {
+      "username": "attestatsiya_rus_tili",
+      "name": "Rus tili attestatsiya",
+      "country": "uz",
+      "topic": "exam",
+      "subjects": [
+        "russian"
+      ],
+      "evidence": "https://t.me/attestatsiya_rus_tili"
+    },
+    {
+      "username": "learnenglish_quickly",
+      "name": "Let's Learn English",
+      "country": null,
+      "topic": "exam",
+      "subjects": [
+        "english"
+      ],
+      "evidence": "https://t.me/learnenglish_quickly"
+    },
+    {
+      "username": "magnitalia_school",
+      "name": "Итальянский язык. Чат онлайн-школы Magnitalia",
+      "country": null,
+      "topic": "exam",
+      "subjects": [
+        "languages"
+      ],
+      "evidence": "https://t.me/magnitalia_school"
+    },
+    {
+      "username": "chatguitar1st2",
+      "name": "Гитаристы 🎸",
+      "country": null,
+      "topic": "exam",
+      "subjects": [
+        "music"
+      ],
+      "evidence": "https://t.me/chatguitar1st2"
+    },
+    {
+      "username": "IELTS_preparation_group1",
+      "name": "My IELTS preparation",
+      "country": null,
+      "topic": "exam",
+      "subjects": [
+        "english"
+      ],
+      "evidence": "https://t.me/IELTS_preparation_group1"
+    },
+    {
+      "username": "germanlanguagelearningad",
+      "name": "Deutsch Prüfung A1–C1 | Goethe Telc TestDaF,German pathways",
+      "country": null,
+      "topic": "exam",
+      "subjects": [
+        "languages"
+      ],
+      "evidence": "https://t.me/germanlanguagelearningad"
+    },
+    {
+      "username": "aiogram_stepik_course",
+      "name": "Телеграм-боты на AIOgram (курс на Stepik)",
+      "country": null,
+      "topic": "exam",
+      "subjects": [
+        "cs"
+      ],
+      "evidence": "https://t.me/aiogram_stepik_course"
+    },
+    {
+      "username": "jap_chat",
+      "name": "Learn Japanese",
+      "country": null,
+      "topic": "exam",
+      "subjects": [
+        "languages"
+      ],
+      "evidence": "https://t.me/jap_chat"
+    },
+    {
+      "username": "pymentor",
+      "name": "Python Ментор 🎄",
+      "country": null,
+      "topic": "exam",
+      "subjects": [
+        "cs"
+      ],
+      "evidence": "https://t.me/pymentor"
+    },
+    {
+      "username": "anokmc",
+      "name": "КМЦ, Фукса 11/6 (Казанский математический центр)",
+      "country": "ru",
+      "topic": "exam",
+      "subjects": [
+        "math"
+      ],
+      "evidence": "https://t.me/anokmc"
+    },
+    {
+      "username": "ielts_speakingpractice",
+      "name": "IELTS Speaking Practice Together",
+      "country": null,
+      "topic": "exam",
+      "subjects": [
+        "english"
+      ],
+      "evidence": "https://t.me/ielts_speakingpractice"
+    },
+    {
+      "username": "Satcollegeboard_official",
+      "name": "College Board",
       "country": null,
       "topic": "exam",
       "subjects": [
         "sat"
       ],
-      "evidence": "https://t.me/digital_sat"
+      "evidence": "https://t.me/Satcollegeboard_official"
     },
     {
-      "username": "ege100ballov_chat",
-      "name": "Реальный ЕГЭ 2026: ЕГЭ 100баллов",
-      "country": "ru",
+      "username": "ATTESTATSIYA_RU",
+      "name": "РУССКАЯ ГРАММАТИКА ОТ А до Я| АТТЕСТАЦИЯ",
+      "country": "uz",
       "topic": "exam",
-      "subjects": [],
-      "evidence": "https://t.me/ege100ballov_chat"
+      "subjects": [
+        "russian"
+      ],
+      "evidence": "https://t.me/ATTESTATSIYA_RU"
+    },
+    {
+      "username": "ieltsspeakingrooms",
+      "name": "LeapScholar Speaking Rooms | Discussion Group",
+      "country": null,
+      "topic": "exam",
+      "subjects": [
+        "english"
+      ],
+      "evidence": "https://t.me/ieltsspeakingrooms"
+    },
+    {
+      "username": "Almandiligrubu",
+      "name": "Konversation & Sprachpartner*in für Deutsch",
+      "country": null,
+      "topic": "exam",
+      "subjects": [
+        "languages"
+      ],
+      "evidence": "https://t.me/Almandiligrubu"
+    },
+    {
+      "username": "go_stepik",
+      "name": "Go на stepik",
+      "country": null,
+      "topic": "exam",
+      "subjects": [
+        "cs"
+      ],
+      "evidence": "https://t.me/go_stepik"
+    },
+    {
+      "username": "mathsgroup",
+      "name": "Mathematics",
+      "country": null,
+      "topic": "exam",
+      "subjects": [
+        "math"
+      ],
+      "evidence": "https://t.me/mathsgroup"
+    },
+    {
+      "username": "pythonedureka",
+      "name": "Python Edureka",
+      "country": null,
+      "topic": "exam",
+      "subjects": [
+        "cs"
+      ],
+      "evidence": "https://t.me/pythonedureka"
+    },
+    {
+      "username": "sat_files_discussion",
+      "name": "DSAT _Files_discussion",
+      "country": null,
+      "topic": "exam",
+      "subjects": [
+        "sat"
+      ],
+      "evidence": "https://t.me/sat_files_discussion"
+    },
+    {
+      "username": "biovseros",
+      "name": "Биологи-всеросники",
+      "country": null,
+      "topic": "exam",
+      "subjects": [
+        "bio"
+      ],
+      "evidence": "https://t.me/biovseros"
+    },
+    {
+      "username": "DeutschTestB1",
+      "name": "Prüfung Deutsch DTZ B1",
+      "country": null,
+      "topic": "exam",
+      "subjects": [
+        "languages"
+      ],
+      "evidence": "https://t.me/DeutschTestB1"
+    },
+    {
+      "username": "razvitie_co",
+      "name": "Курсы Л.Даниловой. Онлайн школа для детей и взрослых",
+      "country": null,
+      "topic": "exam",
+      "subjects": [
+        "primary"
+      ],
+      "evidence": "https://t.me/razvitie_co"
+    },
+    {
+      "username": "python_learners_group",
+      "name": "Python / Django Learners",
+      "country": null,
+      "topic": "exam",
+      "subjects": [
+        "cs"
+      ],
+      "evidence": "https://t.me/python_learners_group"
+    },
+    {
+      "username": "milliy_rus_uz",
+      "name": "ГОТОВИМСЯ \"МИЛЛИЙ СЕРТИФИКАТ\"ПО РУССКОМУ ЯЗЫКУ И ЛИТЕРАТУРЕ",
+      "country": "uz",
+      "topic": "exam",
+      "subjects": [
+        "russian"
+      ],
+      "evidence": "https://t.me/milliy_rus_uz"
+    },
+    {
+      "username": "SAT_exam_chat",
+      "name": "SAT exam",
+      "country": null,
+      "topic": "exam",
+      "subjects": [
+        "sat"
+      ],
+      "evidence": "https://t.me/SAT_exam_chat"
+    },
+    {
+      "username": "GreatMathematicians",
+      "name": "GREAT MATHEMATICIANS",
+      "country": null,
+      "topic": "exam",
+      "subjects": [
+        "math"
+      ],
+      "evidence": "https://t.me/GreatMathematicians"
     },
     {
       "username": "japanese2everyone",
@@ -528,32 +1614,44 @@
       "evidence": "https://t.me/japanese2everyone"
     },
     {
-      "username": "math_shtilman",
-      "name": "Математика Штильмана",
+      "username": "iloveenglishpractice",
+      "name": "I Love English",
       "country": null,
       "topic": "exam",
       "subjects": [
-        "math"
+        "english"
       ],
-      "evidence": "https://t.me/math_shtilman"
+      "evidence": "https://t.me/iloveenglishpractice"
     },
     {
-      "username": "chessclubsochi",
-      "name": "Шахматы в Сочи♟️ Школа шахмат города Сочи \"White&chess\"",
-      "country": "ru",
+      "username": "gatewaytorussia",
+      "name": "Learn Russian / GW2RU.com",
+      "country": null,
       "topic": "exam",
       "subjects": [
-        "chess"
+        "russian"
       ],
-      "evidence": "https://t.me/chessclubsochi"
+      "evidence": "https://t.me/gatewaytorussia"
     },
     {
-      "username": "chategeoge100ballov",
-      "name": "чатик ЕГЭ 100 баллов",
-      "country": "ru",
+      "username": "deutschmagich",
+      "name": "Ich mag Deutsch🇩🇪",
+      "country": null,
       "topic": "exam",
-      "subjects": [],
-      "evidence": "https://t.me/chategeoge100ballov"
+      "subjects": [
+        "languages"
+      ],
+      "evidence": "https://t.me/deutschmagich"
+    },
+    {
+      "username": "python_infege_chat",
+      "name": "Гении Python",
+      "country": null,
+      "topic": "exam",
+      "subjects": [
+        "cs"
+      ],
+      "evidence": "https://t.me/python_infege_chat"
     },
     {
       "username": "kegechat",
@@ -566,24 +1664,95 @@
       "evidence": "https://t.me/kegechat"
     },
     {
-      "username": "litumsch_chat",
-      "name": "Чат | Даша Королёва | Литература | ЕГЭ",
-      "country": "ru",
+      "username": "en_ru_exchange",
+      "name": "English/Russian language exchange",
+      "country": null,
       "topic": "exam",
       "subjects": [
-        "literature"
+        "russian",
+        "english"
       ],
-      "evidence": "https://t.me/litumsch_chat"
+      "evidence": "https://t.me/en_ru_exchange"
     },
     {
-      "username": "flash_ege_chat",
-      "name": "Артем Флэш | информатика ЕГЭ чат",
-      "country": "ru",
+      "username": "speaking_englishgroup",
+      "name": "English group/speaking club 🇺🇸 🇬🇧",
+      "country": null,
+      "topic": "exam",
+      "subjects": [
+        "english"
+      ],
+      "evidence": "https://t.me/speaking_englishgroup"
+    },
+    {
+      "username": "German_Galaxy_Speaking_Chat",
+      "name": "German Galaxy Speaking Chat",
+      "country": null,
+      "topic": "exam",
+      "subjects": [
+        "languages"
+      ],
+      "evidence": "https://t.me/German_Galaxy_Speaking_Chat"
+    },
+    {
+      "username": "ieltsspeakingpractice_group",
+      "name": "IELTS Speaking Practice Group",
+      "country": null,
+      "topic": "exam",
+      "subjects": [
+        "english"
+      ],
+      "evidence": "https://t.me/ieltsspeakingpractice_group"
+    },
+    {
+      "username": "fingerstyleclub",
+      "name": "Школа Фингерстайла - Чат",
+      "country": null,
+      "topic": "exam",
+      "subjects": [
+        "music"
+      ],
+      "evidence": "https://t.me/fingerstyleclub"
+    },
+    {
+      "username": "polish_language_chat",
+      "name": "Polish language chat Polski czat Польский чат",
+      "country": null,
+      "topic": "exam",
+      "subjects": [
+        "languages"
+      ],
+      "evidence": "https://t.me/polish_language_chat"
+    },
+    {
+      "username": "spanishlanguagelearners",
+      "name": "Spanish language learners",
+      "country": null,
+      "topic": "exam",
+      "subjects": [
+        "languages"
+      ],
+      "evidence": "https://t.me/spanishlanguagelearners"
+    },
+    {
+      "username": "PythonForBeginners",
+      "name": "Python for Beginners",
+      "country": null,
       "topic": "exam",
       "subjects": [
         "cs"
       ],
-      "evidence": "https://t.me/flash_ege_chat"
+      "evidence": "https://t.me/PythonForBeginners"
+    },
+    {
+      "username": "kursintensiv_chat",
+      "name": "Чат для общения на немецком языке (@kursintensiv)",
+      "country": null,
+      "topic": "exam",
+      "subjects": [
+        "languages"
+      ],
+      "evidence": "https://t.me/kursintensiv_chat"
     },
     {
       "username": "digitalsatkaz",
@@ -596,15 +1765,14 @@
       "evidence": "https://t.me/digitalsatkaz"
     },
     {
-      "username": "han_ort_math",
-      "name": "Математика ОРТ",
+      "username": "gmat_gre_group",
+      "name": "GMAT GRE SAT | Alijonov Sirojiddin",
       "country": null,
       "topic": "exam",
       "subjects": [
-        "math",
-        "physics"
+        "sat"
       ],
-      "evidence": "https://t.me/han_ort_math"
+      "evidence": "https://t.me/gmat_gre_group"
     },
     {
       "username": "biozhann",
@@ -617,6 +1785,16 @@
       "evidence": "https://t.me/biozhann"
     },
     {
+      "username": "ieltsspeakingpartner",
+      "name": "IELTS Speaking Partners | IELTS speaking group | IELTS preparation group | IELTS learning | IELTS speaking practice",
+      "country": null,
+      "topic": "exam",
+      "subjects": [
+        "english"
+      ],
+      "evidence": "https://t.me/ieltsspeakingpartner"
+    },
+    {
       "username": "mayurovalogo",
       "name": "Логопед Маюрова | Группа комментариев",
       "country": null,
@@ -625,6 +1803,36 @@
         "speech"
       ],
       "evidence": "https://t.me/mayurovalogo"
+    },
+    {
+      "username": "germanplaylists_chat",
+      "name": "Чат | Немецкий язык по плейлистам",
+      "country": null,
+      "topic": "exam",
+      "subjects": [
+        "languages"
+      ],
+      "evidence": "https://t.me/germanplaylists_chat"
+    },
+    {
+      "username": "Defektolog_logoped_jizzax",
+      "name": "✨✨ДЕФЕКТОЛОГ ✍️🗣️👅 ЛОГОПЕД - ЛОГО МАССАЖ - ЖИЗЗАХ✨🙏",
+      "country": null,
+      "topic": "exam",
+      "subjects": [
+        "speech"
+      ],
+      "evidence": "https://t.me/Defektolog_logoped_jizzax"
+    },
+    {
+      "username": "chatikhim",
+      "name": "Еще один чат по химии",
+      "country": null,
+      "topic": "exam",
+      "subjects": [
+        "chem"
+      ],
+      "evidence": "https://t.me/chatikhim"
     },
     {
       "username": "geoinschool",
@@ -637,15 +1845,54 @@
       "evidence": "https://t.me/geoinschool"
     },
     {
-      "username": "brainflexchat",
-      "name": "Онлайн-школа BrainFlex. Подготовка к ЕГЭ",
-      "country": "ru",
+      "username": "english_speaking_corner",
+      "name": "English Speaking Group",
+      "country": null,
       "topic": "exam",
       "subjects": [
-        "math",
-        "russian"
+        "english"
       ],
-      "evidence": "https://t.me/brainflexchat"
+      "evidence": "https://t.me/english_speaking_corner"
+    },
+    {
+      "username": "codeitupjava",
+      "name": "Core Java | Java for Beginners",
+      "country": null,
+      "topic": "exam",
+      "subjects": [
+        "cs"
+      ],
+      "evidence": "https://t.me/codeitupjava"
+    },
+    {
+      "username": "rupython",
+      "name": "rupython",
+      "country": null,
+      "topic": "exam",
+      "subjects": [
+        "cs"
+      ],
+      "evidence": "https://t.me/rupython"
+    },
+    {
+      "username": "python_academy_chat",
+      "name": "Python Academy – чат",
+      "country": null,
+      "topic": "exam",
+      "subjects": [
+        "cs"
+      ],
+      "evidence": "https://t.me/python_academy_chat"
+    },
+    {
+      "username": "Speaking_Club_Moscow",
+      "name": "Real Talk chat",
+      "country": null,
+      "topic": "exam",
+      "subjects": [
+        "english"
+      ],
+      "evidence": "https://t.me/Speaking_Club_Moscow"
     },
     {
       "username": "grammatikasnulya",
@@ -656,6 +1903,16 @@
         "russian"
       ],
       "evidence": "https://t.me/grammatikasnulya"
+    },
+    {
+      "username": "moscowturkishspeakingclub",
+      "name": "ARKADAŞ Moskova Türkçe konuşma kulübü",
+      "country": null,
+      "topic": "exam",
+      "subjects": [
+        "languages"
+      ],
+      "evidence": "https://t.me/moscowturkishspeakingclub"
     },
     {
       "username": "vba_chat",
@@ -686,14 +1943,24 @@
       "evidence": "https://t.me/stopointschat"
     },
     {
-      "username": "chessinschools",
-      "name": "Шахматы в школах",
+      "username": "MrEnglishCommunity",
+      "name": "Mr. English Community 🇺🇸",
       "country": null,
       "topic": "exam",
       "subjects": [
-        "chess"
+        "english"
       ],
-      "evidence": "https://t.me/chessinschools"
+      "evidence": "https://t.me/MrEnglishCommunity"
+    },
+    {
+      "username": "English_To_Canada_Chatroom",
+      "name": "IELTS speaking🗣️IELTS group🗣️IELTS practice",
+      "country": null,
+      "topic": "exam",
+      "subjects": [
+        "english"
+      ],
+      "evidence": "https://t.me/English_To_Canada_Chatroom"
     },
     {
       "username": "typ_math_chat",
@@ -706,6 +1973,36 @@
       "evidence": "https://t.me/typ_math_chat"
     },
     {
+      "username": "arabic_kalimat",
+      "name": "Арабский с Kalimat",
+      "country": null,
+      "topic": "exam",
+      "subjects": [
+        "languages"
+      ],
+      "evidence": "https://t.me/arabic_kalimat"
+    },
+    {
+      "username": "englishexamsEGEIELTS",
+      "name": "Study English🥰",
+      "country": null,
+      "topic": "exam",
+      "subjects": [
+        "english"
+      ],
+      "evidence": "https://t.me/englishexamsEGEIELTS"
+    },
+    {
+      "username": "lernwelt",
+      "name": "B2 Beruf DTB Prüfung 🇩🇪 A1, A2, B1, B2, C1, C2. Deutsch, German, Немецкий,Almanca, Niemiecki, Tedesco, Allemand, Alemán, ألمان",
+      "country": null,
+      "topic": "exam",
+      "subjects": [
+        "languages"
+      ],
+      "evidence": "https://t.me/lernwelt"
+    },
+    {
       "username": "akintsev_italian",
       "name": "Итальянский язык",
       "country": null,
@@ -716,6 +2013,76 @@
       "evidence": "https://t.me/akintsev_italian"
     },
     {
+      "username": "Sprachcafe_Deutsch",
+      "name": "Deutsch Café - Lernen & Sprechen",
+      "country": null,
+      "topic": "exam",
+      "subjects": [
+        "languages"
+      ],
+      "evidence": "https://t.me/Sprachcafe_Deutsch"
+    },
+    {
+      "username": "Speaking_IELTS_Ielts",
+      "name": "IELTS Speaking",
+      "country": null,
+      "topic": "exam",
+      "subjects": [
+        "english"
+      ],
+      "evidence": "https://t.me/Speaking_IELTS_Ielts"
+    },
+    {
+      "username": "ivritime",
+      "name": "Школа иврита \"Baliivrit\"",
+      "country": null,
+      "topic": "exam",
+      "subjects": [
+        "languages"
+      ],
+      "evidence": "https://t.me/ivritime"
+    },
+    {
+      "username": "delfdalfgroupe",
+      "name": "DELF/DALF/TCF",
+      "country": null,
+      "topic": "exam",
+      "subjects": [
+        "languages"
+      ],
+      "evidence": "https://t.me/delfdalfgroupe"
+    },
+    {
+      "username": "Tandem_Language",
+      "name": "Tandem_Language",
+      "country": null,
+      "topic": "exam",
+      "subjects": [
+        "languages"
+      ],
+      "evidence": "https://t.me/Tandem_Language"
+    },
+    {
+      "username": "Dsat_Exam",
+      "name": "SAT Mission: 1600",
+      "country": null,
+      "topic": "exam",
+      "subjects": [
+        "sat"
+      ],
+      "evidence": "https://t.me/Dsat_Exam"
+    },
+    {
+      "username": "ieltssamplesteam",
+      "name": "IELTS Samples discussion group",
+      "country": null,
+      "topic": "exam",
+      "subjects": [
+        "english"
+      ],
+      "evidence": "https://t.me/ieltssamplesteam"
+    },
+    {
       "username": "satprepare_chat",
       "name": "Готовимся к SAT/поступлению вместе !",
       "country": null,
@@ -724,6 +2091,26 @@
         "sat"
       ],
       "evidence": "https://t.me/satprepare_chat"
+    },
+    {
+      "username": "batumienglishclub",
+      "name": "English Speaking Club Batumi Grand Mall 4th floor Sunday at 12:00",
+      "country": "ge",
+      "topic": "exam",
+      "subjects": [
+        "english"
+      ],
+      "evidence": "https://t.me/batumienglishclub"
+    },
+    {
+      "username": "gre_ielts_toefl_pte_group",
+      "name": "Study Gre, Toefl, Ielts & Pte",
+      "country": null,
+      "topic": "exam",
+      "subjects": [
+        "english"
+      ],
+      "evidence": "https://t.me/gre_ielts_toefl_pte_group"
     },
     {
       "username": "csca_math_exam",
@@ -737,6 +2124,116 @@
       "evidence": "https://t.me/csca_math_exam"
     },
     {
+      "username": "xopy_chat",
+      "name": "XO_Python (чат)",
+      "country": null,
+      "topic": "exam",
+      "subjects": [
+        "cs"
+      ],
+      "evidence": "https://t.me/xopy_chat"
+    },
+    {
+      "username": "kaspersky_egechat",
+      "name": "from ege import sotka",
+      "country": null,
+      "topic": "exam",
+      "subjects": [
+        "cs"
+      ],
+      "evidence": "https://t.me/kaspersky_egechat"
+    },
+    {
+      "username": "ChatGitaristov",
+      "name": "Чат гитаристов🎸",
+      "country": null,
+      "topic": "exam",
+      "subjects": [
+        "music"
+      ],
+      "evidence": "https://t.me/ChatGitaristov"
+    },
+    {
+      "username": "learnrussian_korean",
+      "name": "러시아어🇷🇺&한국어🇰🇷 (language exchange)",
+      "country": null,
+      "topic": "exam",
+      "subjects": [
+        "languages"
+      ],
+      "evidence": "https://t.me/learnrussian_korean"
+    },
+    {
+      "username": "mrsamehdigitalsat",
+      "name": "Digital SAT - Mr. Sameh El-Sayed",
+      "country": null,
+      "topic": "exam",
+      "subjects": [
+        "sat"
+      ],
+      "evidence": "https://t.me/mrsamehdigitalsat"
+    },
+    {
+      "username": "idp_community",
+      "name": "IDP Community",
+      "country": null,
+      "topic": "exam",
+      "subjects": [
+        "english"
+      ],
+      "evidence": "https://t.me/idp_community"
+    },
+    {
+      "username": "speakingclubk",
+      "name": "Kate's English Speaking Club (Moscow)☀️",
+      "country": "ru",
+      "topic": "exam",
+      "subjects": [
+        "english"
+      ],
+      "evidence": "https://t.me/speakingclubk"
+    },
+    {
+      "username": "ieltswritingcorrections",
+      "name": "IELTS Writing Correction & Tips (Makkar speaking Final Version)",
+      "country": null,
+      "topic": "exam",
+      "subjects": [
+        "english"
+      ],
+      "evidence": "https://t.me/ieltswritingcorrections"
+    },
+    {
+      "username": "english_practice",
+      "name": "English Practice Group",
+      "country": null,
+      "topic": "exam",
+      "subjects": [
+        "english"
+      ],
+      "evidence": "https://t.me/english_practice"
+    },
+    {
+      "username": "physicstherapymy",
+      "name": "Physics Philomath",
+      "country": null,
+      "topic": "exam",
+      "subjects": [
+        "physics"
+      ],
+      "evidence": "https://t.me/physicstherapymy"
+    },
+    {
+      "username": "learnpythonforfun_chat",
+      "name": "Учим Питон (Чат)",
+      "country": null,
+      "topic": "exam",
+      "subjects": [
+        "cs"
+      ],
+      "evidence": "https://t.me/learnpythonforfun_chat"
+    },
+    {
       "username": "higher_math",
       "name": "higher.math",
       "country": null,
@@ -747,12 +2244,75 @@
       "evidence": "https://t.me/higher_math"
     },
     {
-      "username": "webcaegechat",
-      "name": "Чатиус ботаем ЕГЭ webcaege.ru",
+      "username": "profstudy_samarqand",
+      "name": "Учебный центр [Prof Study Sam]",
+      "country": "uz",
+      "topic": "exam",
+      "subjects": [
+        "russian",
+        "english"
+      ],
+      "evidence": "https://t.me/profstudy_samarqand"
+    },
+    {
+      "username": "englishspeakingclub2",
+      "name": "English Speaking Club",
+      "country": null,
+      "topic": "exam",
+      "subjects": [
+        "english"
+      ],
+      "evidence": "https://t.me/englishspeakingclub2"
+    },
+    {
+      "username": "learnrussian_group",
+      "name": "Learn Russian",
+      "country": null,
+      "topic": "exam",
+      "subjects": [
+        "russian"
+      ],
+      "evidence": "https://t.me/learnrussian_group"
+    },
+    {
+      "username": "IELTS_selfstudyinggroup",
+      "name": "IELTS self studying group😎",
+      "country": null,
+      "topic": "exam",
+      "subjects": [
+        "english"
+      ],
+      "evidence": "https://t.me/IELTS_selfstudyinggroup"
+    },
+    {
+      "username": "yaratamchess",
+      "name": "Yaratam Chess Club",
       "country": "ru",
       "topic": "exam",
-      "subjects": [],
-      "evidence": "https://t.me/webcaegechat"
+      "subjects": [
+        "chess"
+      ],
+      "evidence": "https://t.me/yaratamchess"
+    },
+    {
+      "username": "phys_chat",
+      "name": "Физический класс",
+      "country": null,
+      "topic": "exam",
+      "subjects": [
+        "physics"
+      ],
+      "evidence": "https://t.me/phys_chat"
+    },
+    {
+      "username": "olimp_physic",
+      "name": "ОЛФИЗ ЧАТ | ДЕЛЬТА",
+      "country": null,
+      "topic": "exam",
+      "subjects": [
+        "physics"
+      ],
+      "evidence": "https://t.me/olimp_physic"
     },
     {
       "username": "guitar_chat",
@@ -763,6 +2323,16 @@
         "music"
       ],
       "evidence": "https://t.me/guitar_chat"
+    },
+    {
+      "username": "idenglish_chat",
+      "name": "ID English Chat - English only",
+      "country": null,
+      "topic": "exam",
+      "subjects": [
+        "english"
+      ],
+      "evidence": "https://t.me/idenglish_chat"
     },
     {
       "username": "rustiliC1attestatsiya",
@@ -785,6 +2355,56 @@
       "evidence": "https://t.me/chatlogopedov"
     },
     {
+      "username": "C1_Sertifikat",
+      "name": "📚С1 Сертификат | Русский Язык 🇷🇺 👩‍🏫 👉",
+      "country": "uz",
+      "topic": "exam",
+      "subjects": [
+        "russian"
+      ],
+      "evidence": "https://t.me/C1_Sertifikat"
+    },
+    {
+      "username": "preparation_for_SATgroup",
+      "name": "SAT preparation community 📚",
+      "country": null,
+      "topic": "exam",
+      "subjects": [
+        "sat"
+      ],
+      "evidence": "https://t.me/preparation_for_SATgroup"
+    },
+    {
+      "username": "satprepros1",
+      "name": "SAT PrepPros chat",
+      "country": null,
+      "topic": "exam",
+      "subjects": [
+        "sat"
+      ],
+      "evidence": "https://t.me/satprepros1"
+    },
+    {
+      "username": "Gospeak_english",
+      "name": "РАЗГОВОРНЫЙ КЛУБ GO!ENGLISH",
+      "country": null,
+      "topic": "exam",
+      "subjects": [
+        "english"
+      ],
+      "evidence": "https://t.me/Gospeak_english"
+    },
+    {
+      "username": "deutschmit_lola",
+      "name": "🇩🇪Deutsch mit L_S🇺🇿",
+      "country": "uz",
+      "topic": "exam",
+      "subjects": [
+        "languages"
+      ],
+      "evidence": "https://t.me/deutschmit_lola"
+    },
+    {
       "username": "comput_math",
       "name": "comput.math",
       "country": null,
@@ -805,24 +2425,164 @@
       "evidence": "https://t.me/GUTAPA"
     },
     {
-      "username": "globalee_phys_chat",
-      "name": "Физика. Global_EE. Чат",
+      "username": "askhatmathchat",
+      "name": "Askhat.math chat",
       "country": null,
       "topic": "exam",
       "subjects": [
-        "physics"
+        "math"
       ],
-      "evidence": "https://t.me/globalee_phys_chat"
+      "evidence": "https://t.me/askhatmathchat"
     },
     {
-      "username": "fizika_community",
-      "name": "Физика - совместное решение задач",
+      "username": "fpmi_future_ai_chat",
+      "name": "Чат ФПМИ.Будущее | ИИ",
+      "country": "ru",
+      "topic": "exam",
+      "subjects": [
+        "cs"
+      ],
+      "evidence": "https://t.me/fpmi_future_ai_chat"
+    },
+    {
+      "username": "Mathematicians_Council",
+      "name": "Council of Mathematicians",
       "country": null,
       "topic": "exam",
       "subjects": [
-        "physics"
+        "math"
       ],
-      "evidence": "https://t.me/fizika_community"
+      "evidence": "https://t.me/Mathematicians_Council"
+    },
+    {
+      "username": "VocalAcademy_Chart",
+      "name": "Уроки вокала/VocalAcademy_Chart",
+      "country": null,
+      "topic": "exam",
+      "subjects": [
+        "music"
+      ],
+      "evidence": "https://t.me/VocalAcademy_Chart"
+    },
+    {
+      "username": "AceIELTSTogether",
+      "name": "Ace IELTS Together",
+      "country": null,
+      "topic": "exam",
+      "subjects": [
+        "english"
+      ],
+      "evidence": "https://t.me/AceIELTSTogether"
+    },
+    {
+      "username": "Mr_Wassim_Ibrahim_SAT",
+      "name": "Mr Wassim Ibrahim SAT",
+      "country": null,
+      "topic": "exam",
+      "subjects": [
+        "sat"
+      ],
+      "evidence": "https://t.me/Mr_Wassim_Ibrahim_SAT"
+    },
+    {
+      "username": "sat_prep_chat",
+      "name": "SAT chat",
+      "country": null,
+      "topic": "exam",
+      "subjects": [
+        "sat"
+      ],
+      "evidence": "https://t.me/sat_prep_chat"
+    },
+    {
+      "username": "toeflwithmrasadbek",
+      "name": "TOEFL Uzbekistan Chat Group",
+      "country": "uz",
+      "topic": "exam",
+      "subjects": [
+        "english"
+      ],
+      "evidence": "https://t.me/toeflwithmrasadbek"
+    },
+    {
+      "username": "guitarclubfan",
+      "name": "Guitar club",
+      "country": null,
+      "topic": "exam",
+      "subjects": [
+        "music"
+      ],
+      "evidence": "https://t.me/guitarclubfan"
+    },
+    {
+      "username": "infinity_education_sam",
+      "name": "Учебный центр \"Infinity\"",
+      "country": null,
+      "topic": "exam",
+      "subjects": [
+        "english"
+      ],
+      "evidence": "https://t.me/infinity_education_sam"
+    },
+    {
+      "username": "RussischDeutschSprachaustausch",
+      "name": "Russisch-Deutsch Sprachaustausch",
+      "country": null,
+      "topic": "exam",
+      "subjects": [
+        "languages"
+      ],
+      "evidence": "https://t.me/RussischDeutschSprachaustausch"
+    },
+    {
+      "username": "RepChessEducationChat",
+      "name": "Rep Chess Education / Чат",
+      "country": "ru",
+      "topic": "exam",
+      "subjects": [
+        "chess"
+      ],
+      "evidence": "https://t.me/RepChessEducationChat"
+    },
+    {
+      "username": "pld_beginners",
+      "name": "Устройство ЯП для начинающих",
+      "country": null,
+      "topic": "exam",
+      "subjects": [
+        "cs"
+      ],
+      "evidence": "https://t.me/pld_beginners"
+    },
+    {
+      "username": "mathsatgroup",
+      "name": "SAT MATH PREP GROUP",
+      "country": null,
+      "topic": "exam",
+      "subjects": [
+        "sat"
+      ],
+      "evidence": "https://t.me/mathsatgroup"
+    },
+    {
+      "username": "maththeraphymy",
+      "name": "Mathematics Philomath",
+      "country": null,
+      "topic": "exam",
+      "subjects": [
+        "math"
+      ],
+      "evidence": "https://t.me/maththeraphymy"
+    },
+    {
+      "username": "espanolove",
+      "name": "Испанский разговорный клуб | ДВФУ",
+      "country": null,
+      "topic": "exam",
+      "subjects": [
+        "languages"
+      ],
+      "evidence": "https://t.me/espanolove"
     },
     {
       "username": "solomaha_pro_students",
@@ -835,14 +2595,45 @@
       "evidence": "https://t.me/solomaha_pro_students"
     },
     {
-      "username": "physicss_chat",
-      "name": "Чат с физиками, бро",
+      "username": "Schritte_international_alle",
+      "name": "Schritte International Alle",
       "country": null,
       "topic": "exam",
       "subjects": [
-        "physics"
+        "languages"
       ],
-      "evidence": "https://t.me/physicss_chat"
+      "evidence": "https://t.me/Schritte_international_alle"
+    },
+    {
+      "username": "siriusfuture01",
+      "name": "Sirius Future | Развитие детей",
+      "country": null,
+      "topic": "exam",
+      "subjects": [
+        "primary"
+      ],
+      "evidence": "https://t.me/siriusfuture01"
+    },
+    {
+      "username": "toefl_preponline",
+      "name": "TOEFL Prep Online",
+      "country": null,
+      "topic": "exam",
+      "subjects": [
+        "english"
+      ],
+      "evidence": "https://t.me/toefl_preponline"
+    },
+    {
+      "username": "eigoru",
+      "name": "English\\Russian language exchange",
+      "country": null,
+      "topic": "exam",
+      "subjects": [
+        "russian",
+        "english"
+      ],
+      "evidence": "https://t.me/eigoru"
     },
     {
       "username": "starter_math",
@@ -855,6 +2646,16 @@
       "evidence": "https://t.me/starter_math"
     },
     {
+      "username": "solfpiano",
+      "name": "Чат solf_piano",
+      "country": null,
+      "topic": "exam",
+      "subjects": [
+        "music"
+      ],
+      "evidence": "https://t.me/solfpiano"
+    },
+    {
       "username": "ptnlab_chat",
       "name": "Python lab ЧАТ",
       "country": null,
@@ -863,6 +2664,28 @@
         "cs"
       ],
       "evidence": "https://t.me/ptnlab_chat"
+    },
+    {
+      "username": "EnglishClubTbilisi",
+      "name": "English Speaking Club Грузинских Приключений",
+      "country": "ge",
+      "topic": "exam",
+      "subjects": [
+        "english"
+      ],
+      "evidence": "https://t.me/EnglishClubTbilisi"
+    },
+    {
+      "username": "studiya_detstva",
+      "name": "СТУДИЯ ДЕТСТВА🌈",
+      "country": null,
+      "topic": "exam",
+      "subjects": [
+        "speech",
+        "music",
+        "chess"
+      ],
+      "evidence": "https://t.me/studiya_detstva"
     },
     {
       "username": "EngInPhrasesChat",
@@ -875,14 +2698,44 @@
       "evidence": "https://t.me/EngInPhrasesChat"
     },
     {
-      "username": "matemaks",
-      "name": "Математика и наставничество с Максимом Долговым",
+      "username": "abyteofpython",
+      "name": "🐍 Укус питона - Чат 🐍",
       "country": null,
       "topic": "exam",
       "subjects": [
-        "math"
+        "cs"
       ],
-      "evidence": "https://t.me/matemaks"
+      "evidence": "https://t.me/abyteofpython"
+    },
+    {
+      "username": "intellect_evn_chess",
+      "name": "Intellect EVN - Chess Club",
+      "country": "am",
+      "topic": "exam",
+      "subjects": [
+        "chess"
+      ],
+      "evidence": "https://t.me/intellect_evn_chess"
+    },
+    {
+      "username": "nuestro_chat",
+      "name": "Nuestro chat",
+      "country": null,
+      "topic": "exam",
+      "subjects": [
+        "languages"
+      ],
+      "evidence": "https://t.me/nuestro_chat"
+    },
+    {
+      "username": "ziyokor_ielts_chat",
+      "name": "ZIYOKOR IELTS CHAT",
+      "country": null,
+      "topic": "exam",
+      "subjects": [
+        "english"
+      ],
+      "evidence": "https://t.me/ziyokor_ielts_chat"
     },
     {
       "username": "biotg_chat",
@@ -893,6 +2746,36 @@
         "bio"
       ],
       "evidence": "https://t.me/biotg_chat"
+    },
+    {
+      "username": "ielts_speaking_club",
+      "name": "[CHAT] SPEAKING",
+      "country": null,
+      "topic": "exam",
+      "subjects": [
+        "english"
+      ],
+      "evidence": "https://t.me/ielts_speaking_club"
+    },
+    {
+      "username": "SAT_math_chat",
+      "name": "SAT math group",
+      "country": null,
+      "topic": "exam",
+      "subjects": [
+        "sat"
+      ],
+      "evidence": "https://t.me/SAT_math_chat"
+    },
+    {
+      "username": "guitar_experts",
+      "name": "гитарный чат",
+      "country": null,
+      "topic": "exam",
+      "subjects": [
+        "music"
+      ],
+      "evidence": "https://t.me/guitar_experts"
     },
     {
       "username": "rustili_test",
@@ -906,24 +2789,202 @@
       "evidence": "https://t.me/rustili_test"
     },
     {
-      "username": "tbilisi_math",
-      "name": "Математика в Тбилиси",
-      "country": "ge",
-      "topic": "exam",
-      "subjects": [
-        "math"
-      ],
-      "evidence": "https://t.me/tbilisi_math"
-    },
-    {
-      "username": "bioctege",
-      "name": "Биология (ЦТ и ЕГЭ) 🍀",
+      "username": "writing_group_ielts",
+      "name": "[CHAT] WRITING",
       "country": null,
       "topic": "exam",
       "subjects": [
-        "bio"
+        "english"
       ],
-      "evidence": "https://t.me/bioctege"
+      "evidence": "https://t.me/writing_group_ielts"
+    },
+    {
+      "username": "diegermankurs",
+      "name": "Die German Kurs",
+      "country": null,
+      "topic": "exam",
+      "subjects": [
+        "languages"
+      ],
+      "evidence": "https://t.me/diegermankurs"
+    },
+    {
+      "username": "codewayy",
+      "name": "CodeWay | IT school Chat",
+      "country": null,
+      "topic": "exam",
+      "subjects": [
+        "cs"
+      ],
+      "evidence": "https://t.me/codewayy"
+    },
+    {
+      "username": "Python_parsing_chat",
+      "name": "Happython_chat",
+      "country": null,
+      "topic": "exam",
+      "subjects": [
+        "cs"
+      ],
+      "evidence": "https://t.me/Python_parsing_chat"
+    },
+    {
+      "username": "englishinkazakhstan",
+      "name": "Almaty Practical English group",
+      "country": "kz",
+      "topic": "exam",
+      "subjects": [
+        "english"
+      ],
+      "evidence": "https://t.me/englishinkazakhstan"
+    },
+    {
+      "username": "umschoolkzchat",
+      "name": "Умскул | Чат",
+      "country": null,
+      "topic": "exam",
+      "subjects": [],
+      "evidence": "https://t.me/umschoolkzchat"
+    },
+    {
+      "username": "zen_english_chat",
+      "name": "Zen English",
+      "country": null,
+      "topic": "exam",
+      "subjects": [
+        "english"
+      ],
+      "evidence": "https://t.me/zen_english_chat"
+    },
+    {
+      "username": "chat_turkce",
+      "name": "Турецкий язык | Чат",
+      "country": null,
+      "topic": "exam",
+      "subjects": [
+        "languages"
+      ],
+      "evidence": "https://t.me/chat_turkce"
+    },
+    {
+      "username": "geografiya_ubt",
+      "name": "География ҰБТ",
+      "country": "kz",
+      "topic": "exam",
+      "subjects": [
+        "geo"
+      ],
+      "evidence": "https://t.me/geografiya_ubt"
+    },
+    {
+      "username": "it_english_spb",
+      "name": "IT English Speaking Club",
+      "country": null,
+      "topic": "exam",
+      "subjects": [
+        "english"
+      ],
+      "evidence": "https://t.me/it_english_spb"
+    },
+    {
+      "username": "english_learning_group",
+      "name": "English Learning Group",
+      "country": null,
+      "topic": "exam",
+      "subjects": [
+        "english"
+      ],
+      "evidence": "https://t.me/english_learning_group"
+    },
+    {
+      "username": "russian_english",
+      "name": "RU_ENG",
+      "country": null,
+      "topic": "exam",
+      "subjects": [
+        "russian"
+      ],
+      "evidence": "https://t.me/russian_english"
+    },
+    {
+      "username": "russkiyuzbekskiy",
+      "name": "Узбекский↔️Русский",
+      "country": null,
+      "topic": "exam",
+      "subjects": [
+        "russian"
+      ],
+      "evidence": "https://t.me/russkiyuzbekskiy"
+    },
+    {
+      "username": "russianspeakinglessons",
+      "name": "Russian Speaking Lessons",
+      "country": null,
+      "topic": "exam",
+      "subjects": [
+        "russian"
+      ],
+      "evidence": "https://t.me/russianspeakinglessons"
+    },
+    {
+      "username": "francais_chat",
+      "name": "Французский язык · Чат",
+      "country": null,
+      "topic": "exam",
+      "subjects": [
+        "languages"
+      ],
+      "evidence": "https://t.me/francais_chat"
+    },
+    {
+      "username": "drieltsspeak",
+      "name": "IELTS Speaking Partner",
+      "country": null,
+      "topic": "exam",
+      "subjects": [
+        "english"
+      ],
+      "evidence": "https://t.me/drieltsspeak"
+    },
+    {
+      "username": "RUDN_C1_Sertifikat",
+      "name": "РУССКИЙ ЯЗЫК 📚",
+      "country": null,
+      "topic": "exam",
+      "subjects": [
+        "russian"
+      ],
+      "evidence": "https://t.me/RUDN_C1_Sertifikat"
+    },
+    {
+      "username": "deutsch_fur_rus",
+      "name": "Deutsch lernen",
+      "country": null,
+      "topic": "exam",
+      "subjects": [
+        "languages"
+      ],
+      "evidence": "https://t.me/deutsch_fur_rus"
+    },
+    {
+      "username": "The_Russian_Language",
+      "name": "The Russian Language",
+      "country": null,
+      "topic": "exam",
+      "subjects": [
+        "russian"
+      ],
+      "evidence": "https://t.me/The_Russian_Language"
+    },
+    {
+      "username": "ruschani_urganish_guruhi",
+      "name": "Изучаем русский язык🇷🇺",
+      "country": null,
+      "topic": "exam",
+      "subjects": [
+        "russian"
+      ],
+      "evidence": "https://t.me/ruschani_urganish_guruhi"
     }
   ],
   "exchange_groups": [

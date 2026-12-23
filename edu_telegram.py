@@ -7,19 +7,20 @@ from pathlib import Path
 import re
 import time
 
-from telethon import TelegramClient, errors, types
+from telethon import TelegramClient, errors, types, functions, utils
 
 from activity import Activity
 from bot_api import ConfigError, normal
 from niches import COUNTRIES
 from social import Source, SocialMessage
-from source_policy import excluded_title
+from source_policy import excluded_title, normal_title, topic_for, stale_message
 from store import load_preferences
 
 USERNAME = re.compile(r"[a-zA-Z][a-zA-Z0-9_]{3,30}[a-zA-Z0-9]")
 AUTH_ERRORS = (errors.AuthKeyError, errors.UnauthorizedError)
 LOGIN_REQUIRED = "Войдите в рабочий профиль Telegram через --tg-login."
-MAX_GROUPS = 100
+MAX_GROUPS = 400
+DIALOG_BATCH = 40
 FIRST_PAGE = 20
 PAGE = 50
 
@@ -107,16 +108,17 @@ class _Group:
     platform: str = "telegram"
 
 
-def _verify(entity,username):
+def _verify(entity,username,expected=None):
     if (not isinstance(entity,types.Channel) or not entity.megagroup or entity.broadcast
             or entity.scam or entity.fake or not entity.title or excluded_title(entity.title)
-            or (entity.username or "").casefold() != username):
+            or (entity.username or "").casefold() != username
+            or (expected and normal_title(entity.title)!=normal_title(expected) and not topic_for(entity.title))):
         raise ValueError("Telegram не подтвердил открытую учебную группу.")
 
 
 def _source_message(item,username):
     author = getattr(item,"sender",None)
-    if (getattr(item,"out",False) or getattr(item,"post",False)
+    if (stale_message(item) or getattr(item,"out",False) or getattr(item,"post",False)
             or getattr(item,"via_bot_id",None) or getattr(item,"fwd_from",None)
             or not isinstance(author,types.User) or author.bot or author.is_self or author.deleted):
         return None
@@ -134,6 +136,7 @@ class Reader:
         self.radar = radar
         self.groups = groups
         self.cache = {}
+        self.cycle_no = 0
         self.activity = Activity(radar.db)
         self.labels = {r["username"]:_Group("telegram:"+r["username"],r["name"],r.get("country")) for r in groups}
         self.last_request = None
@@ -154,13 +157,43 @@ class Reader:
         row = self.radar.db.execute("SELECT position FROM source_offsets WHERE source=?",(key,)).fetchone()
         return int(row[0]) if row else None
 
+    async def _unchanged(self, rows):
+        """Пропускаем историю только при подтверждении текущего номера сообщения."""
+        if not callable(self.client) or self.cycle_no % 10 == 1:
+            return set()
+        peers = {}
+        now = time.monotonic()
+        for row in rows:
+            name = row["username"]
+            entity, expiry = self.cache.get(name,(None,0))
+            if expiry <= now or not getattr(entity,"access_hash",None):
+                continue
+            cursor = self._offset(self.labels[name].catalog_id)
+            if cursor and self._offset("tg-origin:"+name)==entity.id:
+                peers[entity.id] = (name, cursor, types.InputDialogPeer(utils.get_input_peer(entity)))
+        if not peers:
+            return set()
+        try:
+            result = await self._request(self.client,functions.messages.GetPeerDialogsRequest(
+                [p[2] for p in peers.values()]))
+        except AUTH_ERRORS:
+            raise ConfigError(LOGIN_REQUIRED) from None
+        except (errors.RPCError, OSError, ValueError):
+            return set()
+        unchanged=set()
+        for dialog in getattr(result,"dialogs",()):
+            item=peers.get(getattr(dialog.peer,"channel_id",None))
+            if item and dialog.top_message==item[1]:
+                unchanged.add(item[0])
+        return unchanged
+
     async def _read(self,username):
         entity,expiry = self.cache.get(username,(None,0))
+        label = self.labels[username]
         if time.monotonic() >= expiry:
             entity = await self._request(self.client.get_entity,username)
-            _verify(entity,username)
-            self.cache[username] = (entity,time.monotonic()+1800)
-        label = self.labels[username]
+            _verify(entity,username,label.name)
+            self.cache[username] = (entity,time.monotonic()+6*3600)
         key = label.catalog_id
         # Переназначенный username не должен переключить выдачу на чужой чат.
         pinned = self._offset("tg-origin:"+username)
@@ -175,7 +208,7 @@ class Reader:
         for item in sorted(batch,key=lambda m:m.id):
             current = getattr(item,"chat",None)
             if current is not None:
-                _verify(current,username)
+                _verify(current,username,label.name)
                 if current.id!=entity.id:
                     raise ValueError("Сообщение из другой группы.")
             if item.id<=newest:
@@ -186,21 +219,34 @@ class Reader:
                 messages.append(message)
         db = self.radar.db
         with db:
+            self.radar.mark_read("telegram")
             profile = load_preferences(db,self.radar.owner)
             if profile is not None and self.radar.scoped(source,username) is not None:
                 self.activity.observe(label,[m.text for m in messages],profile)
             for message in messages:
-                self.radar.put(source,message,username)
+                self.radar.put(source,message,username,initial=cursor is None)
             db.executemany("INSERT OR REPLACE INTO source_offsets(source,position) VALUES (?,?)",
                            [(key,str(newest)),("tg-origin:"+username,str(entity.id))])
         return len(messages)
 
     async def cycle(self):
         started = time.monotonic()
-        report = dict(bound=len(self.groups),read=0,empty=0,error=0,texts=0)
-        for row in self.groups:
+        self.radar.clean_local()
+        report = dict(bound=len(self.groups),read=0,empty=0,error=0,texts=0,unchanged=0)
+        self.cycle_no+=1
+        for i,row in enumerate(self.groups):
+            if i%DIALOG_BATCH==0:
+                unchanged=await self._unchanged(self.groups[i:i+DIALOG_BATCH])
+                if unchanged:
+                    with self.radar.db:
+                        self.radar.mark_read("telegram")
             username = row["username"]
             status = "telegram:"+username
+            if username in unchanged:
+                self.radar.status[status]="пусто"
+                report["empty"]+=1
+                report["unchanged"]+=1
+                continue
             try:
                 count = await self._read(username)
             except AUTH_ERRORS:
@@ -245,7 +291,7 @@ async def monitor(root,folder,settings,radar):
             tmp = Path(folder)/"tg-status.tmp"
             tmp.write_text(json.dumps(report,ensure_ascii=False),encoding="utf-8")
             tmp.replace(Path(folder)/"tg-status.json")
-            print(f"Telegram · групп {report['bound']}, с текстами {report['read']}, "
+            print(f"Telegram · групп {report['bound']}, доступно {report['read']+report['empty']}, с текстами {report['read']}, "
                   f"без новых текстов {report['empty']}, ошибок {report['error']}, "
                   f"текстов {report['texts']}, за {report['seconds']} с.",flush=True)
             await asyncio.sleep(pause)

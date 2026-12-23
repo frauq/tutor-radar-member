@@ -2,32 +2,1276 @@
   {
     "platform": "max",
     "name": "Репетитор на ВСЕ 100!",
+    "invite_title": "Репетитор на ВСЕ 100!",
     "url": "https://max.ru/join/DwSM21jC6cIFYGaJjNj4hAAD69Ioo-WhZYqERLtbnTQ",
     "evidence": "https://maxsurge.ru/catalog/collection/education",
     "topic": "tutoring",
     "country": null,
-    "note": "Принимают запросы на услуги преподавателей и предложения репетиторов.",
-    "subjects": []
+    "subjects": [],
+    "note": "Проверено публичное приглашение в чат MAX. Доступ к сообщениям проверяется при подключении рабочего аккаунта."
   },
   {
     "platform": "max",
     "name": "Репетиторы, ученики, заявки",
+    "invite_title": "Репетиторы, ученики, заявки",
     "url": "https://max.ru/join/fWqGHytRoS_Bt4JmWyqjdM9GL6eDsZDqdDVAVtbkG2Q",
     "evidence": "https://maxsurge.ru/catalog/collection/education",
     "topic": "tutoring",
     "country": null,
-    "note": "Встречаются публикации учащихся и преподавателей, в том числе объявления.",
-    "subjects": []
+    "subjects": [],
+    "note": "Проверено публичное приглашение в чат MAX. Доступ к сообщениям проверяется при подключении рабочего аккаунта."
   },
   {
     "platform": "max",
     "name": "Репетиторы Онлайн",
+    "invite_title": "Репетиторы Онлайн",
     "url": "https://max.ru/join/ubG_RcVaaty7L12FaozoZ4XLUmOUv_zo9d4C2EYCQA0",
     "evidence": "https://maxsurge.ru/catalog/collection/education",
     "topic": "tutoring",
     "country": null,
-    "note": "Поиск преподавателей школьных предметов и подготовки к экзаменам. Также допускаются предложения услуг.",
-    "subjects": []
+    "subjects": [],
+    "note": "Проверено публичное приглашение в чат MAX. Доступ к сообщениям проверяется при подключении рабочего аккаунта."
+  },
+  {
+    "platform": "max",
+    "name": "Репетиторы Сахалин",
+    "invite_title": "Репетиторы Сахалин",
+    "url": "https://max.ru/join/mfn4cosK2RJxux4af3UqBFRTV-9zTICVeCUSF80ZI78",
+    "evidence": "https://maxsurge.ru/catalog/collection/education",
+    "topic": "exchange",
+    "country": "ru",
+    "subjects": [],
+    "note": "Проверено публичное приглашение в чат MAX. Доступ к сообщениям проверяется при подключении рабочего аккаунта."
+  },
+  {
+    "platform": "max",
+    "name": "Репетиторы в Max",
+    "invite_title": "Репетитор",
+    "url": "https://max.ru/join/bKnSgM2TnSA670GI79fLuk3YLM9SShUBTIufWK0iRxY",
+    "evidence": "https://maxcatalog.vercel.app/c/chat-220bed8f8d",
+    "topic": "exchange",
+    "country": null,
+    "subjects": [],
+    "note": "Проверено публичное приглашение в чат MAX. Доступ к сообщениям проверяется при подключении рабочего аккаунта."
+  },
+  {
+    "platform": "max",
+    "name": "🌟🌟🌟ЛУЧШИЕ РЕПЕТИТОРЫ Москва и МО",
+    "invite_title": "🌟🌟🌟ЛУЧШИЕ РЕПЕТИТОРЫ Москва и МО",
+    "url": "https://max.ru/join/DU0NLjP3ET0siAZ6SY3HbXCi9pOsEclqEP2eFI-5kAI",
+    "evidence": "https://maxsurge.ru/catalog/198621-%D0%BB%D1%83%D1%87%D1%88%D0%B8%D0%B5-%D1%80%D0%B5%D0%BF%D0%B5%D1%82%D0%B8%D1%82%D0%BE%D1%80%D1%8B-%D0%BC%D0%BE%D1%81%D0%BA%D0%B2%D0%B0-%D0%B8-%D0%BC%D0%BE",
+    "topic": "tutoring",
+    "country": "ru",
+    "subjects": [],
+    "note": "Проверено публичное приглашение в чат MAX. Доступ к сообщениям проверяется при подключении рабочего аккаунта."
+  },
+  {
+    "platform": "max",
+    "name": "Чат найди репетитора | Учитель",
+    "invite_title": "Чат найди репетитора | Учитель",
+    "url": "https://max.ru/join/edLrd-X823yuV7_EIIhd8V4Rgncuhws4MTZ8M23yRcg",
+    "evidence": "https://max.datool.ru/en/channels/channel_repetitor_poisk/?period=all&sort=views",
+    "topic": "tutoring",
+    "country": null,
+    "subjects": [],
+    "note": "Проверено публичное приглашение в чат MAX. Доступ к сообщениям проверяется при подключении рабочего аккаунта."
+  },
+  {
+    "platform": "max",
+    "name": "Репетиторы | Ищу репетитора | Онлайн",
+    "invite_title": "Репетиторы | Ищу репетитора | Онлайн",
+    "url": "https://max.ru/join/BegrhaPYvpuJCGX3BtzthKnrN8_QhhJ0GFTyNrjsdxg",
+    "evidence": "https://maxsurge.ru/catalog/collection/education",
+    "topic": "tutoring",
+    "country": null,
+    "subjects": [],
+    "note": "Проверено публичное приглашение в чат MAX. Доступ к сообщениям проверяется при подключении рабочего аккаунта."
+  },
+  {
+    "platform": "max",
+    "name": "Ищу репетитора | Учителя",
+    "invite_title": "Ищу репетитора | Учителя",
+    "url": "https://max.ru/join/HT-spJfF4XTBy2MxSNIXQoEIKNXxA3YQ8D2kaAugdnA",
+    "evidence": "https://maxsurge.ru/catalog/collection/education",
+    "topic": "tutoring",
+    "country": null,
+    "subjects": [],
+    "note": "Проверено публичное приглашение в чат MAX. Доступ к сообщениям проверяется при подключении рабочего аккаунта."
+  },
+  {
+    "platform": "max",
+    "name": "Бухтояров Репетитор",
+    "invite_title": "Бухтояров Репетитор",
+    "url": "https://max.ru/join/ZU3PZBOJIxbn10FFgsU0uMXv-E-mrlVHVXJhZ_wgeYQ",
+    "evidence": "https://t.me/s/punsta/3336",
+    "topic": "tutoring",
+    "country": null,
+    "subjects": [],
+    "note": "Проверено публичное приглашение в чат MAX. Доступ к сообщениям проверяется при подключении рабочего аккаунта."
+  },
+  {
+    "platform": "max",
+    "name": "ЧАТ Когут Иван Тьютор | Kogut Ivan Tutoring",
+    "invite_title": "ЧАТ Когут Иван Тьютор | Kogut Ivan Tutoring",
+    "url": "https://max.ru/join/7P_A5WMqOlWg157wiNaDkaJifeFboGviseElQVj0ywQ",
+    "evidence": "https://max.ru/id667209638794_biz",
+    "topic": "tutoring",
+    "country": null,
+    "subjects": [],
+    "note": "Проверено публичное приглашение в чат MAX. Доступ к сообщениям проверяется при подключении рабочего аккаунта."
+  },
+  {
+    "platform": "max",
+    "name": "Онлайн-репетитор _Просто о сложном.",
+    "invite_title": "Онлайн-репетитор _Просто о сложном.",
+    "url": "https://max.ru/join/rC_hCQRR-Z9e0-6kN1HIPNUl-NzkRqWXDi0RF0N73gA",
+    "evidence": "https://telemetr.io/uz/channels/1938570202-gribanova_teacher16/posts",
+    "topic": "tutoring",
+    "country": null,
+    "subjects": [],
+    "note": "Проверено публичное приглашение в чат MAX. Доступ к сообщениям проверяется при подключении рабочего аккаунта."
+  },
+  {
+    "platform": "max",
+    "name": "Школково · математика ЕГЭ, чат с куратором",
+    "invite_title": "Обсуждение задач | Щелчок ЕГЭ 2026 по математике",
+    "url": "https://max.ru/join/AniI0CNrbffJ6CIpnmwIo5dZ5Oy6sJPUsrJoTXoMhpM",
+    "evidence": "https://natokhd.com/video/just-do-what-he-does-a-clear-guide-on-how-to-score-390-on-the-unified-state-exam-and-get-into-hse/eLrjNReh2eo",
+    "topic": "exam",
+    "country": "ru",
+    "subjects": [
+      "math"
+    ],
+    "note": "Проверено публичное приглашение в чат MAX. Доступ к сообщениям проверяется при подключении рабочего аккаунта."
+  },
+  {
+    "platform": "max",
+    "name": "Степень Развития · математика ОГЭ",
+    "invite_title": "Степень Развития",
+    "url": "https://max.ru/join/FN2cxhdR4P_bAPi3A0q5JPUWL5qsOAicdrofIComX1Y",
+    "evidence": "https://spontanno.space/onlayn/lectures/besplatnyy-vebinar-razbor-pervoy-chasti-oge-po-matematike-9-klass--2zfc7kge",
+    "topic": "exam",
+    "country": "ru",
+    "subjects": [
+      "math"
+    ],
+    "aliases": [
+      "Математика ОГЭ · группа учебного центра"
+    ],
+    "note": "Проверено публичное приглашение в чат MAX. Доступ к сообщениям проверяется при подключении рабочего аккаунта."
+  },
+  {
+    "platform": "max",
+    "name": "Математика ЕГЭ · краевая онлайн-школа",
+    "invite_title": "МАТЕМАТИКА 11/Б (учитель+класс)",
+    "url": "https://max.ru/join/xac8a5_iOvm9tisWY5KZuff2EKs0Mvvzp8-0vxnXxbY",
+    "evidence": "https://obr-khv.ru/news/education/46049-uchastnikam_ege-_zhelayushchim_povysit_testovyy_ball.html",
+    "topic": "exam",
+    "country": "ru",
+    "subjects": [
+      "math"
+    ],
+    "note": "Проверено публичное приглашение в чат MAX. Доступ к сообщениям проверяется при подключении рабочего аккаунта."
+  },
+  {
+    "platform": "max",
+    "name": "Геометрия База",
+    "invite_title": "Геометрия База",
+    "url": "https://max.ru/join/wvUDz4MBR6p7dMmOmT-EdvEGE4XCRDJhhf141KxgQbA",
+    "evidence": "https://www.maxframe.ru/channel-profile/72359330830931/",
+    "topic": "exam",
+    "country": null,
+    "subjects": [
+      "math"
+    ],
+    "note": "Проверено публичное приглашение в чат MAX. Доступ к сообщениям проверяется при подключении рабочего аккаунта."
+  },
+  {
+    "platform": "max",
+    "name": "ОГЭ по математике СТАРТ 12 октября | Предзапись на онлайн-курс 2027",
+    "invite_title": "ОГЭ по математике СТАРТ 12 октября | Предзапись на онлайн-курс 2027",
+    "url": "https://max.ru/join/ngLeer2dgvbUVeXbozUq2AVuls14YdwMXO0SViXCKGo",
+    "evidence": "https://t.me/s/matematika_suendikova/191",
+    "topic": "exam",
+    "country": null,
+    "subjects": [
+      "math"
+    ],
+    "note": "Проверено публичное приглашение в чат MAX. Доступ к сообщениям проверяется при подключении рабочего аккаунта."
+  },
+  {
+    "platform": "max",
+    "name": "Математика 8 класса · подготовка к ВПР",
+    "invite_title": "8 КЛАСС",
+    "url": "https://max.ru/join/hv722o7iMHGnAU1Dloy9WgY3j-t_uVtPWT9p1_atZ-0",
+    "evidence": "https://max.ru/channel_math_4",
+    "topic": "exam",
+    "country": null,
+    "subjects": [
+      "math"
+    ],
+    "note": "Проверено публичное приглашение в чат MAX. Доступ к сообщениям проверяется при подключении рабочего аккаунта."
+  },
+  {
+    "platform": "max",
+    "name": "Математика ЕГЭ ПРОФИЛЬ 2027",
+    "invite_title": "Математика ЕГЭ ПРОФИЛЬ 2027",
+    "url": "https://max.ru/join/1Hq-GFuJ4WACHD91WYZZxObES7li4NIp9Yit-sYwJFQ",
+    "evidence": "https://rutube.ru/video/2152cc9657d66462b91606a012147f46/",
+    "topic": "exam",
+    "country": null,
+    "subjects": [
+      "math"
+    ],
+    "note": "Проверено публичное приглашение в чат MAX. Доступ к сообщениям проверяется при подключении рабочего аккаунта."
+  },
+  {
+    "platform": "max",
+    "name": "Репетитор по математике онлайн",
+    "invite_title": "Репетитор по математике онлайн",
+    "url": "https://max.ru/join/9awZlZyFJ8hEtAo978gAcmGwrs3JaW1EvBPk7TXf-NY",
+    "evidence": "https://max-app.ru/groups/repetitor-po-matematike",
+    "topic": "exam",
+    "country": null,
+    "subjects": [
+      "math"
+    ],
+    "note": "Проверено публичное приглашение в чат MAX. Доступ к сообщениям проверяется при подключении рабочего аккаунта."
+  },
+  {
+    "platform": "max",
+    "name": "МРЦ «НООСФЕРУМ» | МАТЕМАТИКА",
+    "invite_title": "МРЦ «НООСФЕРУМ» | МАТЕМАТИКА",
+    "url": "https://max.ru/join/UaWwkBIrigTXGahiYfiXGbO6m0VD58eWXc1rCXWhOEk",
+    "evidence": "https://rutube.ru/video/064368b9395a424550fb38c3249eceab/",
+    "topic": "exam",
+    "country": "ru",
+    "subjects": [
+      "math"
+    ],
+    "note": "Проверено публичное приглашение в чат MAX. Доступ к сообщениям проверяется при подключении рабочего аккаунта."
+  },
+  {
+    "platform": "max",
+    "name": "ОГЭ по математике | Предзапись на онлайн-курс 2027",
+    "invite_title": "ОГЭ по математике | Предзапись на онлайн-курс 2027",
+    "url": "https://max.ru/join/U5d7-qdtWFrEYXiT6fPjcd3_jDYi6DxvtVhldzW5mig",
+    "evidence": "https://t.me/s/matematika_suendikova/178",
+    "topic": "exam",
+    "country": null,
+    "subjects": [
+      "math"
+    ],
+    "note": "Проверено публичное приглашение в чат MAX. Доступ к сообщениям проверяется при подключении рабочего аккаунта."
+  },
+  {
+    "platform": "max",
+    "name": "Школково · физика ЕГЭ, чат с куратором",
+    "invite_title": "Обсуждение задач | Щелчок ЕГЭ 2026 по физике",
+    "url": "https://max.ru/join/hrogz6r-SDkDFPs6pexSEheMkFcUMkMD_M02xSZkHZg",
+    "evidence": "https://rutube.ru/video/8c61f4fc54e7a4115b01b4daa3d3b184/",
+    "topic": "exam",
+    "country": "ru",
+    "subjects": [
+      "physics"
+    ],
+    "note": "Проверено публичное приглашение в чат MAX. Доступ к сообщениям проверяется при подключении рабочего аккаунта."
+  },
+  {
+    "platform": "max",
+    "name": "Физика ЕГЭ · краевая онлайн-школа",
+    "invite_title": "ФИЗИКА \"Учитель+класс\" (базовый уровень)",
+    "url": "https://max.ru/join/Trp6GvF5-ql1VHM-UQNAuDHHCTsOohs0D-QJTqPdoII",
+    "evidence": "https://obr-khv.ru/news/education/46049-uchastnikam_ege-_zhelayushchim_povysit_testovyy_ball.html",
+    "topic": "exam",
+    "country": "ru",
+    "subjects": [
+      "physics"
+    ],
+    "note": "Проверено публичное приглашение в чат MAX. Доступ к сообщениям проверяется при подключении рабочего аккаунта."
+  },
+  {
+    "platform": "max",
+    "name": "Школково · английский язык, чат с куратором",
+    "invite_title": "Щелчок 2026 Английский с Самирой",
+    "url": "https://max.ru/join/4XKIeeU4_hMQw_v_MqLCu-8O9gA1AwZauhNlX3wTkRs",
+    "evidence": "https://rutube.ru/video/ed2cb227b169499db2eade5fd254acae/",
+    "topic": "exam",
+    "country": "ru",
+    "subjects": [
+      "english"
+    ],
+    "note": "Проверено публичное приглашение в чат MAX. Доступ к сообщениям проверяется при подключении рабочего аккаунта."
+  },
+  {
+    "platform": "max",
+    "name": "ЕГЭ и ОГЭ по английскому с Дашей · чат",
+    "invite_title": "Чат канала ЕГЭ | ОГЭ по английскому с Дашей",
+    "url": "https://max.ru/join/5OSDbYeg7G1x6__gx1HHAQWPl6h1njOB3UvSZs-3iGM",
+    "evidence": "https://mega-stat.ru/c/channel_darya_titova_exams",
+    "topic": "exam",
+    "country": "ru",
+    "subjects": [
+      "english"
+    ],
+    "note": "Проверено публичное приглашение в чат MAX. Доступ к сообщениям проверяется при подключении рабочего аккаунта."
+  },
+  {
+    "platform": "max",
+    "name": "Английский +++",
+    "invite_title": "Английский +++",
+    "url": "https://max.ru/join/uquULop_xERRHRKdT62XbChe02aBhbUv9rIQPRudzoY",
+    "evidence": "https://t.me/s/family_class_ufo/1228",
+    "topic": "exam",
+    "country": null,
+    "subjects": [
+      "english"
+    ],
+    "note": "Проверено публичное приглашение в чат MAX. Доступ к сообщениям проверяется при подключении рабочего аккаунта."
+  },
+  {
+    "platform": "max",
+    "name": "Английский начальный",
+    "invite_title": "Английский начальный",
+    "url": "https://max.ru/join/qAO-cABdl1JtJQOv-WFQfFr5yg8G0vYrnpGN9KLJlKg",
+    "evidence": "https://telegram.me/s/vozrozhdeniye?before=1400",
+    "topic": "exam",
+    "country": null,
+    "subjects": [
+      "english"
+    ],
+    "note": "Проверено публичное приглашение в чат MAX. Доступ к сообщениям проверяется при подключении рабочего аккаунта."
+  },
+  {
+    "platform": "max",
+    "name": "🇬🇧 «Английский в деле»",
+    "invite_title": "🇬🇧 «Английский в деле»",
+    "url": "https://max.ru/join/tz0YxpiKMcYjeVH20QpCvi05ogFSRjkQguihWL9_i_Y",
+    "evidence": "https://t.me/s/job_talk/45",
+    "topic": "exam",
+    "country": null,
+    "subjects": [
+      "english"
+    ],
+    "note": "Проверено публичное приглашение в чат MAX. Доступ к сообщениям проверяется при подключении рабочего аккаунта."
+  },
+  {
+    "platform": "max",
+    "name": "Английский от А до Я",
+    "invite_title": "Английский от А до Я",
+    "url": "https://max.ru/join/WJItheflaKig5t3qr-Fc2vwD1OT1tsYUWAGHZzCduy4",
+    "evidence": "https://www.school276.spb.ru/index.php/sveden/struct/odod",
+    "topic": "exam",
+    "country": "ru",
+    "subjects": [
+      "english"
+    ],
+    "note": "Проверено публичное приглашение в чат MAX. Доступ к сообщениям проверяется при подключении рабочего аккаунта."
+  },
+  {
+    "platform": "max",
+    "name": "Английский для любознательных",
+    "invite_title": "Английский для любознательных",
+    "url": "https://max.ru/join/fg06Z7bPn0EZzXv0trSHcWVAYBUIGAlOVKs2DSlkpYw",
+    "evidence": "https://www.school276.spb.ru/index.php/sveden/struct/odod",
+    "topic": "exam",
+    "country": "ru",
+    "subjects": [
+      "english"
+    ],
+    "note": "Проверено публичное приглашение в чат MAX. Доступ к сообщениям проверяется при подключении рабочего аккаунта."
+  },
+  {
+    "platform": "max",
+    "name": "Английский язык, Выхино",
+    "invite_title": "Английский язык, Выхино",
+    "url": "https://max.ru/join/SmzKcNVp0B0k8KvtevQ1az7FBR8VmBmnPw3ZIX9KIRw",
+    "evidence": "https://telemetr.io/es/channels/1529973779-kanal_cmd_vikhino/posts?cursor=IBQ%3D",
+    "topic": "exam",
+    "country": "ru",
+    "subjects": [
+      "english"
+    ],
+    "note": "Проверено публичное приглашение в чат MAX. Доступ к сообщениям проверяется при подключении рабочего аккаунта."
+  },
+  {
+    "platform": "max",
+    "name": "Английский для детей · English Steps",
+    "invite_title": "English Steps🇬🇧",
+    "url": "https://max.ru/join/YpmMRKwscwToql66FgqfJTTrKUlsTlrA9BDTwOsHZeI",
+    "evidence": "https://tvgram.ru/chelny_online716/83577",
+    "topic": "exam",
+    "country": "ru",
+    "subjects": [
+      "english"
+    ],
+    "note": "Проверено публичное приглашение в чат MAX. Доступ к сообщениям проверяется при подключении рабочего аккаунта."
+  },
+  {
+    "platform": "max",
+    "name": "Занимательный английский 7-8 лет",
+    "invite_title": "Занимательный английский 7-8 лет",
+    "url": "https://max.ru/join/kunqvQ3ixB1TmHgRhgeX-_e9OTA-kQhJAFD1CTjS0zo",
+    "evidence": "https://www.school276.spb.ru/index.php/sveden/struct/odod",
+    "topic": "exam",
+    "country": "ru",
+    "subjects": [
+      "english"
+    ],
+    "note": "Проверено публичное приглашение в чат MAX. Доступ к сообщениям проверяется при подключении рабочего аккаунта."
+  },
+  {
+    "platform": "max",
+    "name": "ПТ 13.00 LFS АНГЛИЙСКИЙ БУТЫРСКАЯ",
+    "invite_title": "ПТ 13.00 LFS АНГЛИЙСКИЙ БУТЫРСКАЯ",
+    "url": "https://max.ru/join/bCRnPrcJB927pLUp6fo-918U2n78VN_gUolRiHpHXzQ",
+    "evidence": "https://maxopedia.ru/kanal/id7709912899_gos55/",
+    "topic": "exam",
+    "country": null,
+    "subjects": [
+      "english"
+    ],
+    "note": "Проверено публичное приглашение в чат MAX. Доступ к сообщениям проверяется при подключении рабочего аккаунта."
+  },
+  {
+    "platform": "max",
+    "name": "Английский язык с Хорхе · Пн и Ср 18:00",
+    "invite_title": "Пн-Ср 18:00-19:00 Л 4",
+    "url": "https://max.ru/join/SRj0nzoFsJH7Vx40kwFPBvTvbonhooOGknWGlNqsYxU",
+    "evidence": "https://tmaks.ru/c/max/channel_jorge_english",
+    "topic": "exam",
+    "country": null,
+    "subjects": [
+      "english"
+    ],
+    "note": "Проверено публичное приглашение в чат MAX. Доступ к сообщениям проверяется при подключении рабочего аккаунта."
+  },
+  {
+    "platform": "max",
+    "name": "Русский язык ЕГЭ · краевая онлайн-школа",
+    "invite_title": "(11) РЯ «Учитель+класс»",
+    "url": "https://max.ru/join/Fb_6qrLHpKeVrVtKZoyc6UxC3I3I5RHnz6dCko8Sqro",
+    "evidence": "https://obr-khv.ru/news/education/46049-uchastnikam_ege-_zhelayushchim_povysit_testovyy_ball.html",
+    "topic": "exam",
+    "country": "ru",
+    "subjects": [
+      "russian"
+    ],
+    "note": "Проверено публичное приглашение в чат MAX. Доступ к сообщениям проверяется при подключении рабочего аккаунта."
+  },
+  {
+    "platform": "max",
+    "name": "Биология ЕГЭ · краевая онлайн-школа",
+    "invite_title": "БИОЛОГИЯ \"Учитель+класс\" (базовый уровень)",
+    "url": "https://max.ru/join/ngLwhP0_Wjv8K0wzPP_Jc107mcNZpqXIhFF72WiG7lk",
+    "evidence": "https://obr-khv.ru/news/education/46049-uchastnikam_ege-_zhelayushchim_povysit_testovyy_ball.html",
+    "topic": "exam",
+    "country": "ru",
+    "subjects": [
+      "bio"
+    ],
+    "note": "Проверено публичное приглашение в чат MAX. Доступ к сообщениям проверяется при подключении рабочего аккаунта."
+  },
+  {
+    "platform": "max",
+    "name": "МРЦ «НООСФЕРУМ» | БИОЛОГИЯ",
+    "invite_title": "МРЦ «НООСФЕРУМ» | БИОЛОГИЯ",
+    "url": "https://max.ru/join/TbaFYvAZsd_cQzCPB3yOWn911Zi0LcidfjOzeoVi0Gs",
+    "evidence": "https://rutube.ru/video/bcc6875d51c4abd90e44587f470577e7/",
+    "topic": "exam",
+    "country": "ru",
+    "subjects": [
+      "bio"
+    ],
+    "note": "Проверено публичное приглашение в чат MAX. Доступ к сообщениям проверяется при подключении рабочего аккаунта."
+  },
+  {
+    "platform": "max",
+    "name": "Химия ЕГЭ · краевая онлайн-школа",
+    "invite_title": "ХИМИЯ \"Учитель+класс\" (базовый уровень)",
+    "url": "https://max.ru/join/e89HUeaDWzI84JPKodYc9Ma0lKeCIRioxLSwVQlT8XA",
+    "evidence": "https://obr-khv.ru/news/education/46049-uchastnikam_ege-_zhelayushchim_povysit_testovyy_ball.html",
+    "topic": "exam",
+    "country": "ru",
+    "subjects": [
+      "chem"
+    ],
+    "note": "Проверено публичное приглашение в чат MAX. Доступ к сообщениям проверяется при подключении рабочего аккаунта."
+  },
+  {
+    "platform": "max",
+    "name": "Щелчок 2026 химия",
+    "invite_title": "Щелчок 2026 химия",
+    "url": "https://max.ru/join/_pepzRXML4GzS2-nvQkxPjuDBIPictcAUKl9CrI3p70",
+    "evidence": "https://t.me/s/TatiashkaEGE/14581",
+    "topic": "exam",
+    "country": null,
+    "subjects": [
+      "chem"
+    ],
+    "note": "Проверено публичное приглашение в чат MAX. Доступ к сообщениям проверяется при подключении рабочего аккаунта."
+  },
+  {
+    "platform": "max",
+    "name": "Олимпиада по химии · Потомки Менделеева",
+    "invite_title": "Потомки Менделеева",
+    "url": "https://max.ru/join/4Ytjh6fbyBAuI0r3NzR_0DGmGGVi-BuBacDXp1kplKk",
+    "evidence": "https://malun.kpfu.ru/mendeleev",
+    "topic": "exam",
+    "country": "ru",
+    "subjects": [
+      "chem"
+    ],
+    "note": "Проверено публичное приглашение в чат MAX. Доступ к сообщениям проверяется при подключении рабочего аккаунта."
+  },
+  {
+    "platform": "max",
+    "name": "Точка Взлёта - ПОШ. Лига старт 5 класс",
+    "invite_title": "Точка Взлёта - ПОШ. Лига старт 5 класс",
+    "url": "https://max.ru/join/BYtNM1lSDHamLpWGaB9wtJibJflBWgs9RPi8j5JZDHY",
+    "evidence": "https://courses.olympmo.ru/guest/courses/121",
+    "topic": "exam",
+    "country": null,
+    "subjects": [],
+    "note": "Проверено публичное приглашение в чат MAX. Доступ к сообщениям проверяется при подключении рабочего аккаунта."
+  },
+  {
+    "platform": "max",
+    "name": "4-6 классы! Школьный этап ВсОШ 2026-27",
+    "invite_title": "4-6 классы! Школьный этап ВсОШ 2026-27",
+    "url": "https://max.ru/join/unow6WGGOyhdhcabuX3nsCB2TnQtInHXWTXrL_rjnVk",
+    "evidence": "https://novosti-zav.ru/articles/15365-startuet-skolnyi-etap-vserossiiskoi-olimpiady-skolnikov",
+    "topic": "exam",
+    "country": null,
+    "subjects": [],
+    "note": "Проверено публичное приглашение в чат MAX. Доступ к сообщениям проверяется при подключении рабочего аккаунта."
+  },
+  {
+    "platform": "max",
+    "name": "Знаю сам · олимпиады школьников",
+    "invite_title": "Знаю сам! ЧАТ",
+    "url": "https://max.ru/join/Wr4_TtXPmwG0vlB_hbqxsZE61dIY4UsnYAJ1HjrJIDE",
+    "evidence": "https://t.me/s/znausam",
+    "topic": "exam",
+    "country": null,
+    "subjects": [],
+    "note": "Проверено публичное приглашение в чат MAX. Доступ к сообщениям проверяется при подключении рабочего аккаунта."
+  },
+  {
+    "platform": "max",
+    "name": "Центр довузовской подготовки Марийского государственного университета",
+    "invite_title": "Центр довузовской подготовки Марийского государственного университета",
+    "url": "https://max.ru/join/LPe7sMUZ-0QP4I5_DXmJi3_FiwLX6U1_wCwD7B43gRg",
+    "evidence": "https://marsu.ru/news_events/university_news/index.php?ELEMENT_ID=109080",
+    "topic": "exam",
+    "country": "ru",
+    "subjects": [],
+    "note": "Проверено публичное приглашение в чат MAX. Доступ к сообщениям проверяется при подключении рабочего аккаунта."
+  },
+  {
+    "platform": "max",
+    "name": "7-11 классы! Школьный этап ВсОШ 2026-27",
+    "invite_title": "7-11 классы! Школьный этап ВсОШ 2026-27",
+    "url": "https://max.ru/join/InR6Rp-TFvgkGPjggQAel8aB7P9n2omKqOErL8wsNIk",
+    "evidence": "https://novosti-zav.ru/articles/15365-startuet-skolnyi-etap-vserossiiskoi-olimpiady-skolnikov",
+    "topic": "exam",
+    "country": "ru",
+    "subjects": [],
+    "note": "Проверено публичное приглашение в чат MAX. Доступ к сообщениям проверяется при подключении рабочего аккаунта."
+  },
+  {
+    "platform": "max",
+    "name": "Олимпиада школьников Агро",
+    "invite_title": "Олимпиада школьников Агро",
+    "url": "https://max.ru/join/Jpx5UeztCEjxKD8kthty8qr192uWeotz1I86lDalGHY",
+    "evidence": "https://www.kubsau.ru/science/olimpiada-agro/",
+    "topic": "exam",
+    "country": "ru",
+    "subjects": [],
+    "note": "Проверено публичное приглашение в чат MAX. Доступ к сообщениям проверяется при подключении рабочего аккаунта."
+  },
+  {
+    "platform": "max",
+    "name": "БРАЙТ",
+    "invite_title": "БРАЙТ",
+    "url": "https://max.ru/join/U99Lav0R0c4R_bmgaaVphJXzId6sc2Fp6FXbo3Nom6Q",
+    "evidence": "https://bright-ege.ru/Podgotovka/Podgotovka-k-OGE",
+    "topic": "exam",
+    "country": null,
+    "subjects": [],
+    "note": "Проверено публичное приглашение в чат MAX. Доступ к сообщениям проверяется при подключении рабочего аккаунта."
+  },
+  {
+    "platform": "max",
+    "name": "Олимпиада школьников «Учитель XXI века»",
+    "invite_title": "Олимпиада школьников «Учитель XXI века»",
+    "url": "https://max.ru/join/hg_tUn4xO1FyT7ooqghVdxCXLW74kE2QlBy6b20Ympc",
+    "evidence": "https://t.me/s/olimpxxi",
+    "topic": "exam",
+    "country": null,
+    "subjects": [],
+    "note": "Проверено публичное приглашение в чат MAX. Доступ к сообщениям проверяется при подключении рабочего аккаунта."
+  },
+  {
+    "platform": "max",
+    "name": "Конкурсы « Просветительский центр « Степень Развития»",
+    "invite_title": "Конкурсы « Просветительский центр « Степень Развития»",
+    "url": "https://max.ru/join/2sL8Eb7rk1WnUX953cTozFphC4hLL1CNTO1KdTpWkDI",
+    "evidence": "https://telemetr.io/en/channels/1355965705-school_of_geniuses",
+    "topic": "exam",
+    "country": null,
+    "subjects": [],
+    "note": "Проверено публичное приглашение в чат MAX. Доступ к сообщениям проверяется при подключении рабочего аккаунта."
+  },
+  {
+    "platform": "max",
+    "name": "ЮНИТ · занятия с педагогами-предметниками",
+    "invite_title": "Школа ЮНИТ",
+    "url": "https://max.ru/join/_2RcgctteWVctYvAIoTs6aX7J9d8jo3kUEJEJ1JHvv0",
+    "evidence": "https://t.me/s/family_class_ufo/1042",
+    "topic": "exam",
+    "country": null,
+    "subjects": [],
+    "note": "Проверено публичное приглашение в чат MAX. Доступ к сообщениям проверяется при подключении рабочего аккаунта."
+  },
+  {
+    "platform": "max",
+    "name": "ЮНИТ · робототехника для школьников",
+    "invite_title": "#Робототехника_ЮНИТ",
+    "url": "https://max.ru/join/SJ75AOZYOJSPugbwDKEgtpO0tHju1mWEIDIqJfFRukc",
+    "evidence": "https://t.me/s/family_class_ufo/1228",
+    "topic": "exam",
+    "country": null,
+    "subjects": [
+      "cs"
+    ],
+    "note": "Проверено публичное приглашение в чат MAX. Доступ к сообщениям проверяется при подключении рабочего аккаунта."
+  },
+  {
+    "platform": "max",
+    "name": "Обучение ИТ с нуля до устройства на работу на аналитика",
+    "invite_title": "Обучение ИТ с нуля до устройства на работу на аналитика",
+    "url": "https://max.ru/join/FKWG1VZw5L7RcOEYdUuN_Ypoy-5x77GF70kyBwhsEBE",
+    "evidence": "https://salda.ws/video/?id=ffb2ea42e642730eac8687ed4a0b64d8",
+    "topic": "exam",
+    "country": null,
+    "subjects": [
+      "cs"
+    ],
+    "note": "Проверено публичное приглашение в чат MAX. Доступ к сообщениям проверяется при подключении рабочего аккаунта."
+  },
+  {
+    "platform": "max",
+    "name": "5-6 класс. Олимпиада ТРИК",
+    "invite_title": "5-6 класс. Олимпиада ТРИК",
+    "url": "https://max.ru/join/vGB5_2d115g7v6abSiVgYjPMXXU58nPqf8QzGe6zKU0",
+    "evidence": "https://cdn.robofinist.ru/files/324415/filename/%D0%9E%D0%BB%D0%B8%D0%BC%D0%BF%D0%B8%D0%B0%D0%B4%D0%B0%20%D0%A2%D0%A0%D0%98%D0%9A.pdf#page=1",
+    "topic": "exam",
+    "country": null,
+    "subjects": [
+      "cs"
+    ],
+    "note": "Проверено публичное приглашение в чат MAX. Доступ к сообщениям проверяется при подключении рабочего аккаунта."
+  },
+  {
+    "platform": "max",
+    "name": "Код Кэмп · олимпиадное программирование",
+    "invite_title": "Код Кэмп 2026",
+    "url": "https://max.ru/join/4xlfzDnWbZGUamqAlJTf1gHOQPCPFDtf9oT2PWbTrYc",
+    "evidence": "https://telemetr.io/ru/channels/1152908295-oren_prog",
+    "topic": "exam",
+    "country": "ru",
+    "subjects": [
+      "cs"
+    ],
+    "note": "Проверено публичное приглашение в чат MAX. Доступ к сообщениям проверяется при подключении рабочего аккаунта."
+  },
+  {
+    "platform": "max",
+    "name": "Кружок «Основы программирования на языке С++»",
+    "invite_title": "Кружок «Основы программирования на языке С++»",
+    "url": "https://max.ru/join/UDgBw3lIRhKIpt16YncPY7FLQJ94ykbVe9rkANV_NHk",
+    "evidence": "https://nkpt.ucoz.club/news/kruzhok_osnovy_programmirovanija_na_jazyke_s/2025-10-15-249",
+    "topic": "exam",
+    "country": "ru",
+    "subjects": [
+      "cs"
+    ],
+    "note": "Проверено публичное приглашение в чат MAX. Доступ к сообщениям проверяется при подключении рабочего аккаунта."
+  },
+  {
+    "platform": "max",
+    "name": "Информатика ОГЭ · Разбор по Байтам",
+    "invite_title": "Разбор по Байтам",
+    "url": "https://max.ru/join/t-OEST_6-4CfP534TSc_rehfJKDtK_7h3s5GP9jQE1w",
+    "evidence": "https://rutube.ru/video/555226dc30739055c18b0a8ed56417b8/",
+    "topic": "exam",
+    "country": null,
+    "subjects": [
+      "cs"
+    ],
+    "note": "Проверено публичное приглашение в чат MAX. Доступ к сообщениям проверяется при подключении рабочего аккаунта."
+  },
+  {
+    "platform": "max",
+    "name": "Программирование роботов · WEDO",
+    "invite_title": "Вт 1862 WEDO Робошкола",
+    "url": "https://max.ru/join/6hVjv9Juyrhh2jGh0LL95TQswNWsHw35dyhqsP0e8bw",
+    "evidence": "https://t.me/s/school1862/16836",
+    "topic": "exam",
+    "country": "ru",
+    "subjects": [
+      "cs"
+    ],
+    "note": "Проверено публичное приглашение в чат MAX. Доступ к сообщениям проверяется при подключении рабочего аккаунта."
+  },
+  {
+    "platform": "max",
+    "name": "Мир роботов · робототехника для школьников",
+    "invite_title": "Мир роботов",
+    "url": "https://max.ru/join/d2kvF7X_m-f5bbJduUUeadH9HfHT6kV5t89lxFRxdiQ",
+    "evidence": "https://www.school276.spb.ru/index.php/sveden/struct/odod",
+    "topic": "exam",
+    "country": "ru",
+    "subjects": [
+      "cs"
+    ],
+    "note": "Проверено публичное приглашение в чат MAX. Доступ к сообщениям проверяется при подключении рабочего аккаунта."
+  },
+  {
+    "platform": "max",
+    "name": "МРЦ «НООСФЕРУМ» | ИНФОРМАТИКА",
+    "invite_title": "МРЦ «НООСФЕРУМ» | ИНФОРМАТИКА",
+    "url": "https://max.ru/join/Xe_FAn6_qg0dZTy2-W6aEpvTdnpFKXH7oj-BhEOn__Y",
+    "evidence": "https://rutube.ru/video/b2c4595bd2c9984f8234d1b04cf4bce8/",
+    "topic": "exam",
+    "country": "ru",
+    "subjects": [
+      "cs"
+    ],
+    "note": "Проверено публичное приглашение в чат MAX. Доступ к сообщениям проверяется при подключении рабочего аккаунта."
+  },
+  {
+    "platform": "max",
+    "name": "Кружок «Робототехника»",
+    "invite_title": "Кружок «Робототехника»",
+    "url": "https://max.ru/join/57r2UgdwDC3HwQO9gLln59AQuqq-kmmtekW55scvjKk",
+    "evidence": "https://nkpt.ucoz.club/news/kruzhok_robototekhnika/2025-10-15-248",
+    "topic": "exam",
+    "country": null,
+    "subjects": [
+      "cs"
+    ],
+    "note": "Проверено публичное приглашение в чат MAX. Доступ к сообщениям проверяется при подключении рабочего аккаунта."
+  },
+  {
+    "platform": "max",
+    "name": "Областная олимпиада по программированию 2026",
+    "invite_title": "Областная олимпиада по программированию 2026",
+    "url": "https://max.ru/join/gQYGHOg5pGnWOoYWX6pmvSmn0uLSvbtFTMUwQy2GxFU",
+    "evidence": "https://op.irkat.ru/",
+    "topic": "exam",
+    "country": null,
+    "subjects": [
+      "cs"
+    ],
+    "note": "Проверено публичное приглашение в чат MAX. Доступ к сообщениям проверяется при подключении рабочего аккаунта."
+  },
+  {
+    "platform": "max",
+    "name": "Вт 1862 Scratch",
+    "invite_title": "Вт 1862 Scratch",
+    "url": "https://max.ru/join/BeAAqjjrS9vsecamhlzRZL13bMCeD_LSKnJF1Yk_MTo",
+    "evidence": "https://t.me/s/school1862/16843",
+    "topic": "exam",
+    "country": null,
+    "subjects": [
+      "cs"
+    ],
+    "note": "Проверено публичное приглашение в чат MAX. Доступ к сообщениям проверяется при подключении рабочего аккаунта."
+  },
+  {
+    "platform": "max",
+    "name": "Си для начинающих - Stepik",
+    "invite_title": "Си для начинающих - Stepik",
+    "url": "https://max.ru/join/wwX9_Vvsv0nw6lzjr0M7MxvqSj0TqF6f7cCAnOFOuLA",
+    "evidence": "https://stepik.org/course/57680/promo",
+    "topic": "exam",
+    "country": null,
+    "subjects": [
+      "cs"
+    ],
+    "note": "Проверено публичное приглашение в чат MAX. Доступ к сообщениям проверяется при подключении рабочего аккаунта."
+  },
+  {
+    "platform": "max",
+    "name": "ЮНИТ · программирование и геймдизайн",
+    "invite_title": "ГеймДизайн в ЮНИТ",
+    "url": "https://max.ru/join/eDa90b-T-KulbdfXwb7lkOyoupJo_zAdqSu0ySzgxks",
+    "evidence": "https://t.me/s/family_class_ufo/1228",
+    "topic": "exam",
+    "country": null,
+    "subjects": [
+      "cs"
+    ],
+    "note": "Проверено публичное приглашение в чат MAX. Доступ к сообщениям проверяется при подключении рабочего аккаунта."
+  },
+  {
+    "platform": "max",
+    "name": "Первые шаги в мире ИИ, проектная деятельность",
+    "invite_title": "Первые шаги в мире ИИ, проектная деятельность",
+    "url": "https://max.ru/join/LfXJ_XB3eDTMvyyOtMdSDdk5bPB6dGCXcoOgyL9XH2I",
+    "evidence": "https://t.me/s/school_1253/11017",
+    "topic": "exam",
+    "country": null,
+    "subjects": [
+      "cs"
+    ],
+    "note": "Проверено публичное приглашение в чат MAX. Доступ к сообщениям проверяется при подключении рабочего аккаунта."
+  },
+  {
+    "platform": "max",
+    "name": "Шахматы · Лаборатория Chess Fight Night",
+    "invite_title": "Лаборатория Chess Fight Night",
+    "url": "https://max.ru/join/_f4XNL9eqsAxauexTf7MTIxFVRWGxl-MGsDAnDqL-5A",
+    "evidence": "https://t.me/s/chessfightnight?before=1834",
+    "topic": "exam",
+    "country": null,
+    "subjects": [
+      "chess"
+    ],
+    "note": "Проверено публичное приглашение в чат MAX. Доступ к сообщениям проверяется при подключении рабочего аккаунта."
+  },
+  {
+    "platform": "max",
+    "name": "Школа шахмат РОО «Нур»",
+    "invite_title": "Школа шахмат РОО «Нур»",
+    "url": "https://max.ru/join/Ji97UnGXQtyIc5jqL_P_JfDMv8PlHVYrpYAw4sTpKLc",
+    "evidence": "https://t.me/s/roonoorofficial?before=3682",
+    "topic": "exam",
+    "country": null,
+    "subjects": [
+      "chess"
+    ],
+    "note": "Проверено публичное приглашение в чат MAX. Доступ к сообщениям проверяется при подключении рабочего аккаунта."
+  },
+  {
+    "platform": "max",
+    "name": "Шахматная школа. Набор детей 2026/27",
+    "invite_title": "Шахматная школа. Набор детей 2026/27",
+    "url": "https://max.ru/join/lnzoWVewF6irJGIuWhzlXt4GRer3HvH-u5eLsXREgUI",
+    "evidence": "https://t.me/s/vrnchess/4365",
+    "topic": "exam",
+    "country": null,
+    "subjects": [
+      "chess"
+    ],
+    "note": "Проверено публичное приглашение в чат MAX. Доступ к сообщениям проверяется при подключении рабочего аккаунта."
+  },
+  {
+    "platform": "max",
+    "name": "Юный шахматист (7-9 лет)",
+    "invite_title": "Юный шахматист (7-9 лет)",
+    "url": "https://max.ru/join/WqNq9SvsOrCZ4uCKVFU83Nwb2SBzV68-tCbYgK9xnng",
+    "evidence": "https://www.school276.spb.ru/index.php/sveden/struct/odod",
+    "topic": "exam",
+    "country": "ru",
+    "subjects": [
+      "chess"
+    ],
+    "note": "Проверено публичное приглашение в чат MAX. Доступ к сообщениям проверяется при подключении рабочего аккаунта."
+  },
+  {
+    "platform": "max",
+    "name": "Подростки Китайский",
+    "invite_title": "Подростки Китайский",
+    "url": "https://max.ru/join/9lUBndh-5PBT0q82rJ7sglyK43lMU2Arx0dfW5QGykA",
+    "evidence": "https://max.datool.ru/channels/channel_repetitorpro/posts/117795409812787842/",
+    "topic": "exam",
+    "country": null,
+    "subjects": [
+      "languages"
+    ],
+    "note": "Проверено публичное приглашение в чат MAX. Доступ к сообщениям проверяется при подключении рабочего аккаунта."
+  },
+  {
+    "platform": "max",
+    "name": "Китайский диалог🇨🇳 Шахматория",
+    "invite_title": "Китайский диалог🇨🇳 Шахматория",
+    "url": "https://max.ru/join/lJUBO-yO6OtcLwFP4J-_ByGQAkGz09t_6T2dd9xhiZA",
+    "evidence": "https://telemetr.io/en/channels/1580019972-shahmatoria",
+    "topic": "exam",
+    "country": null,
+    "subjects": [
+      "languages"
+    ],
+    "note": "Проверено публичное приглашение в чат MAX. Доступ к сообщениям проверяется при подключении рабочего аккаунта."
+  },
+  {
+    "platform": "max",
+    "name": "Итальянский с«0»(Наталья)",
+    "invite_title": "Итальянский с«0»(Наталья)",
+    "url": "https://max.ru/join/nAk_grDlAWBboIeTZFx5aaLm-cuEjenOQXxfXNwD0pI",
+    "evidence": "https://www.tmaks.ru/c/max/id7713289765_biz",
+    "topic": "exam",
+    "country": null,
+    "subjects": [
+      "languages"
+    ],
+    "note": "Проверено публичное приглашение в чат MAX. Доступ к сообщениям проверяется при подключении рабочего аккаунта."
+  },
+  {
+    "platform": "max",
+    "name": "Китайский язык/языковой лагерь в Китае",
+    "invite_title": "Китайский язык/языковой лагерь в Китае",
+    "url": "https://max.ru/join/Joj8lJjfoaBcUDSZPvs5Lnubu1eqFVLHQan8hT8S85Q",
+    "evidence": "https://t.me/s/family_class_ufo/1228",
+    "topic": "exam",
+    "country": null,
+    "subjects": [
+      "languages"
+    ],
+    "note": "Проверено публичное приглашение в чат MAX. Доступ к сообщениям проверяется при подключении рабочего аккаунта."
+  },
+  {
+    "platform": "max",
+    "name": "Esperanto - Русский",
+    "invite_title": "Esperanto - Русский",
+    "url": "https://max.ru/join/a5CFrRCheXMZTnGhOxr_jVLrj9ziGfOXlNkInn03aiA",
+    "evidence": "https://maxsurge.ru/catalog/collection/education",
+    "topic": "exam",
+    "country": null,
+    "subjects": [
+      "languages"
+    ],
+    "note": "Проверено публичное приглашение в чат MAX. Доступ к сообщениям проверяется при подключении рабочего аккаунта."
+  },
+  {
+    "platform": "max",
+    "name": "Итальянский язык для начинающих (G-02450444)",
+    "invite_title": "Итальянский язык для начинающих (G-02450444)",
+    "url": "https://max.ru/join/GZC5qcspnVFYW2115O3L0ELr8czor70qdkAF8BR4cqY",
+    "evidence": "https://maxopedia.ru/kanal/id7709912899_gos111/",
+    "topic": "exam",
+    "country": "ru",
+    "subjects": [
+      "languages"
+    ],
+    "note": "Проверено публичное приглашение в чат MAX. Доступ к сообщениям проверяется при подключении рабочего аккаунта."
+  },
+  {
+    "platform": "max",
+    "name": "Немецкий язык для начинающих (G-02450442)",
+    "invite_title": "Немецкий язык для начинающих (G-02450442)",
+    "url": "https://max.ru/join/Ceu0rtm1geNqagl6QnaLg4FeSCCK6Rz775cbteO0B-I",
+    "evidence": "https://maxopedia.ru/kanal/id7709912899_gos111/",
+    "topic": "exam",
+    "country": "ru",
+    "subjects": [
+      "languages"
+    ],
+    "note": "Проверено публичное приглашение в чат MAX. Доступ к сообщениям проверяется при подключении рабочего аккаунта."
+  },
+  {
+    "platform": "max",
+    "name": "Испанский с нуля по средам, Выхино",
+    "invite_title": "Испанский с нуля по средам, Выхино",
+    "url": "https://max.ru/join/oKk1r0R-9PffnHzDprNNguQ3jwzr3CX_GFAglAj54VM",
+    "evidence": "https://telemetr.io/es/channels/1529973779-kanal_cmd_vikhino/posts?cursor=IBQ%3D",
+    "topic": "exam",
+    "country": "ru",
+    "subjects": [
+      "languages"
+    ],
+    "note": "Проверено публичное приглашение в чат MAX. Доступ к сообщениям проверяется при подключении рабочего аккаунта."
+  },
+  {
+    "platform": "max",
+    "name": "Французский язык для начинающих (G-02450433)",
+    "invite_title": "Французский язык для начинающих (G-02450433)",
+    "url": "https://max.ru/join/FYI66a_lz4Smsx4CG0tCGkQyE_HoSNBPcCcaldjuEVc",
+    "evidence": "https://maxopedia.ru/kanal/id7709912899_gos111/",
+    "topic": "exam",
+    "country": null,
+    "subjects": [
+      "languages"
+    ],
+    "note": "Проверено публичное приглашение в чат MAX. Доступ к сообщениям проверяется при подключении рабочего аккаунта."
+  },
+  {
+    "platform": "max",
+    "name": "Галина Николаевна - подготовка к школе.",
+    "invite_title": "Галина Николаевна - подготовка к школе.",
+    "url": "https://max.ru/join/64swV41FzJuK2d52fwlXALYK1HPbrJrJrs6-n-mHZ8Q",
+    "evidence": "https://telemetr.io/uz/channels/2163740577-podgotovka_k_shkole_v/posts?cursor=IBQ%3D",
+    "topic": "exam",
+    "country": null,
+    "subjects": [
+      "primary"
+    ],
+    "note": "Проверено публичное приглашение в чат MAX. Доступ к сообщениям проверяется при подключении рабочего аккаунта."
+  },
+  {
+    "platform": "max",
+    "name": "Нулевой класс/подготовка к школе",
+    "invite_title": "Нулевой класс/подготовка к школе",
+    "url": "https://max.ru/join/EPLesRqwUYx40sMuxQx1aacRW6g07EMkBUQqR15_BNA",
+    "evidence": "https://t.me/s/family_class_ufo/1228",
+    "topic": "exam",
+    "country": null,
+    "subjects": [
+      "primary"
+    ],
+    "note": "Проверено публичное приглашение в чат MAX. Доступ к сообщениям проверяется при подключении рабочего аккаунта."
+  },
+  {
+    "platform": "max",
+    "name": "Дошколята 2026-2027",
+    "invite_title": "Дошколята 2026-2027",
+    "url": "https://max.ru/join/DqPxM_8Blh0F-gVQRoa7p6n2Np3ee3dwQ1Nfy45Sr6U",
+    "evidence": "https://www.gimn10.ru/preparing/podgotovitelnye-kursy/",
+    "topic": "exam",
+    "country": "ru",
+    "subjects": [
+      "primary"
+    ],
+    "note": "Проверено публичное приглашение в чат MAX. Доступ к сообщениям проверяется при подключении рабочего аккаунта."
+  },
+  {
+    "platform": "max",
+    "name": "Подготовка к школе 5-6 лет 26-27год",
+    "invite_title": "Подготовка к школе 5-6 лет 26-27год",
+    "url": "https://max.ru/join/rff01XYyWYG_XVtT6ajjDuYp8ArImsF_sxHnpI9wXgE",
+    "evidence": "https://search-t.me/channel/kruzhoknvch",
+    "topic": "exam",
+    "country": "ru",
+    "subjects": [
+      "primary"
+    ],
+    "note": "Проверено публичное приглашение в чат MAX. Доступ к сообщениям проверяется при подключении рабочего аккаунта."
+  },
+  {
+    "platform": "max",
+    "name": "Подготовка к школе 6-7лет 26-27 уч год",
+    "invite_title": "Подготовка к школе 6-7лет 26-27 уч год",
+    "url": "https://max.ru/join/361k-OyEOH-jemDKhqtDpbZqjt23vNpLMXppa7sjRKo",
+    "evidence": "https://search-t.me/channel/kruzhoknvch",
+    "topic": "exam",
+    "country": "ru",
+    "subjects": [
+      "primary"
+    ],
+    "note": "Проверено публичное приглашение в чат MAX. Доступ к сообщениям проверяется при подключении рабочего аккаунта."
+  },
+  {
+    "platform": "max",
+    "name": "Специальный психолог, подготовка к школе.",
+    "invite_title": "Специальный психолог, подготовка к школе.",
+    "url": "https://max.ru/join/xF5tRRKQtsFJI-S2KQQGZaw3ws6dmIHbnAmXlbGa0T0",
+    "evidence": "https://xn--h1alffa9f.xn--80abbembcyvesfij3at4loa4ff.xn--p1ai/podgotovka-k-shkole-2704004",
+    "topic": "exam",
+    "country": null,
+    "subjects": [
+      "primary"
+    ],
+    "note": "Проверено публичное приглашение в чат MAX. Доступ к сообщениям проверяется при подключении рабочего аккаунта."
+  },
+  {
+    "platform": "max",
+    "name": "Школа будущего первоклассника",
+    "invite_title": "Школа будущего первоклассника",
+    "url": "https://max.ru/join/NttdNz6C6plIeaUQ8Pn6txSzBM65PjtSFupqmQs66QI",
+    "evidence": "https://xn--35--5cdnb3agc1blsa0aqq8s.xn--p1ai/",
+    "topic": "exam",
+    "country": "ru",
+    "subjects": [
+      "primary"
+    ],
+    "note": "Проверено публичное приглашение в чат MAX. Доступ к сообщениям проверяется при подключении рабочего аккаунта."
+  },
+  {
+    "platform": "max",
+    "name": "Школа раннего развития",
+    "invite_title": "Школа раннего развития",
+    "url": "https://max.ru/join/_A5IqQtwN0GTY7y7bo43Vld9mzyq1w4Frr-IWamBG4w",
+    "evidence": "https://m.edu.tatar.ru/vahit/eng18/main-news",
+    "topic": "exam",
+    "country": "ru",
+    "subjects": [
+      "primary"
+    ],
+    "note": "Проверено публичное приглашение в чат MAX. Доступ к сообщениям проверяется при подключении рабочего аккаунта."
+  },
+  {
+    "platform": "max",
+    "name": "Обучение письму · Страна красивых букв",
+    "invite_title": "Страна красивых букв",
+    "url": "https://max.ru/join/5ZfquH_eHDnOzZhgIV3lFj4hil6Jpv193GQNfQMlBTI",
+    "evidence": "https://www.school276.spb.ru/index.php/sveden/struct/odod",
+    "topic": "exam",
+    "country": "ru",
+    "subjects": [
+      "primary"
+    ],
+    "note": "Проверено публичное приглашение в чат MAX. Доступ к сообщениям проверяется при подключении рабочего аккаунта."
+  },
+  {
+    "platform": "max",
+    "name": "Всё про чтение · дополнительные занятия",
+    "invite_title": "Всё про чтение",
+    "url": "https://max.ru/join/Iz_pI9S9CA0ODOan8JjjEznnD6jh9Po6lRwBrtTczwo",
+    "evidence": "https://telemetr.io/en/channels/2685818297-dop_obr_atom314/posts",
+    "topic": "exam",
+    "country": null,
+    "subjects": [
+      "primary"
+    ],
+    "note": "Проверено публичное приглашение в чат MAX. Доступ к сообщениям проверяется при подключении рабочего аккаунта."
+  },
+  {
+    "platform": "max",
+    "name": "Каллиграфия",
+    "invite_title": "Каллиграфия",
+    "url": "https://max.ru/join/P685eqqT6x9SZfHo1L_0bBoDQ4AVonE3ae5nApxvxpA",
+    "evidence": "https://t.me/s/family_class_ufo/1228",
+    "topic": "exam",
+    "country": null,
+    "subjects": [
+      "primary"
+    ],
+    "note": "Проверено публичное приглашение в чат MAX. Доступ к сообщениям проверяется при подключении рабочего аккаунта."
+  },
+  {
+    "platform": "max",
+    "name": "Клуб Ступеньки · подготовка к школе",
+    "invite_title": "Клуб Ступеньки",
+    "url": "https://max.ru/join/veMLcRImkmHeFHx1OyJgvZdKSnELg8kjW-pfwHPK1zI",
+    "evidence": "https://telegram.me/s/kidsclubs_solntsevo?q=%23%D0%B0%D0%BD%D0%B3%D0%BB%D0%B8%D0%B9%D1%81%D0%BA%D0%B8%D0%B9",
+    "topic": "exam",
+    "country": null,
+    "subjects": [
+      "primary"
+    ],
+    "note": "Проверено публичное приглашение в чат MAX. Доступ к сообщениям проверяется при подключении рабочего аккаунта."
+  },
+  {
+    "platform": "max",
+    "name": "Нина Смолякова учитель-логопед",
+    "invite_title": "Нина Смолякова учитель-логопед",
+    "url": "https://max.ru/join/ZYLdXH9xeLXn16el4nQRaOqOxQehNRpv2h8QBOCUTrE",
+    "evidence": "https://telemetr.io/en/channels/1711975771-deti_videokurs",
+    "topic": "exam",
+    "country": null,
+    "subjects": [
+      "speech"
+    ],
+    "note": "Проверено публичное приглашение в чат MAX. Доступ к сообщениям проверяется при подключении рабочего аккаунта."
+  },
+  {
+    "platform": "max",
+    "name": "Логопед PRO: чтение и письмо",
+    "invite_title": "Логопед PRO: чтение и письмо",
+    "url": "https://max.ru/join/xCngfNOEvbHM8jFXNm68EuN1tXC37MFzJGK-LeSAkPw",
+    "evidence": "https://telemetr.io/en/channels/1711975771-deti_videokurs",
+    "topic": "exam",
+    "country": null,
+    "subjects": [
+      "speech"
+    ],
+    "note": "Проверено публичное приглашение в чат MAX. Доступ к сообщениям проверяется при подключении рабочего аккаунта."
+  },
+  {
+    "platform": "max",
+    "name": "Занятия с логопедом · Logomasha",
+    "invite_title": "Logomasha.spb✨",
+    "url": "https://max.ru/join/VRaW3Vrd9SFl_CNYdk8jBcxGh6h_LikyNsvxAbufZmg",
+    "evidence": "https://telemetr.io/ru/channels/2326158371",
+    "topic": "exam",
+    "country": null,
+    "subjects": [
+      "speech"
+    ],
+    "note": "Проверено публичное приглашение в чат MAX. Доступ к сообщениям проверяется при подключении рабочего аккаунта."
+  },
+  {
+    "platform": "max",
+    "name": "ЛогопедСовет",
+    "invite_title": "ЛогопедСовет",
+    "url": "https://max.ru/join/gJ-9oOdyI54MQeMy3X8hcKsdbDq498UrxbeiC2gLac8",
+    "evidence": "https://search-t.me/channel/elenalogopedsovet",
+    "topic": "exam",
+    "country": null,
+    "subjects": [
+      "speech"
+    ],
+    "note": "Проверено публичное приглашение в чат MAX. Доступ к сообщениям проверяется при подключении рабочего аккаунта."
+  },
+  {
+    "platform": "max",
+    "name": "ФизМат профиль",
+    "invite_title": "ФизМат профиль",
+    "url": "https://max.ru/join/B8qFxJGohXTv_lBGj-jRDGmGtssUg0yfo_60yjf4I04",
+    "evidence": "https://t.me/s/family_class_ufo/1228",
+    "topic": "exam",
+    "country": null,
+    "subjects": [
+      "math",
+      "physics"
+    ],
+    "note": "Проверено публичное приглашение в чат MAX. Доступ к сообщениям проверяется при подключении рабочего аккаунта."
+  },
+  {
+    "platform": "max",
+    "name": "ХимБио профиль",
+    "invite_title": "ХимБио профиль",
+    "url": "https://max.ru/join/cjt9jlVs-kgdgC-G1KjGdVw1ns-tHQBFv6vplB0z4TA",
+    "evidence": "https://t.me/s/family_class_ufo/1228",
+    "topic": "exam",
+    "country": null,
+    "subjects": [
+      "chem",
+      "bio"
+    ],
+    "note": "Проверено публичное приглашение в чат MAX. Доступ к сообщениям проверяется при подключении рабочего аккаунта."
+  },
+  {
+    "platform": "max",
+    "name": "Студия пения «Гармония» · 2026–2027",
+    "invite_title": "Гармония 2026-2027",
+    "url": "https://max.ru/join/BXZfygxuKwYueh-C2Bj4_Ierl86kF8pFlerB3q3seiU",
+    "evidence": "https://www.school276.spb.ru/index.php/sveden/struct/odod",
+    "topic": "exam",
+    "country": "ru",
+    "subjects": [
+      "music"
+    ],
+    "note": "Проверено публичное приглашение в чат MAX. Доступ к сообщениям проверяется при подключении рабочего аккаунта."
+  },
+  {
+    "platform": "max",
+    "name": "Вокал 2026-2027",
+    "invite_title": "Вокал 2026-2027",
+    "url": "https://max.ru/join/abp2PpZj9l2BixIDYwl42Hg1DYzb-wxfNMzJt8Bn1E4",
+    "evidence": "https://www.school276.spb.ru/index.php/sveden/struct/odod",
+    "topic": "exam",
+    "country": "ru",
+    "subjects": [
+      "music"
+    ],
+    "note": "Проверено публичное приглашение в чат MAX. Доступ к сообщениям проверяется при подключении рабочего аккаунта."
+  },
+  {
+    "platform": "max",
+    "name": "Вокальная студия · ЮНИТ",
+    "invite_title": "Вокальная студия",
+    "url": "https://max.ru/join/R5FUPS0g8EqDY1XDy5x_Wf_ev2xUpyLN1d6nO4oaciY",
+    "evidence": "https://t.me/s/family_class_ufo",
+    "topic": "exam",
+    "country": null,
+    "subjects": [
+      "music"
+    ],
+    "note": "Проверено публичное приглашение в чат MAX. Доступ к сообщениям проверяется при подключении рабочего аккаунта."
   },
   {
     "platform": "vk",
@@ -47,27 +1291,6 @@
     "subjects": []
   },
   {
-    "platform": "max",
-    "name": "Репетиторы Сахалин",
-    "url": "https://max.ru/join/mfn4cosK2RJxux4af3UqBFRTV-9zTICVeCUSF80ZI78",
-    "evidence": "https://maxsurge.ru/catalog/collection/education",
-    "topic": "exchange",
-    "country": "ru",
-    "note": "Региональный чат репетиторов из каталога. Наличие запросов от родителей не подтверждено.",
-    "subjects": []
-  },
-  {
-    "platform": "max",
-    "name": "Репетиторы в Max",
-    "invite_title": "Репетитор",
-    "url": "https://max.ru/join/bKnSgM2TnSA670GI79fLuk3YLM9SShUBTIufWK0iRxY",
-    "evidence": "https://maxcatalog.vercel.app/c/chat-220bed8f8d",
-    "topic": "exchange",
-    "country": null,
-    "note": "Чат преподавателей по приглашению. Формат обмена заявками не подтверждён.",
-    "subjects": []
-  },
-  {
     "platform": "vk",
     "name": "Клуб репетиторов AsamovaSchool",
     "url": "https://vk.me/join/5HUYgC1bOQIFxMO16_H_UgtsGrvSsK28DIc=",
@@ -80,16 +1303,6 @@
       "Репетиторы AsamovaSchool"
     ],
     "invite_title": "Репетиторы AsamovaSchool",
-    "subjects": []
-  },
-  {
-    "platform": "max",
-    "name": "🌟🌟🌟ЛУЧШИЕ РЕПЕТИТОРЫ Москва и МО",
-    "url": "https://max.ru/join/DU0NLjP3ET0siAZ6SY3HbXCi9pOsEclqEP2eFI-5kAI",
-    "evidence": "https://maxsurge.ru/catalog/198621-%D0%BB%D1%83%D1%87%D1%88%D0%B8%D0%B5-%D1%80%D0%B5%D0%BF%D0%B5%D1%82%D0%B8%D1%82%D0%BE%D1%80%D1%8B-%D0%BC%D0%BE%D1%81%D0%BA%D0%B2%D0%B0-%D0%B8-%D0%BC%D0%BE",
-    "topic": "tutoring",
-    "country": "ru",
-    "note": "Чат по подбору репетиторов в Москве и области, включая дистанционные занятия.",
     "subjects": []
   },
   {

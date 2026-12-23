@@ -153,6 +153,7 @@ class Activity:
             execute("UPDATE activity_base SET latest=? WHERE chat=?", (now, key))
         execute("INSERT INTO activity_samples (chat,stamp,messages,leads,ads) VALUES (?,?,?,?,?)",
                 (key, now, new, leads, ads))
+        return initial
 
     def rows(self, chats, profile, *, now=None):
         """hours — число часов UTC, в которых была хотя бы одна успешная проверка."""

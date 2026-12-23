@@ -22,11 +22,15 @@ ROOT=Path(__file__).resolve().parents[1]
     "Соседи. Уроки английского", "Ж.К.Х. — ЕГЭ", "Пособия и репетиторы для мамочек",
     "Объявления района", "История района", "Чат 5 Б", "Слив ответов ЕГЭ", "Вакансии для репетиторов",
     "ГДЗ по химии", "ЖК Лица · подготовка к школе", "ЖКХ", "Родительский чат ЕГЭ",
+    "ОТВЕТЫ ОГЭ чат все регионы", "ЕГЭ ответы", "Домовой чат. Математика", "Забрать ответы на ЕГЭ",
 ])
 def test_no_domestic_discovery(name):
     url='https://vk.me/join/abcdefghijklmnopqrstuvw'
     assert topic_for(name) is None
     assert not list(recommended_links(name+' '+url))
+
+def test_qa_on_exam_preparation_is_not_an_answer_shop():
+    assert topic_for("Математика ОГЭ · ответы на вопросы учеников")=="exam"
 
 def test_old_parent_recommendations_and_queue_disabled(tmp_path):
     url="https://max.ru/join/abcdefghijklmnopqr"
@@ -48,9 +52,11 @@ def test_decline_domestic_card_even_if_link_was_recommended(tmp_path):
 def test_total_catalog_coverage():
     all_tg=sum(json.loads((ROOT/'sources.json').read_text('utf8')).values(),[])
     web=approved_rows(bundled_rows())
-    assert len(all_tg)==len({r['username'].lower() for r in all_tg})==100
+    from edu_telegram import load_groups
+    assert 300<=len(all_tg)==len({r['username'].lower() for r in all_tg})==len(load_groups(ROOT))<=400
     assert len({r['url'] for r in web})==len(web)
-    assert 100<=len(web)+len(all_tg)<=150
+    assert 100<=sum(r['platform']=='max' for r in web)<=150
+    assert sum(r['platform']=='vk' for r in web)>27
     assert set(SUBJECTS)=={s for r in all_tg+web for s in r['subjects']}
     for r in web+all_tg:
         assert not excluded_title(r['name'])

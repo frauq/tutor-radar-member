@@ -6,6 +6,7 @@ from member_radar import run
 from test_edu_telegram import setup_catalog
 from store import load_preferences
 from setup_menu import info_panel
+from social import Source, SocialMessage
 
 def test_tg_only_uses_saved_filters_and_no_browser(tmp_path):
     setup_catalog(tmp_path)
@@ -49,3 +50,50 @@ def test_three_networks_run_and_single_queue(tmp_path):
     with patch("member_radar.catalog_rows",return_value=[]),patch("member_radar.approved_rows",return_value=[]),patch("member_radar.rounds",side_effect=web),patch("edu_telegram.monitor",side_effect=telegram):
         assert asyncio.run(run(tmp_path,{"TELEGRAM_ENABLED":"yes"},"--run"))==0
     assert len(refs)==2 and refs[0] is refs[1]
+
+def test_sites_without_social_accounts_and_daily(tmp_path,capsys):
+    async def reader(folder,radar):
+        assert radar.counts["sites"]>40
+        with radar.db:
+            assert radar.put(Source("max","test","Физика"),
+                SocialMessage("1","Ищу репетитора по физике онлайн.",None),initial=True)
+            assert radar.put(Source("vk","trial","Физика"),
+                SocialMessage("2","Нужен репетитор по физике онлайн в 9 классе.",None))
+        text=info_panel("sources",None,radar.counts,radar.status)[0]
+        assert "Страницы заказов" in text and "Новых за 24 ч · 1" in text
+        send=AsyncMock()
+        await radar.send_one(send)
+        assert "первого обхода" in send.await_args.args[1]
+        await radar.send_one(send)
+        assert "Новая заявка" in send.await_args.args[1]
+        return 0
+    with patch("member_radar.browser_session",side_effect=AssertionError("browser opened")),patch("job_boards.monitor",side_effect=reader) as m:
+        assert asyncio.run(run(tmp_path,{"SUBJECTS":"physics"},"--sites"))==0
+        assert m.await_count==1
+        assert asyncio.run(run(tmp_path,{},"--daily"))==0
+    out=capsys.readouterr().out
+    assert "ВК · 1 / 0 / 1" in out and "MAX · 0 / 1 / 0" in out and "Всего новых · 1" in out
+
+def test_enabled_boards_use_same_storage_without_opening_browser(tmp_path):
+    setup_catalog(tmp_path)
+    stores=[]
+    async def boards(folder,radar):
+        stores.append(radar)
+    async def telegram(root,folder,settings,radar):
+        stores.append(radar)
+    with patch("member_radar.browser_session",side_effect=AssertionError("browser")),patch("member_radar.catalog_rows",return_value=[]),patch("edu_telegram.monitor",side_effect=telegram),patch("job_boards.monitor",side_effect=boards):
+        assert asyncio.run(run(tmp_path,{"SITES_ENABLED":"yes","TELEGRAM_ENABLED":"yes"},"--run"))==0
+    assert len(stores)==2 and stores[0] is stores[1]
+
+
+def test_empty_but_accessible_sources_and_daily_breakdown():
+    counts=dict(member=True,telegram=4,vk=1,max=1,sites=1,
+                daily=lambda:{"telegram":dict(new=2,history=50,delivered=2),
+                              "sites":dict(new=1,history=10,delivered=0)})
+    states={"telegram:a":"доступен","telegram:b":"пусто","telegram:c":"ошибка",
+            "max:foo":"пусто","vk:bar":"доступен","sites:math":"доступен"}
+    text=info_panel("sources",None,counts,states)[0]
+    assert "читается 2" in text and "без проверки 1" in text and "ошибок 1" in text
+    assert "Новых за 24 ч · 3" in text and "отправлено 2" in text
+    assert "Telegram 2" in text and "Сайты 1" in text
+    assert "50" not in text and "60" not in text

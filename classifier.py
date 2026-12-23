@@ -1,6 +1,7 @@
 """Отбор активных запросов на индивидуальные занятия."""
 import re
-from niches import RULES as ПРАВИЛА, SUBJECTS, inquiry_text, lesson_format, request_parts
+from niches import (RULES as ПРАВИЛА, SUBJECTS, inquiry_text, lesson_format, request_parts,
+                    request_countries, QUOTED)
 
 СТОП = re.compile("|".join(ПРАВИЛА["стоп"]))
 # У логопеда профессия и предмет могут совпадать. Просьба «подскажите
@@ -16,6 +17,7 @@ from niches import RULES as ПРАВИЛА, SUBJECTS, inquiry_text, lesson_forma
     r"|(?:(?:наш|учебный|образовательный|языковой|детский) )?центр"
 )
 ВАКАНСИЯ = re.compile(
+    r"\b(?:кого (?:мы )?ищем\s*[:—-]|требования к кандидату\b|в ваши обязанности (?:будет )?входить\b)|"
     r"\b(?:набираем в команду|в (?:нашу|свою) команду|для (?:нашей|своей) (?:онлайн[- ])?школы)\b|"
     rf"\b{ПРАВИЛА['работодатель']}{НАЗВАНИЕ}\s+{ПРАВИЛА['нанимает']} "
     rf"(?:(?:к сотрудничеству|на работу) )?(?:опытного )?{РОЛЬ}"
@@ -60,6 +62,16 @@ from niches import RULES as ПРАВИЛА, SUBJECTS, inquiry_text, lesson_forma
     rf" (?:по )?(?:{ПРЕДМЕТ.pattern})"
 )
 ДОПЗАНЯТИЯ = re.compile(r"\b(?:ищу|ищем|нужны) (?:доп\.? ?|дополнительные )занятия по\b")
+УЧЕНИК_ИЩЕТ = re.compile(
+    r"\bкто(?:-нибудь)? (?:(?:может|сможет) )?(?:взять|возьмет) "
+    r"(?:меня|сына|дочку|дочь|ребенка) на (?:индивидуальную )?подготовку к (?:[ео]гэ|впр|экзамену|дви|олимпиаде)\b|"
+    r"\b(?:нужен человек|ищу человека),? который (?:сможет )?подготов(?:ить|ит) "
+    r"(?:(?:меня|сына|дочь|ребенка) )?к (?:[ео]гэ|впр|дви|экзамену|олимпиаде)\b|"
+    r"\b(?:нужен|ищу|ищем) (?:математик|физик|химик|биолог)а? (?:онлайн )?для подготовки к (?:[ео]гэ|впр|дви|экзамену|олимпиаде)\b|"
+    rf"\bхочу подтянуть (?:{ПРЕДМЕТ.pattern})(?: язык)? (?:онлайн )?с (?:репетитором|преподавателем|учителем)\b|"
+    r"\bкто(?:-нибудь)? занимается с (?:хорошим |проверенным )?(?:репетитором|учителем|преподавателем)"
+    r"[^?.!]{1,100}\?\s*(?:можно|дайте|поделитесь|скиньте) (?:его |ее )?(?:контакт\w*|номер\w*|телефон\w*)\b|"
+    rf"\bкто(?:-нибудь)? (?:может|сможет) заниматься с (?:ребенком|сыном|дочкой|дочерью) (?:по )?(?:{ПРЕДМЕТ.pattern})")
 ЗАПУСК_РЕЧИ = re.compile(
     r"\b(?:порекомендуйте|посоветуйте|ищу|ищем|подскажите)(?: в [а-я-]+(?: [а-я-]+)?)? "
     r"(?:хорошего )?логопеда для запуска речи\b"
@@ -71,6 +83,8 @@ from niches import RULES as ПРАВИЛА, SUBJECTS, inquiry_text, lesson_forma
     r"в поиске больше нет необходимости|уже договорил(?:ась|ись|ся) с (?:учителем|преподавателем|репетитором)|"
     r"(?:нашла|нашли|нашел) (?:себе )?(?:репетитора|педагога|преподавателя|учителя))\b")
 ПРОДАЖА = re.compile(
+    r"\b(?:(?<!не )за (?:небольшую |разовую |символическую )?комиссию|"
+    r"(?:платн\w+ |оплачиваем\w+ )?передач[ау] (?:лида|контакта ученика))\b|"
     r"\b(?:(?:продаю|продам|продажа|куплю|покупаю) (?:контакт\w* |базу )?(?:лид\w*|заяв\w*|ученик\w*)|"
     r"контакт\w* (?:ученика|ученицы|клиента) (?:за |стоит )\d+|"
     r"(?:отдам|уступлю|передам) учени(?:ка|цу|ков)|(?:заявк[аиу]|ученик[аи]?) за комиссию)\b|"
@@ -84,6 +98,7 @@ from niches import RULES as ПРАВИЛА, SUBJECTS, inquiry_text, lesson_forma
     r"\?[^\w]{0,24}(?:звоните|обучаю|меня зовут|есть места|предлагаю|приглашаю|напишите мне|"
     r"(?:на)?пиши(?:те)? (?:в директ|в личку|в лс)|переходи(?:те)? по ссылке|"
     r"я (?:веду|провожу)|мой (?:стаж|опыт)|запись открыта|первое занятие со скидкой|"
+    r"жду (?:вас |тебя )?в (?:личк\w*|личных сообщениях|лс)|записыва(?:йся|йтесь) на|"
     r"помогаю|скидка|успей(?:те)? записаться|так (?:начинается|выглядит) .{0,24}объявление|"
     r"(?:тогда )?вам ко мне|мои (?:занятия|уроки|курсы)|я\s*[-—–]?\s*(?:опытн\w* )?(?:репетитор|педагог|учитель)|"
     r"могу предложить|помогу|научу|открылся набор)\b")
@@ -152,9 +167,68 @@ def анкета(текст):
     return "HOT" if решение_анкеты(текст) == "lead" else "OTHER"
 
 
+# В языковых и экзаменационных группах просьбы встречаются и на английском.
+# Не переносим предмет или формат из соседней фразы и не считаем названием
+# предмета одно лишь название чата.
+_EN_TOPICS = {
+    "math":"maths?|mathematics|algebra|geometry|calculus",
+    "english":"english|ielts|toefl", "russian":"russian", "literature":"literature",
+    "physics":"physics", "cs":"programming|coding|computer science|python|java|javascript",
+    "chem":"chemistry", "bio":"biology", "history":"history", "social":"social studies",
+    "geo":"geography", "primary":"primary school|elementary school",
+    "languages":"german|french|chinese|mandarin|korean|spanish|japanese|italian|arabic|turkish|portuguese",
+    "music":"music|singing|guitar|piano|violin|vocal", "speech":"speech therapy",
+    "chess":"chess", "sat":"(?:digital )?sat|dsat",
+}
+_EN_ONE = "(?:"+"|".join(_EN_TOPICS.values())+")"
+_EN_ASK = re.compile(
+    r"(?:^|[.!?,\n]\s*|^please )(?:(?:i(?: am|'m|’m)?|we(?: are|'re|’re)?) (?:need|want|am seeking|are seeking|looking for)|"
+    r"looking for|seeking|(?:can|could) (?:anyone|somebody|someone|you) recommend|"
+    r"does (?:anyone|somebody|someone) know|please recommend) "
+    r"(?:(?:me |us )?(?:an? |some )?)"
+    r"(?:(?:good|great|qualified|experienced|online|private|reliable|certified|affordable|one-on-one|remote) ){0,4}"
+    rf"(?:(?P<topic>{_EN_ONE}(?:(?: and | |/){_EN_ONE})?)(?: language)? (?:tutor|teacher|instructor|coach)"
+    rf"|(?:tutor|teacher|instructor|coach) (?:for|in|to teach) (?P<after>{_EN_ONE}))\b")
+_EN_REJECT = re.compile(
+    r"\b(?:students? wanted|(?:my|our) (?:students?|school|academy|company)|now hiring|hiring|commission|"
+    r"resume|cv|apply|vacanc\w*|job|salary|recruit\w*|book|free trial|discount\w*|guaranteed|i offer|i can help|"
+    r"i teach|we offer|join us|sign up|limited slots|orders?|register|sample|example|already found|"
+    r"no longer|not looking|don't need|do not need|position filled|"
+    r"(?:take|sit|write|do|complete|solve|pass) (?:my |the |an? )?(?:exam|test|homework|assignment|quiz)\w*)\b")
+
+
+def _english_request(lines,profile,country):
+    if not re.search(r"\b(?:tutor|teacher|coach|instructor)\b",lines):
+        return None
+    clean=QUOTED.sub(" ",lines)
+    match=_EN_ASK.search(clean)
+    if not match:
+        return None
+    if _EN_REJECT.search(clean) or причина_отсева(clean):
+        return "other"
+    body=clean[match.start():match.end()]+re.split(r"[.!?\n]",clean[match.end():],maxsplit=1)[0]
+    body=re.sub(r"\bonline (?:payment\w*|banking|platform|course|school)\b","",body)
+    if re.search(r"\b(?:in[ -]person|face[ -]to[ -]face|at home|no online|not online|offline|on[ -]site)\b",clean):
+        return "offline"
+    if profile is not None:
+        subjects=match["topic"] or match["after"]
+        if profile.subjects and not any(re.search(rf"\b(?:{_EN_TOPICS[s]})\b",subjects) for s in profile.subjects):
+            return "profile"
+        if not profile.allow_unknown_format and not (lesson_format(body)=="online" or
+                re.search(r"\b(?:remotely|remote|(?:via|on) (?:zoom|skype|google meet))\b",body)):
+            return "profile"
+        countries=request_countries(clean) or {country or "unknown"}
+        if profile.countries and not profile.countries.intersection(countries):
+            return "profile"
+    return "lead"
+
+
 def decision(text, source=None, *, profile=None, country=None):
     """Возвращает одну причину решения, без сохранения сообщения или отправки."""
     строки = inquiry_text(text)
+    english = _english_request(строки,profile,country)
+    if english:
+        return english
     текст = " ".join(строки.split())
     текст = re.sub(r"\b(кто|кого) нибудь\b", r"\1-нибудь", текст)
     карточка = (source or "").casefold() == "fivetutors" and re.match(r"\s*id:\s*\d+", строки)
@@ -162,7 +236,7 @@ def decision(text, source=None, *, profile=None, country=None):
     запуск = ЗАПУСК_РЕЧИ.search(текст)
     if not (карточка or специалист or запуск or ЗАНЯТИЯ.search(текст)
             or ПОМОЩЬ_С_ЭКЗАМЕНОМ.search(текст) or ДОПЗАНЯТИЯ.search(текст)
-            or КТО_ПОЗАНИМАЕТСЯ.search(текст)):
+            or КТО_ПОЗАНИМАЕТСЯ.search(текст) or УЧЕНИК_ИЩЕТ.search(текст)):
         # Рекламные объявления и вакансии могут не содержать прямой просьбы.
         if ОБУЧЕНИЕ.search(текст):
             return причина_отсева(текст) or ("ad" if САМОПРЕЗЕНТАЦИЯ.search(текст) else "unrelated")

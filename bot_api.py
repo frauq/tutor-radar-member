@@ -48,6 +48,38 @@ def normal(name):
     return " ".join(name.casefold().replace("ё","е").split())
 
 
+def daily_leads(db,now=None):
+    """За последние сутки отдельно учитываем историю подключения и новые совпадения."""
+    now=int(time.time() if now is None else now)
+    return {p:dict(new=n,history=h,delivered=d) for p,n,h,d in db.execute("""
+        SELECT platform, SUM(1-initial), SUM(initial), SUM((1-initial)*delivered)
+        FROM lead_events WHERE stamp>? AND stamp<=? GROUP BY platform
+    """,(now-86400,now))}
+
+
+def completed_days(db,now=None):
+    """Завершённые дни по Москве. Пробел в наблюдениях не приравниваем к нулевому спросу."""
+    now=int(time.time() if now is None else now)
+    midnight=(now+3*3600)//86400*86400-3*3600
+    first=midnight-7*86400
+    rows={}
+    def day(stamp):
+        key=time.strftime("%d.%m.%Y",time.gmtime(stamp+3*3600))
+        return rows.setdefault(key,dict(new=0,delivered=0,hours={}))
+    if db.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='reading_hours'").fetchone():
+        for hour,platform in db.execute("""SELECT hour,platform FROM reading_hours
+                                       WHERE hour>=? AND hour<? ORDER BY hour""",
+                                       (first//3600,midnight//3600)):
+            hours=day(hour*3600)["hours"]
+            hours[platform]=hours.get(platform,0)+1
+    for stamp,number,sent in db.execute("""
+        SELECT MIN(stamp),COUNT(*),SUM(delivered) FROM lead_events
+        WHERE stamp>=? AND stamp<? AND initial=0 GROUP BY (stamp+10800)/86400
+    """,(first,midnight)):
+        day(stamp).update(new=number,delivered=sent)
+    return dict(sorted(rows.items(),key=lambda item:item[0].split(".")[::-1]))
+
+
 class Radar:
     """Очередь в SQLite. Переписка, не прошедшая фильтр, на диск не попадает."""
     def __init__(self, db, owner, metadata, *, topic="", query=""):
@@ -73,7 +105,36 @@ class Radar:
                 created INTEGER NOT NULL);
             CREATE TABLE IF NOT EXISTS max_groups (
                 chat_id TEXT PRIMARY KEY, stamp INTEGER NOT NULL, active INTEGER NOT NULL);
+            CREATE TABLE IF NOT EXISTS lead_events (
+                hash TEXT PRIMARY KEY, platform TEXT NOT NULL, stamp INTEGER NOT NULL,
+                initial INTEGER NOT NULL, delivered INTEGER NOT NULL DEFAULT 0);
+            CREATE INDEX IF NOT EXISTS lead_event_time ON lead_events(stamp);
+            CREATE TABLE IF NOT EXISTS reading_hours (
+                hour INTEGER NOT NULL, platform TEXT NOT NULL,
+                PRIMARY KEY(hour,platform)) WITHOUT ROWID;
         """)
+        self.clean_local()
+        self.counts["daily"]=self.daily
+
+    def daily(self,now=None):
+        return daily_leads(self.db,now)
+
+    def mark_read(self,platform,now=None):
+        """Одно успешное чтение в течение часа. Вызывать внутри транзакции чтения."""
+        hour=int(time.time() if now is None else now)//3600
+        self.db.execute("INSERT OR IGNORE INTO reading_hours VALUES (?,?)",(hour,platform))
+
+    def clean_local(self):
+        now=int(time.time())
+        with self.db:
+            self.db.execute("DELETE FROM lead_events WHERE stamp < ?",(now-31*86400,))
+            self.db.execute("DELETE FROM reading_hours WHERE hour < ?",(now//3600-8*24,))
+            if not self.owner:
+                # После семи дней оставляем только отпечатки из локальной выдачи.
+                cutoff=now-7*86400
+                self.db.execute("""INSERT OR IGNORE INTO seen (chat_id,msg_id,hash)
+                                   SELECT 'local',hash,hash FROM outbox WHERE created<?""",(cutoff,))
+                self.db.execute("DELETE FROM outbox WHERE created<?",(cutoff,))
 
     def scoped(self, src, username=None):
         if excluded_title(src.name):
@@ -125,9 +186,12 @@ class Radar:
 
     def matches(self, src, msg, username):
         profile = load_preferences(self.db, self.owner)
+        if src.platform=="sites" and profile is not None:
+            from job_boards import matches_order
+            return matches_order(src,msg,profile)
         return profile is not None and decision(msg.text, username, profile=profile, country=src.country) == "lead"
 
-    def put(self, source, msg, username=None):
+    def put(self, source, msg, username=None, *, initial=False):
         # Одна транзакция на всю страницу истории, включая курсор.
         src = self.scoped(source, username)
         if src is None or not self.matches(src, msg, username):
@@ -135,10 +199,15 @@ class Radar:
         fingerprint = отпечаток(msg.text)
         if self.db.execute("SELECT 1 FROM seen WHERE hash=?", (fingerprint,)).fetchone():
             return
-        self.db.execute("INSERT OR IGNORE INTO outbox VALUES (?,?,?,?,?)",
+        inserted=self.db.execute("INSERT OR IGNORE INTO outbox VALUES (?,?,?,?,?)",
                         (fingerprint, json.dumps(asdict(src),ensure_ascii=False),
                          json.dumps(asdict(msg),ensure_ascii=False), username, int(time.time())))
-        self.wake.set()
+        if inserted.rowcount:
+            self.db.execute("INSERT OR IGNORE INTO lead_events(hash,platform,stamp,initial) VALUES(?,?,?,?)",
+                            (fingerprint,src.platform,int(time.time()),int(initial)))
+            self.wake.set()
+            return True
+        return False
 
     async def telegram(self, source, msg, username):
         key = "telegram:" + source.identifier
@@ -152,19 +221,22 @@ class Radar:
         return self.db.execute("SELECT COUNT(*) FROM outbox").fetchone()[0]
 
     async def send_one(self, send):
-        row = self.db.execute("SELECT hash,source,message,username FROM outbox ORDER BY rowid LIMIT 1").fetchone()
+        row = self.db.execute("""SELECT o.hash,o.source,o.message,o.username,e.initial
+            FROM outbox o LEFT JOIN lead_events e ON o.hash=e.hash ORDER BY o.rowid LIMIT 1""").fetchone()
         if row is None:
             return False
-        key, src_json, msg_json, username = row
+        key, src_json, msg_json, username, initial = row
         src, msg = Source(**json.loads(src_json)), SocialMessage(**json.loads(msg_json))
         valid = self.scoped(src, username) is not None and self.matches(src, msg, username)
         if valid:
             text, buttons = lead_card(msg.text, src.platform, src.name, msg.url, msg.contact,
+                                      initial=bool(initial),
                                       chat_link=src.platform in ("vk","max") and msg.id.startswith("web-"))
             await send(self.owner, text, parse_mode=ParseMode.HTML, reply_markup=buttons,
                        link_preview_options=LinkPreviewOptions(is_disabled=True))
         with self.db:
             if valid:
+                self.db.execute("UPDATE lead_events SET delivered=1 WHERE hash=?",(key,))
                 self.db.execute("INSERT OR IGNORE INTO seen VALUES (?,?,?)",
                                 (f"{src.platform}:{src.identifier}",msg.id,key))
             self.db.execute("DELETE FROM outbox WHERE hash=?", (key,))

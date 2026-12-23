@@ -18,6 +18,47 @@ def group(n, network="vk"):
     return WebChat(network,url,f"Класс {n}","h2","main","p","ru",f"{n:016x}")
 
 
+def test_diagnostic_counts_visible_requests_without_delivery_or_recording(capsys):
+    import json
+    from types import SimpleNamespace
+    from member_radar import print_report
+    with closing(открыть(":memory:")) as db:
+        save_preferences(db,0,Preferences({"math"},{"ru"}))
+        radar=Radar(db,0,{})
+        scan=MemberScan([group(1),group(2,"max")],radar,pause=0)
+        page=SimpleNamespace(context=SimpleNamespace(pages=[None]))
+        relevant="Ищу репетитора по математике онлайн для дочки."
+        other="Нужен преподаватель английского языка онлайн."
+        advert="Я репетитор по математике, набираю учеников."
+        second="Подскажите хорошего репетитора по математике для занятий онлайн."
+        scan.visit=AsyncMock(side_effect=[("read",[relevant,other,advert]),("read",[relevant,second])])
+        report=asyncio.run(scan.cycle(page,diagnostic=True))
+        assert report["preview"]=={"vk":{"matches":1,"unique":1},"max":{"matches":2,"unique":1}}
+        print_report(report)
+        output=capsys.readouterr().out
+        assert "после удаления повторов 2" in output
+        for text in (relevant,other,advert,second):
+            assert text not in json.dumps(report,ensure_ascii=False)+output
+        for table in ("outbox","seen","lead_events","reading_hours","activity_samples","suggestions"):
+            assert not db.execute("SELECT * FROM "+table).fetchall()
+
+
+def test_diagnostic_uses_saved_recipient_preferences_in_read_only_mode(tmp_path):
+    from member_radar import preview_profile
+    path=tmp_path/"leads.sqlite3"
+    settings={"BOT_TOKEN":"demo","SUBJECTS":"physics","LEAD_RECIPIENT_ID":"123"}
+    assert preview_profile(tmp_path,settings).subjects=={"physics"}
+    assert not path.exists()
+    saved=Preferences({"math"},{"ru"})
+    with closing(открыть(path)) as db:
+        save_preferences(db,123,saved)
+    before=path.read_bytes()
+    assert preview_profile(tmp_path,settings)==saved
+    assert preview_profile(tmp_path,{**settings,"LEAD_RECIPIENT_ID":"456"}).subjects=={"physics"}
+    assert preview_profile(tmp_path,{}).subjects==frozenset()
+    assert path.read_bytes()==before
+
+
 def test_same_tab_42_groups_and_cross_platform_dedup(tmp_path):
     async def scenario():
         groups = [group(i,"vk" if i<=19 else "max") for i in range(1,43)]

@@ -77,15 +77,18 @@ def summary(profile, *, title="Настройки сохранены"):
             f"<b>Формат</b> · {mode}")
 
 
-def lead_card(text, platform, source, origin=None, contact=None, *, example=False, chat_link=False):
-    title = "Пример заявки" if example else "Новая заявка"
-    body = f"<b>{title}</b>\n{PLATFORMS[platform]} · {escape(source)}\n\n{escape(text[:600])}"
+def lead_card(text, platform, source, origin=None, contact=None, *, example=False, chat_link=False, initial=False):
+    title = "Пример заявки" if example else ("Из первого обхода" if initial else "Новая заявка")
+    label = "Заказы" if platform=="sites" else PLATFORMS[platform]
+    body = f"<b>{title}</b>\n{label} · {escape(source)}\n\n{escape(text[:600])}"
+    if platform=="sites":
+        body+="\n\n<i>Отклик на сайте. Может потребоваться регистрация или оплата.</i>"
     if example:
         body += "\n\n<i>Это демонстрация. Реальные заявки приходят сюда.</i>"
         return body, menu_keyboard()
     links = []
     if origin:
-        label = "Открыть чат" if chat_link else "Открыть сообщение"
+        label = ("Открыть заказы" if "rulesay.com/" in origin else "Открыть заказ") if platform=="sites" else ("Открыть чат" if chat_link else "Открыть сообщение")
         links.append(InlineKeyboardButton(text=label, url=origin))
     if contact:
         label = "Профиль автора" if platform == "vk" else "Написать автору"
@@ -108,9 +111,10 @@ def info_panel(action, saved, source_counts, source_status=None):
             result = f"<b>{count}</b>"
             if (key != "telegram" or source_counts.get("member")) and count and source_status is not None:
                 states = [value for chat, value in source_status.items() if chat.startswith(key + ":")]
-                result += f" · читается {states.count('доступен')}"
+                readable=states.count("доступен")+states.count("пусто")
+                result += f" · читается {readable}"
                 if "пусто" in states:
-                    result += f", пусто {states.count('пусто')}"
+                    result += f" (из них пусто {states.count('пусто')})"
                 if "ошибка" in states:
                     result += f", ошибок {states.count('ошибка')}"
                 if count > len(states):
@@ -119,6 +123,19 @@ def info_panel(action, saved, source_counts, source_status=None):
 
         if source_counts.get("member"):
             counts = "\n".join(f"{PLATFORMS[key]} · {display(key)}" for key in ("telegram","vk","max"))
+            if source_counts.get("sites"):
+                counts+="\nСтраницы заказов · "+display("sites")
+            if callable(source_counts.get("daily")):
+                results=source_counts["daily"]()
+                new=sum(item["new"] for item in results.values())
+                sent=sum(item["delivered"] for item in results.values())
+                by_source=" · ".join(f"{label} {results.get(key,{}).get('new',0)}"
+                                      for key,label in {**PLATFORMS,"sites":"Сайты"}.items()
+                                      if key in results or source_counts.get(key))
+                counts+=f"\n\n<b>Новых за 24 ч · {new}</b>, отправлено {sent}"
+                if by_source:
+                    counts+="\n"+by_source
+                counts+="\nБез истории первого обхода и повторов."
             if source_counts.get("telegram_error"):
                 counts+="\nЧтение Telegram остановлено. Проверьте вход."
             best = sorted(source_counts.get("activity", [])+source_counts.get("tg_activity",[]),
@@ -128,7 +145,7 @@ def info_panel(action, saved, source_counts, source_status=None):
                        + "\nПервый снимок истории не учитывается.") if best else ""
             return (f"<b>Источники</b>\n\n{counts}\n\n"
                     "Telegram показывает размер списка, ВК и MAX — подключённые беседы. "
-                    "В Telegram «пусто» означает, что за проход нет новых входящих текстов."+ranking,
+                    "В Telegram «пусто» означает, что новых текстов нет. На сайтах считаются страницы заказов."+ranking,
                     menu_keyboard())
         counts = "\n".join(f"{label} · {display(key)}" for key, label in PLATFORMS.items())
         if source_counts.get("bot_only"):

@@ -6,6 +6,7 @@ import sys
 import tempfile
 
 from bot_api import Radar
+from catalog import catalog_rows
 from member_radar import MemberScan, single_tab
 from niches import Preferences
 from setup_menu import setup_dispatcher
@@ -46,7 +47,11 @@ def fixture(i,*,vk_count=19):
 
 
 async def bench(root, *, paced=False):
-    pairs=[fixture(i,vk_count=27) for i in range(1,46)]
+    folder=Path(__file__).resolve().parent
+    links=catalog_rows(folder)+catalog_rows(folder/"more")
+    vk=sum(r["platform"]=="vk" for r in links)
+    total=len(links)
+    pairs=[fixture(i,vk_count=vk) for i in range(1,total+1)]
     groups=[g for g,_ in pairs]
     html={c.url:body for c,body in pairs}
     delivered=[]
@@ -70,16 +75,18 @@ async def bench(root, *, paced=False):
                 await ctx.route("**/*",reply)
                 page=await single_tab(ctx)
                 stats=await scan.cycle(page)
-                assert stats["vk"]["read"]==27 and stats["max"]["read"]==18
-                assert stats["vk"]["texts"]+stats["max"]["texts"]==4500
-                assert len(events)==45 and max(events)==1
+                assert stats["vk"]["read"]==vk and stats["max"]["read"]==total-vk
+                assert stats["vk"]["texts"]+stats["max"]["texts"]==100*total
+                assert len(events)==total and max(events)==1
                 n=radar.pending()
-                assert n==(45 if iteration==1 else 0)
+                assert n==(total if iteration==1 else 0)
+                assert sum(r["history"] for r in radar.daily().values())==total
+                assert sum(r["new"] for r in radar.daily().values())==0
                 while await radar.send_one(sink):
                     pass
-                print(f"cycle={iteration}, tabs={max(events)}, groups=45, texts=4500, selected={n}, "
+                print(f"cycle={iteration}, tabs={max(events)}, groups={total}, texts={100*total}, selected={n}, "
                       f"seconds={stats['seconds']}",flush=True)
-        assert len(set(delivered))==len(delivered)==45
+        assert len(set(delivered))==len(delivered)==total
         print("Offline HTML fixture. No live accounts or message delivery.",flush=True)
 
 

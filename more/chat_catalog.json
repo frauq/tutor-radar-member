@@ -1,16 +1,5 @@
 [
   {
-    "platform": "max",
-    "name": "Группа по подбору репетиторов",
-    "url": "https://max.ru/join/tSa1iBzGhx9CFytIZVmSg-pCPat3LdsRpNOhij05ZdA",
-    "evidence": "https://mom.life/post/6b077ed207c62711ba0f8ed1-devochki-dobryj-den-mozhete",
-    "topic": "tutoring",
-    "country": "ru",
-    "note": "Название группы не подтверждено. Нужна ручная сверка.",
-    "candidate": true,
-    "subjects": []
-  },
-  {
     "platform": "vk",
     "name": "Русский язык · ВПР, ОГЭ и ЕГЭ для учеников",
     "url": "https://vk.me/join/AJQ1d6j8WRyHW3mEjruXHM4U",
@@ -273,138 +262,343 @@
     "candidate": true
   },
   {
-    "platform": "max",
-    "name": "Чат найди репетитора | Учитель",
-    "url": "https://max.ru/join/edLrd-X823yuV7_EIIhd8V4Rgncuhws4MTZ8M23yRcg",
-    "evidence": "https://max.datool.ru/en/channels/channel_repetitor_poisk/?period=all&sort=views",
-    "topic": "tutoring",
-    "country": null,
-    "note": "Специализированная группа для подбора преподавателя. Ссылка опубликована в подборке чатов репетиторов.",
-    "subjects": [],
-    "candidate": true
-  },
-  {
-    "platform": "max",
-    "name": "Репетиторы | Ищу репетитора | Онлайн",
-    "url": "https://max.ru/join/BegrhaPYvpuJCGX3BtzthKnrN8_QhhJ0GFTyNrjsdxg",
-    "evidence": "https://maxsurge.ru/catalog/collection/education",
-    "topic": "tutoring",
-    "country": null,
-    "note": "В описании заявлен взаимный поиск учеников и репетиторов.",
-    "subjects": [],
-    "candidate": true
-  },
-  {
-    "platform": "max",
-    "name": "Ищу репетитора | Учителя",
-    "url": "https://max.ru/join/HT-spJfF4XTBy2MxSNIXQoEIKNXxA3YQ8D2kaAugdnA",
-    "evidence": "https://maxsurge.ru/catalog/collection/education",
-    "topic": "tutoring",
-    "country": null,
-    "note": "Каталог описывает поиск преподавателей и учеников.",
-    "subjects": [],
-    "candidate": true
-  },
-  {
-    "platform": "max",
-    "name": "Репетиторы Иркутск",
-    "url": "https://max.ru/join/LZxkciXMqBM0kNSmt4RZgFCVMKs9HbhG_Xhv3K0VHOY",
-    "evidence": "https://telemetr.io/en/channels/1918228697-afirk38",
-    "topic": "tutoring",
-    "country": "ru",
-    "note": "В подборке местных групп размещена отдельная ссылка для поиска репетиторов в Иркутске.",
-    "subjects": [],
-    "candidate": true
-  },
-  {
-    "platform": "max",
-    "name": "Школково · математика ЕГЭ, чат с куратором",
-    "url": "https://max.ru/join/AniI0CNrbffJ6CIpnmwIo5dZ5Oy6sJPUsrJoTXoMhpM",
-    "evidence": "https://natokhd.com/video/just-do-what-he-does-a-clear-guide-on-how-to-score-390-on-the-unified-state-exam-and-get-into-hse/eLrjNReh2eo",
+    "platform": "vk",
+    "name": "Фоксфорд · математика, олимпиадная подготовка",
+    "url": "https://vk.me/join/AJQ1d8l2rRVDVifgUW6/6PVI",
+    "evidence": "https://school31.edummr.ru/index.php/ru/olimp?start=25",
     "topic": "exam",
     "country": "ru",
-    "note": "Указан именно чат вопросов куратору в материалах по подготовке к ЕГЭ. Отдельный чат для свободного общения исключён.",
+    "note": "Предметная беседа для взаимопомощи школьников из архивной инструкции. Текущую активность и доступ нужно подтвердить.",
     "subjects": [
       "math"
     ],
     "candidate": true
   },
   {
-    "platform": "max",
-    "name": "Школково · физика ЕГЭ, чат с куратором",
-    "url": "https://max.ru/join/hrogz6r-SDkDFPs6pexSEheMkFcUMkMD_M02xSZkHZg",
-    "evidence": "https://rutube.ru/video/8c61f4fc54e7a4115b01b4daa3d3b184/",
+    "platform": "vk",
+    "name": "Фоксфорд · информатика, олимпиадная подготовка",
+    "url": "https://vk.me/join/AJQ1d0cZvxXBsN0Ur_BXb0kW",
+    "evidence": "https://school31.edummr.ru/index.php/ru/olimp?start=25",
     "topic": "exam",
     "country": "ru",
-    "note": "Приглашение для вопросов куратору в описании урока по термодинамике.",
+    "note": "Предметная беседа для взаимопомощи школьников из архивной инструкции. Текущую активность и доступ нужно подтвердить.",
+    "subjects": [
+      "cs"
+    ],
+    "candidate": true
+  },
+  {
+    "platform": "vk",
+    "name": "Фоксфорд · физика, олимпиадная подготовка",
+    "url": "https://vk.me/join/AJQ1d5u3qRWBcSXO2zxmU8Jq",
+    "evidence": "https://school31.edummr.ru/index.php/ru/olimp?start=25",
+    "topic": "exam",
+    "country": "ru",
+    "note": "Предметная беседа для взаимопомощи школьников из архивной инструкции. Текущую активность и доступ нужно подтвердить.",
     "subjects": [
       "physics"
     ],
     "candidate": true
   },
   {
-    "platform": "max",
-    "name": "Школково · английский язык, чат с куратором",
-    "url": "https://max.ru/join/4XKIeeU4_hMQw_v_MqLCu-8O9gA1AwZauhNlX3wTkRs",
-    "evidence": "https://rutube.ru/video/ed2cb227b169499db2eade5fd254acae/",
+    "platform": "vk",
+    "name": "Фоксфорд · химия, олимпиадная подготовка",
+    "url": "https://vk.me/join/AJQ1d6GYzRU9GT/xy8B9gT99",
+    "evidence": "https://school31.edummr.ru/index.php/ru/olimp?start=25",
     "topic": "exam",
     "country": "ru",
-    "note": "В описании урока указан отдельный чат с куратором по английскому языку.",
+    "note": "Предметная беседа для взаимопомощи школьников из архивной инструкции. Текущую активность и доступ нужно подтвердить.",
+    "subjects": [
+      "chem"
+    ],
+    "candidate": true
+  },
+  {
+    "platform": "vk",
+    "name": "Фоксфорд · биология, олимпиадная подготовка",
+    "url": "https://vk.me/join/AJQ1d7wswBVOKaBE_1sCoU8/",
+    "evidence": "https://school31.edummr.ru/index.php/ru/olimp?start=25",
+    "topic": "exam",
+    "country": "ru",
+    "note": "Предметная беседа для взаимопомощи школьников из архивной инструкции. Текущую активность и доступ нужно подтвердить.",
+    "subjects": [
+      "bio"
+    ],
+    "candidate": true
+  },
+  {
+    "platform": "vk",
+    "name": "Фоксфорд · русский язык, олимпиадная подготовка",
+    "url": "https://vk.me/join/AJQ1d2gXwBXwLVr7o8tCl_pD",
+    "evidence": "https://school31.edummr.ru/index.php/ru/olimp?start=25",
+    "topic": "exam",
+    "country": "ru",
+    "note": "Предметная беседа для взаимопомощи школьников из архивной инструкции. Текущую активность и доступ нужно подтвердить.",
+    "subjects": [
+      "russian"
+    ],
+    "candidate": true
+  },
+  {
+    "platform": "vk",
+    "name": "Фоксфорд · английский язык, олимпиадная подготовка",
+    "url": "https://vk.me/join/AJQ1d_uI2hWMUw3C4dyrGAYA",
+    "evidence": "https://school31.edummr.ru/index.php/ru/olimp?start=25",
+    "topic": "exam",
+    "country": "ru",
+    "note": "Предметная беседа для взаимопомощи школьников из архивной инструкции. Текущую активность и доступ нужно подтвердить.",
     "subjects": [
       "english"
     ],
     "candidate": true
   },
   {
-    "platform": "max",
-    "name": "Математика ОГЭ · группа учебного центра",
-    "url": "https://max.ru/join/FN2cxhdR4P_bAPi3A0q5JPUWL5qsOAicdrofIComX1Y",
-    "evidence": "https://spontanno.space/onlayn/lectures/besplatnyy-vebinar-razbor-pervoy-chasti-oge-po-matematike-9-klass--2zfc7kge",
+    "platform": "vk",
+    "name": "Фоксфорд · обществознание, олимпиадная подготовка",
+    "url": "https://vk.me/join/AJQ1d5Dr4xWvyEtbiHHsqmJE",
+    "evidence": "https://school31.edummr.ru/index.php/ru/olimp?start=25",
     "topic": "exam",
     "country": "ru",
-    "note": "Группа для вопросов о занятиях в описании бесплатного занятия по первой части ОГЭ.",
+    "note": "Предметная беседа для взаимопомощи школьников из архивной инструкции. Текущую активность и доступ нужно подтвердить.",
+    "subjects": [
+      "social"
+    ],
+    "candidate": true
+  },
+  {
+    "platform": "vk",
+    "name": "Chattern · Математика",
+    "url": "https://vk.me/join//9mViQarzra7jO8WFPzR0QLDUlFaSIRGQJw=",
+    "evidence": "https://maxchart.ru/channel/chattern",
+    "topic": "exchange",
+    "country": null,
+    "note": "Предметная беседа сообщества преподавателей Chattern. Подходит для профильного обмена, прямой спрос учеников не проверен.",
     "subjects": [
       "math"
     ],
     "candidate": true
   },
   {
-    "platform": "max",
-    "name": "ЕГЭ и ОГЭ по английскому с Дашей · чат",
-    "url": "https://max.ru/join/5OSDbYeg7G1x6__gx1HHAQWPl6h1njOB3UvSZs-3iGM",
-    "evidence": "https://mega-stat.ru/c/channel_darya_titova_exams",
-    "topic": "exam",
-    "country": "ru",
-    "note": "Автор проекта по подготовке к экзаменам по английскому публикует чат для вопросов. Возможны обсуждения среди преподавателей.",
+    "platform": "vk",
+    "name": "Chattern · Русский язык",
+    "url": "https://vk.me/join/COzd66waQ/WlUhZiqz_uqTUG_iIaZCy4yNY=",
+    "evidence": "https://maxchart.ru/channel/chattern",
+    "topic": "exchange",
+    "country": null,
+    "note": "Предметная беседа сообщества преподавателей Chattern. Подходит для профильного обмена, прямой спрос учеников не проверен.",
+    "subjects": [
+      "russian"
+    ],
+    "candidate": true
+  },
+  {
+    "platform": "vk",
+    "name": "Chattern · Началка",
+    "url": "https://vk.me/join/rBWFiS_Okednjig0EdzCvAQDUHX_Oy96IJY=",
+    "evidence": "https://maxchart.ru/channel/chattern",
+    "topic": "exchange",
+    "country": null,
+    "note": "Предметная беседа сообщества преподавателей Chattern. Подходит для профильного обмена, прямой спрос учеников не проверен.",
+    "subjects": [
+      "primary"
+    ],
+    "candidate": true
+  },
+  {
+    "platform": "vk",
+    "name": "Chattern · Физика",
+    "url": "https://vk.me/join/hUn8rInF_D_vTLearOMEA14jVDGza/sSu_E=",
+    "evidence": "https://maxchart.ru/channel/chattern",
+    "topic": "exchange",
+    "country": null,
+    "note": "Предметная беседа сообщества преподавателей Chattern. Подходит для профильного обмена, прямой спрос учеников не проверен.",
+    "subjects": [
+      "physics"
+    ],
+    "candidate": true
+  },
+  {
+    "platform": "vk",
+    "name": "Chattern · Английский язык",
+    "url": "https://vk.me/join/WylTzgaD_Y/J1_xIuER3vtCcmaGWx_42quU=",
+    "evidence": "https://maxchart.ru/channel/chattern",
+    "topic": "exchange",
+    "country": null,
+    "note": "Предметная беседа сообщества преподавателей Chattern. Подходит для профильного обмена, прямой спрос учеников не проверен.",
     "subjects": [
       "english"
     ],
     "candidate": true
   },
   {
-    "platform": "max",
-    "name": "Историк в телефоне · чат по истории",
-    "url": "https://max.ru/join/b--OAW8hnSCURoDnITMJQdsTWGneqegtZRGtF9Dtptk",
-    "evidence": "https://max.ru/history_doronina",
-    "topic": "tutoring",
+    "platform": "vk",
+    "name": "Chattern · ХимБиоГео",
+    "url": "https://vk.me/join/DdK1zzSfRFUOxR68IEK3v/YEDT4yIwgS3zM=",
+    "evidence": "https://maxchart.ru/channel/chattern",
+    "topic": "exchange",
     "country": null,
-    "note": "Группа для обсуждения учебных материалов преподавателя истории. Обсуждение экзаменов и наличие заявок не подтверждены.",
+    "note": "Предметная беседа сообщества преподавателей Chattern. Подходит для профильного обмена, прямой спрос учеников не проверен.",
+    "subjects": [
+      "chem",
+      "bio",
+      "geo"
+    ],
+    "candidate": true
+  },
+  {
+    "platform": "vk",
+    "name": "Chattern · История",
+    "url": "https://vk.me/join/gSLCly5Wery4QLow2G9Bi2b69BwxK0Ir5Rw=",
+    "evidence": "https://maxchart.ru/channel/chattern",
+    "topic": "exchange",
+    "country": null,
+    "note": "Предметная беседа сообщества преподавателей Chattern. Подходит для профильного обмена, прямой спрос учеников не проверен.",
     "subjects": [
       "history"
     ],
     "candidate": true
   },
   {
-    "platform": "max",
-    "name": "Открытый физфак МГУ · ЕГЭ по физике",
-    "url": "https://max.ru/join/JLGsjXAOcq_SpoZ-1NmbwScs9rSdlPITwZy3hPAcEjk",
-    "evidence": "https://t.me/s/open_ff/965",
+    "platform": "vk",
+    "name": "Высшая математика · Ёжик в матане",
+    "url": "https://vk.me/join/hRW2nl7um0bOf1tyPmk9tRRlrrdk/yk85Ig=",
+    "evidence": "https://tmaks.ru/en/c/vk/mathhedgehog",
     "topic": "exam",
     "country": "ru",
-    "note": "Открытый чат для вопросов к лекторию. Приглашение размещено под занятием об оформлении заданий 21 и 26 ЕГЭ по физике.",
+    "subjects": [
+      "math"
+    ],
+    "candidate": true,
+    "note": "Приглашение из открытой публикации. Проверьте название, доступ и активность после входа в ВК."
+  },
+  {
+    "platform": "vk",
+    "name": "Школково · математика с куратором",
+    "url": "https://vk.me/join/NpyMr_yJwciyDiLcxGr1xe06gfRUmUZUjpQ=",
+    "evidence": "https://natokhd.com/video/just-do-what-he-does-a-clear-guide-on-how-to-score-390-on-the-unified-state-exam-and-get-into-hse/eLrjNReh2eo",
+    "topic": "exam",
+    "country": "ru",
+    "subjects": [
+      "math"
+    ],
+    "candidate": true,
+    "note": "Приглашение из открытой публикации. Проверьте название, доступ и активность после входа в ВК."
+  },
+  {
+    "platform": "vk",
+    "name": "Школково · физика с куратором",
+    "url": "https://vk.me/join/w41yxl0kIR0ekT6INHfvOC0hYhD5HyZ2B48=",
+    "evidence": "https://rutube.ru/video/9110edfcee4f0b5ef13a699cba091df3/",
+    "topic": "exam",
+    "country": "ru",
     "subjects": [
       "physics"
     ],
-    "candidate": true
+    "candidate": true,
+    "note": "Приглашение из открытой публикации. Проверьте название, доступ и активность после входа в ВК."
+  },
+  {
+    "platform": "vk",
+    "name": "Олимпиадная физика · обсуждение задач",
+    "url": "https://vk.me/join/AJQ1d_/VehWrUFpKqDRRUOqn",
+    "evidence": "https://rutube.ru/video/7b9d5b37dab2921f3939bd85b66411a7/",
+    "topic": "exam",
+    "country": "ru",
+    "subjects": [
+      "physics"
+    ],
+    "candidate": true,
+    "note": "Приглашение из открытой публикации. Проверьте название, доступ и активность после входа в ВК."
+  },
+  {
+    "platform": "vk",
+    "name": "ДВИ по химии МГУ · подготовка",
+    "url": "https://vk.me/join/3hGU5u9XTjaqUrSW4Vw23T5_bpT5nk1lAeg=",
+    "evidence": "https://vkchats.ru/chat/b373fe33-b1cf-42df-a99e-570a6b6e8148",
+    "topic": "exam",
+    "country": "ru",
+    "subjects": [
+      "chem"
+    ],
+    "candidate": true,
+    "note": "Приглашение из открытой публикации. Проверьте название, доступ и активность после входа в ВК."
+  },
+  {
+    "platform": "vk",
+    "name": "Обществознание ЕГЭ · летняя школа",
+    "url": "https://vk.me/join/WWR0DeldiIxfD9KaEz8ghrq/l11bAr2jNME=",
+    "evidence": "https://rutube.ru/video/4f258711ff748eb0f7a6236592b53118/",
+    "topic": "exam",
+    "country": "ru",
+    "subjects": [
+      "social"
+    ],
+    "candidate": true,
+    "note": "Приглашение из открытой публикации. Проверьте название, доступ и активность после входа в ВК."
+  },
+  {
+    "platform": "vk",
+    "name": "Разговорный английский · Real Talk Тюмень",
+    "url": "https://vk.me/join/AJQ1d9ouQhbcGb5No3OQK6a9",
+    "evidence": "https://real-talk.orgs.biz/",
+    "topic": "exam",
+    "country": "ru",
+    "subjects": [
+      "english"
+    ],
+    "candidate": true,
+    "note": "Приглашение из открытой публикации. Проверьте название, доступ и активность после входа в ВК."
+  },
+  {
+    "platform": "vk",
+    "name": "Шахматный клуб ЭФ МГУ · новички",
+    "url": "https://vk.me/join/AJQ1d8fTChxrRBbKK67v3fLm",
+    "evidence": "https://www.econ.msu.ru/students/life/Chess_club/",
+    "topic": "exam",
+    "country": "ru",
+    "subjects": [
+      "chess"
+    ],
+    "candidate": true,
+    "note": "Приглашение из открытой публикации. Проверьте название, доступ и активность после входа в ВК."
+  },
+  {
+    "platform": "vk",
+    "name": "Шахматный клуб ЭФ МГУ · любители",
+    "url": "https://vk.me/join/AJQ1dyooHB2xxVy5vfiEpJlD",
+    "evidence": "https://www.econ.msu.ru/students/life/Chess_club/",
+    "topic": "exam",
+    "country": "ru",
+    "subjects": [
+      "chess"
+    ],
+    "candidate": true,
+    "note": "Приглашение из открытой публикации. Проверьте название, доступ и активность после входа в ВК."
+  },
+  {
+    "platform": "vk",
+    "name": "Музыка · уроки игры на барабанах",
+    "url": "https://vk.me/join/OZradGbgkrANaaeI2GL/pp_BYyEq2ovzT8w=",
+    "evidence": "https://tmaks.ru/c/vk/dolgovpublic",
+    "topic": "exam",
+    "country": "ru",
+    "subjects": [
+      "music"
+    ],
+    "candidate": true,
+    "note": "Приглашение из открытой публикации. Проверьте название, доступ и активность после входа в ВК."
+  },
+  {
+    "platform": "vk",
+    "name": "Русский язык ОГЭ · учебная беседа с Ксюшей Суминой",
+    "url": "https://vk.me/join/AZQ1dxW7lB/d/R19u5NlZgpH",
+    "evidence": "https://t.me/s/oge_s_ksushey/10175",
+    "topic": "exam",
+    "country": "ru",
+    "subjects": [
+      "russian"
+    ],
+    "candidate": true,
+    "note": "Приглашение из открытой публикации. Проверьте название, доступ и активность после входа в ВК."
   }
 ]

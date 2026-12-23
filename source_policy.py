@@ -1,6 +1,7 @@
 """Проверка назначения беседы. Текст запроса родителя проверяется отдельно."""
 import re
 import unicodedata
+from datetime import datetime, timezone
 from niches import SUBJECT,normalize_text
 
 EXCLUDE=re.compile(
@@ -10,7 +11,9 @@ EXCLUDE=re.compile(
     r"мкр\w*|сосед\w*|подъезд\w*|квартир\w*|коммунал\w*|управляющ\w+ компани\w*|новострой\w*|"
     r"район\w*|городск\w+ чат\w*|чат (?:дом\w*|района|города|класс[аов]*)|все обо всем|"
     r"болтал\w*|флуд\w*|барахол\w*|куплю|продам|отдам|услуги района|знакомств\w*|ваканси\w*|"
-    r"готов\w+ ответ\w*|слив\w* (?:[ео]гэ|ответ\w*)|гдз|казино|крипт\w*|ставки|заработ\w*|"
+    r"готов\w+ ответ\w*|слив\w* (?:[ео]гэ|ответ\w*)|ответы (?:на |по )?[ео]гэ|[ео]гэ ответы(?! на вопрос)|"
+    r"(?:купить|куплю|продам|забрать|бесплатные) (?:ответы|вип)|закрытая группа|домов\w+ чат|"
+    r"гдз|казино|крипт\w*|ставки|заработ\w*|"
     r"розыгрыш\w*|покупк\w+ (?:лид\w*|заяв\w*)|продаж\w+ (?:лид\w*|заяв\w*)|инвестиц\w*)\b"
     r"|18\+|(?:^|\W)(?:ж[.\s-]*к[.\s-]*х|ж[.\s-]*к|т[.\s-]*с[.\s-]*ж)(?:$|\W|\d)"
     r"|\b(?:moms?|mommies|mothers|parents|mama|мамочки|мамы|мамский)(?=\d|[а-яё]|\b)")
@@ -27,6 +30,16 @@ def normal_title(text):
 
 def excluded_title(text):
     return bool(EXCLUDE.search(normal_title(text)))
+
+
+def stale_message(message):
+    """Старые публикации в редко обновляемых группах пропускаем с продвижением позиции."""
+    stamp=getattr(message,"date",None)
+    if not isinstance(stamp,datetime):
+        return False
+    if stamp.tzinfo is None:
+        stamp=stamp.replace(tzinfo=timezone.utc)
+    return (datetime.now(timezone.utc)-stamp).total_seconds()>48*3600
 
 def topic_for(text):
     title=normal_title(text)

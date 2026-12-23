@@ -7,6 +7,7 @@ import logging
 import os
 from pathlib import Path
 import re
+import sqlite3
 import sys
 import time
 from urllib.parse import urlsplit
@@ -17,7 +18,7 @@ from aiogram.utils.token import TokenValidationError
 from dotenv import dotenv_values
 from playwright.async_api import Error as BrowserError
 
-from bot_api import ConfigError, Radar, normal, positive
+from bot_api import ConfigError, Radar, normal, positive, daily_leads, completed_days
 from activity import Activity, INVITE
 from member_auto import Joiner, login, approved_rows, DEFER, active_chat, RETIRED
 from source_policy import excluded_title, topic_for
@@ -30,7 +31,7 @@ from store import открыть, отпечаток, load_preferences, save_pre
 from web_chats import browser_session, load_web_chats, WebChatReader, chat_address
 
 LABELS = {"vk":"ВК","max":"MAX"}
-ALL_LABELS = {**LABELS,"telegram":"Telegram"}
+ALL_LABELS = {**LABELS,"telegram":"Telegram","sites":"Сайты"}
 STOP = {"limited":"ограничение частоты", "blocked":"доступ не подтверждён",
         "login":"нужно войти", "challenge":"проверка на сайте", "tab":"вкладка закрылась"}
 IDENTITY = "tutor-radar-member-v1"
@@ -147,16 +148,7 @@ class MemberScan:
             self.radar.counts[platform]=sum(c.platform==platform for c in chats)
 
     def clean_local(self):
-        if self.radar.owner:
-            return
-        # Удаляем текст из локальной выдачи, но запоминаем его отпечаток,
-        # чтобы при следующем чтении тихой группы он не вернулся как новая заявка.
-        cutoff=int(time.time())-7*86400
-        db=self.radar.db
-        with db:
-            db.execute("""INSERT OR IGNORE INTO seen (chat_id,msg_id,hash)
-                          SELECT 'local',hash,hash FROM outbox WHERE created<?""",(cutoff,))
-            db.execute("DELETE FROM outbox WHERE created<?",(cutoff,))
+        self.radar.clean_local()
 
     async def visit(self, page, reader, chat, *, opened=False):
         # Обычный переход внутри одной вкладки. Данные страницы проверяются заново после каждого перехода.
@@ -202,6 +194,9 @@ class MemberScan:
                        quiet=0,stop=self.stopped.get(p)) for p in LABELS}
         start=time.monotonic()
         profile=load_preferences(self.radar.db,self.radar.owner)
+        if diagnostic:
+            report["preview"]={p:dict(matches=0,unique=0) for p in LABELS}
+            fingerprints=set()
         ordered=self.chats
         if profile and not diagnostic:
             ranking=self.activity.rows(self.chats,profile)
@@ -231,13 +226,26 @@ class MemberScan:
             self.radar.status[key]="доступен" if status=="read" else "пусто"
             rec["texts"]+=len(texts)
             if diagnostic:
+                src=self.radar.scoped(source)
+                if src is not None:
+                    preview=report["preview"][p]
+                    for text in texts:
+                        if not self.radar.matches(src,SocialMessage("preview",text,chat.url),None):
+                            continue
+                        preview["matches"]+=1
+                        fingerprint=отпечаток(text)
+                        if fingerprint not in fingerprints:
+                            fingerprints.add(fingerprint)
+                            preview["unique"]+=1
                 return
             with self.radar.db:
+                self.radar.mark_read(p)
                 profile=load_preferences(self.radar.db,self.radar.owner)
+                initial=True
                 if profile and self.radar.scoped(source) is not None:
-                    self.activity.observe(chat,texts,profile)
+                    initial=self.activity.observe(chat,texts,profile)
                 for text in texts:
-                    self.radar.put(source,SocialMessage("web-"+отпечаток(text),text,chat.url))
+                    self.radar.put(source,SocialMessage("web-"+отпечаток(text),text,chat.url),initial=initial)
             if self.quiet and key not in self.organized:
                 if await quiet_chat(page,chat):
                     self.organized.add(key)
@@ -317,7 +325,7 @@ class MemberScan:
 def print_report(report):
     for p,label in LABELS.items():
         row=report[p]
-        print(f"{label} · привязано {row['bound']}, с текстом {row['read']}, пусто {row['empty']}, "
+        print(f"{label} · привязано {row['bound']}, читается {row['read']+row['empty']}, с текстом {row['read']}, пусто {row['empty']}, "
               f"ошибок {row['error']}, пропущено {row['skipped']}, текстов {row['texts']}", flush=True)
         if row.get("stop"):
             print(f"{label} · {STOP[row['stop']]}. Проверка приостановлена до перезапуска.", flush=True)
@@ -325,6 +333,12 @@ def print_report(report):
           + time.strftime("%Y-%m-%d %H:%M:%S",time.localtime(report['updated'])),flush=True)
     if report.get("cycle_seconds"):
         print(f"От начала предыдущего обхода до начала этого — {report['cycle_seconds']} с.",flush=True)
+    if "preview" in report:
+        preview=report["preview"]
+        counts=", ".join(f"{label} {preview[p]['matches']}" for p,label in LABELS.items())
+        number=sum(row["unique"] for row in preview.values())
+        print(f"Проба фильтров на видимой ленте · {counts}, после удаления повторов {number}. "
+              "Без отправки и записи в суточную статистику.",flush=True)
     if "invites" in report:
         print(f"Вступление · ждём одобрения или подтверждения {report['invites']}",flush=True)
     if "auto" in report:
@@ -362,7 +376,7 @@ async def rounds(folder, scan, interval, *, once=False, join=None, rows=None):
         print_report(stats)
         if once:
             return int(any(stats[p]["error"] or stats[p]["skipped"] or
-                           stats[p]["bound"] and not stats[p]["read"] for p in LABELS))
+                           stats[p]["bound"] and not (stats[p]["read"] or stats[p]["empty"]) for p in LABELS))
         if not scan.chats and not stats.get("invites") and not stats.get("auto",{}).get("queued"):
             if join is None or not any(s["status"]=="error" for s in join.state.values()):
                 logging.warning("Нет доступных групп. Проверьте авторизацию и приглашения через --setup и --more.")
@@ -383,6 +397,47 @@ def local_filters(settings):
     if unknown not in ("yes","no"):
         raise ConfigError("ALLOW_UNKNOWN_FORMAT принимает yes или no.")
     return Preferences(options("SUBJECTS",SUBJECTS),options("COUNTRIES",COUNTRIES),unknown=="yes")
+
+
+def preview_profile(folder,settings):
+    """При диагностике берём сохранённые фильтры этого получателя без изменения рабочей базы."""
+    path=folder/"leads.sqlite3"
+    recipient=settings.get("LEAD_RECIPIENT_ID","")
+    if settings.get("BOT_TOKEN") and recipient and path.is_file():
+        owner=positive(recipient,"LEAD_RECIPIENT_ID")
+        with closing(sqlite3.connect(path.resolve().as_uri()+"?mode=ro",uri=True)) as db:
+            profile=load_preferences(db,owner)
+            if profile is not None:
+                return profile
+    return local_filters(settings)
+
+
+def daily(folder, settings):
+    path=folder/("leads.sqlite3" if settings.get("BOT_TOKEN") else "local-leads.sqlite3")
+    if not path.is_file():
+        print("Данных по заявкам пока нет. Начните мониторинг.")
+        return 2
+    with closing(открыть(path)) as db:
+        if not db.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='lead_events'").fetchone():
+            print("Счётчик начнёт работать после запуска новой версии.")
+            return 2
+        print("Уникальные заявки за последние 24 часа · новые / первый снимок / отправлено новых")
+        now=int(time.time())
+        counts=daily_leads(db,now)
+        for p,label in ALL_LABELS.items():
+            row=counts.get(p,dict(new=0,history=0,delivered=0))
+            print(f"{label} · {row['new']} / {row['history']} / {row['delivered']}")
+        total=sum(row["new"] for row in counts.values())
+        print(f"Всего новых · {total}. До 50 осталось {max(0,50-total)}, до 100 осталось {max(0,100-total)}.")
+        days=completed_days(db,now)
+        if days:
+            print("Последние 7 завершённых дней по Москве · только дни с данными")
+            for label,row in days.items():
+                hours=", ".join(f"{name} {row['hours'][p]}/24" for p,name in ALL_LABELS.items() if p in row["hours"])
+                print(f"{label} · новых {row['new']}, из них отправлено {row['delivered']} · "
+                      f"часов с успешной проверкой — {hours or 'нет данных'}")
+            print("Час учитывается, если за него удалось проверить хотя бы один источник площадки.")
+    return 0
 
 
 def top(folder):
@@ -455,6 +510,13 @@ async def run(root,settings,mode):
     if mode=="--tg-login":
         import edu_telegram
         return await edu_telegram.login(folder,settings)
+    if mode=="--daily":
+        return daily(folder,settings)
+    sites=settings.get("SITES_ENABLED","no")
+    if sites not in {"yes","no"}:
+        raise ConfigError("SITES_ENABLED принимает yes или no.")
+    use_sites=mode=="--sites" or (sites=="yes" and mode in {"--start","--run"})
+    solo=mode in {"--tg","--sites"}
     telegram=settings.get("TELEGRAM_ENABLED","no")
     if telegram not in {"yes","no"}:
         raise ConfigError("TELEGRAM_ENABLED принимает yes или no.")
@@ -467,15 +529,15 @@ async def run(root,settings,mode):
         return top(folder)
     if mode=="--leads":
         return local_leads(folder)
-    rows=catalog_rows(root) if mode!="--tg" else []
+    rows=catalog_rows(root) if not solo else []
     extras=[]
-    if mode!="--tg" and (root/"more"/"chat_catalog.json").exists():
+    if not solo and (root/"more"/"chat_catalog.json").exists():
         extras=catalog_rows(root/"more")
     bundled=rows+extras
-    if mode!="--tg" and (folder/"selected"/"chat_catalog.json").exists():
+    if not solo and (folder/"selected"/"chat_catalog.json").exists():
         extras+=[r for r in catalog_rows(folder/"selected") if r["key"] not in RETIRED]
     retired=set()
-    auto_rows=discovered_rows(folder,retired) if mode!="--tg" else []
+    auto_rows=discovered_rows(folder,retired) if not solo else []
     extras+=auto_rows
     all_rows=rows+extras
     extras=[r for r in extras if r.get("topic")!="parents"]
@@ -504,22 +566,29 @@ async def run(root,settings,mode):
     if mode=="--status":
         report=folder/"status.json"
         tg=folder/"tg-status.json"
+        site_status=folder/"sites-status.json"
+        if site_status.exists():
+            last=json.loads(site_status.read_text("utf8"))
+            print("Заказы · "+time.strftime("%Y-%m-%d %H:%M:%S",time.localtime(last["updated"]))+
+                  f" · проверено страниц {last['checked']}, ошибок {last['failed']}, "
+                  f"сегодня и вчера {last['fresh']}, добавлено {last['matched']}.")
         if tg.exists():
             data=json.loads(tg.read_text("utf8"))
             print("Последний завершённый проход Telegram · "+
                   time.strftime("%Y-%m-%d %H:%M:%S",time.localtime(data["updated"])))
-            print(f"Групп {data['bound']}, с новыми текстами {data['read']}, без новых текстов {data['empty']}, "
+            print(f"Групп {data['bound']}, доступно {data['read']+data['empty']}, "
+                  f"с новыми текстами {data['read']}, без новых текстов {data['empty']}, "
                   f"ошибок {data['error']}, текстов {data['texts']}, за {data['seconds']} с.")
         if not report.exists():
-            if tg.exists():
+            if tg.exists() or site_status.exists():
                 return 0
             print("Завершённых проходов ещё нет.")
             return 2
         print("Последний завершённый проход")
         print_report(json.loads(report.read_text("utf8")))
         return 0
-    chats=bindings(all_rows,path,retired) if mode!="--tg" else []
-    if mode not in {"--check","--login","--tg"} and path.exists() and len(chats)!=len(load_web_chats(path)):
+    chats=bindings(all_rows,path,retired) if not solo else []
+    if not solo and mode not in {"--check","--login"} and path.exists() and len(chats)!=len(load_web_chats(path)):
         # Храним локальную копию старых привязок. Никакого выхода из бесед на сайтах.
         from web_chats import save_web_chats
         backup=folder/"bindings.before-subject-filter.json"
@@ -554,12 +623,15 @@ async def run(root,settings,mode):
         if len(join.stopped)==len(LABELS):
             return 2
         print("Переходим к фоновому подключению и чтению групп.",flush=True)
-    if not chats and join is None and not use_tg:
+    if not chats and join is None and not (use_tg or use_sites):
         print("Рабочие группы не подключены. Запустите start.bat или sh start.sh. Для ручной проверки есть --setup.")
         return 2
     if mode=="--check":
         with closing(открыть(":memory:")) as db:
-            return await rounds(folder,MemberScan(chats,Radar(db,0,{})),0,once=True)
+            save_preferences(db,0,preview_profile(folder,settings))
+            radar=Radar(db,0,{},topic=settings.get("CHAT_TOPIC",""),query=settings.get("CHAT_QUERY",""))
+            update_metadata(radar,all_rows,chats)
+            return await rounds(folder,MemberScan(chats,radar),0,once=True)
     token=settings.get("BOT_TOKEN")
     owner=positive(settings.get("LEAD_RECIPIENT_ID",""),"LEAD_RECIPIENT_ID") if token else 0
     interval=positive(settings.get("CYCLE_PAUSE","90"),"CYCLE_PAUSE")
@@ -573,6 +645,9 @@ async def run(root,settings,mode):
         raise ConfigError("Проверьте CHAT_TOPIC и QUIET в member.env.")
     with closing(открыть(folder/("leads.sqlite3" if token else "local-leads.sqlite3"))) as db:
         radar=Radar(db,owner,{},topic=topic,query=settings.get("CHAT_QUERY",""))
+        if use_sites:
+            import job_boards
+            job_boards.configure(radar)
         if use_tg:
             edu_telegram.configure(radar,groups)
         update_metadata(radar,all_rows,chats)
@@ -581,10 +656,13 @@ async def run(root,settings,mode):
             scan.stopped.update(join.stopped)
 
         async def workers():
-            if not use_tg:
+            web=bool(chats or join)
+            if web and not use_tg and not use_sites:
                 return await rounds(folder,scan,interval,join=join,rows=all_rows)
-            if mode=="--tg" or not (chats or join):
+            if use_tg and not web and not use_sites:
                 return await edu_telegram.monitor(root,folder,settings,radar)
+            if use_sites and not web and not use_tg:
+                return await job_boards.monitor(folder,radar)
             async def telegram_worker():
                 try:
                     await edu_telegram.monitor(root,folder,settings,radar)
@@ -592,8 +670,12 @@ async def run(root,settings,mode):
                     logging.warning("Чтение Telegram остановлено. %s",exc)
                     radar.counts["telegram_error"]=True
             async with asyncio.TaskGroup() as tasks:
-                tasks.create_task(telegram_worker())
-                tasks.create_task(rounds(folder,scan,interval,join=join,rows=all_rows))
+                if use_tg:
+                    tasks.create_task(telegram_worker())
+                if web:
+                    tasks.create_task(rounds(folder,scan,interval,join=join,rows=all_rows))
+                if use_sites:
+                    tasks.create_task(job_boards.monitor(folder,radar))
             return 0
 
         if not token:
@@ -607,7 +689,7 @@ async def run(root,settings,mode):
             print("Локальная выдача включена. Команда для просмотра — python member_radar.py --leads",flush=True)
             return await workers()
         ready=asyncio.Event()
-        if (mode=="--start" or use_tg) and load_preferences(db,owner) is None:
+        if (mode=="--start" or use_tg or use_sites) and load_preferences(db,owner) is None:
             save_preferences(db,owner,local_filters(settings))
         if load_preferences(db,owner) is not None:
             ready.set()
@@ -642,13 +724,13 @@ def main():
     logging.getLogger("aiogram").setLevel(logging.WARNING)
     root=Path(__file__).resolve().parent
     mode=sys.argv[1:] or ["--run"]
-    if len(mode)!=1 or mode[0] not in {"--run","--check","--status","--setup","--login","--start","--top","--leads","--more","--discover","--add","--tg","--tg-login"}:
-        print("python member_radar.py [--tg-login | --tg | --start | --setup | --login | --check | --run | --status | --leads | --top | --more | --discover | --add]")
+    if len(mode)!=1 or mode[0] not in {"--run","--check","--status","--setup","--login","--start","--top","--leads","--more","--discover","--add","--tg","--tg-login","--sites","--daily"}:
+        print("python member_radar.py [--tg-login | --tg | --sites | --start | --setup | --login | --check | --run | --status | --daily | --leads | --top | --more | --discover | --add]")
         return 2
     try:
         config=dotenv_values(root/"member.env",encoding="utf-8-sig",interpolate=False)
         keys=("MEMBER_DATA","BOT_TOKEN","LEAD_RECIPIENT_ID","CYCLE_PAUSE","CHAT_TOPIC","CHAT_QUERY","QUIET","AUTO_NEW",
-              "SUBJECTS","COUNTRIES","ALLOW_UNKNOWN_FORMAT","API_ID","API_HASH","TELEGRAM_ENABLED")
+              "SUBJECTS","COUNTRIES","ALLOW_UNKNOWN_FORMAT","API_ID","API_HASH","TELEGRAM_ENABLED","SITES_ENABLED")
         settings={k:(os.environ.get(k,config.get(k)) or "").strip() for k in keys}
         return asyncio.run(run(root,{k:v for k,v in settings.items() if v},mode[0]))
     except (ConfigError,SourceError) as error:

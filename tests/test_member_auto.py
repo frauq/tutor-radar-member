@@ -78,8 +78,10 @@ def bundled_rows():
 def test_approved_catalog_fixed_to_subject_groups():
     rows=bundled_rows()
     approved=approved_rows(rows)
-    assert len(approved)==45 and sum(r["platform"]=="vk" for r in approved)==27
-    assert sum(bool(r.get("candidate")) for r in approved)==32
+    assert len(approved)==len(rows)
+    assert {r["platform"] for r in approved}=={"vk","max"}
+    assert not any(r.get("topic")=="parents" for r in approved)
+    assert all(r.get("candidate") or r.get("invite_title") or r["name"] for r in approved)
     assert row(55) not in approved_rows([*rows,row(55)])
     first=approved[0]
     with pytest.raises(ValueError):

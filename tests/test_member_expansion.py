@@ -45,15 +45,15 @@ def test_service_upgrade_joins_subject_groups_without_reentering_old(tmp_path):
         async def cycle(folder,scan,interval,**kwargs):
             scan.pause=scan.settle=kwargs["join"].pause=0
             result=await scan.cycle(page,**kwargs)
-            assert result["vk"]["read"]==27
-            assert result["max"]["read"]==18
+            assert result["vk"]["read"]==sum(row["platform"]=="vk" for row in chosen)
+            assert result["max"]["read"]==sum(row["platform"]=="max" for row in chosen)
             assert scan.radar.pending()==1
             return 0
         with patch("member_radar.catalog_rows",return_value=chosen),patch("member_radar.approved_rows",return_value=chosen),patch("member_radar.browser_session",local),patch("member_radar.rounds",side_effect=cycle):
             assert await run(tmp_path,{"QUIET":"no"},"--run")==0
-            assert len(events)==32
+            assert len(events)==len(chosen)-len(old)>0
             assert await run(tmp_path,{"QUIET":"no"},"--run")==0
-            assert len(events)==32
+            assert len(events)==len(chosen)-len(old)
     simulate(scenario)
 
 
