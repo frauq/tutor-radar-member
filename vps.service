@@ -1,0 +1,30 @@
+[Unit]
+Description=Tutor Radar
+After=network-online.target
+Wants=network-online.target
+StartLimitIntervalSec=900
+StartLimitBurst=3
+
+[Service]
+User=tutor-radar
+Group=tutor-radar
+WorkingDirectory=/opt/tutor-radar
+Environment=HOME=/var/lib/tutor-radar
+Environment=MEMBER_DATA=/var/lib/tutor-radar/member-data
+Environment=LANG=C.UTF-8
+ExecStart=/opt/tutor-radar/.venv/bin/python -B -u -X utf8 /opt/tutor-radar/member_radar.py --run
+Restart=on-failure
+RestartSec=90
+RestartPreventExitStatus=2
+MemoryAccounting=yes
+MemoryHigh=1024M
+MemoryMax=1344M
+PrivateTmp=yes
+NoNewPrivileges=yes
+ProtectHome=yes
+ProtectSystem=full
+UMask=0077
+TimeoutStopSec=30
+
+[Install]
+WantedBy=multi-user.target

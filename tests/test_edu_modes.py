@@ -8,6 +8,26 @@ from store import load_preferences
 from setup_menu import info_panel
 from social import Source, SocialMessage
 
+def test_vps_login_enables_first_headless_join_only_after_both_accounts(tmp_path):
+    from contextlib import asynccontextmanager
+    from member_radar import validate_directory
+    folder=tmp_path/"member-data"
+    validate_directory(folder)
+    journal=folder/"invites.json"
+    @asynccontextmanager
+    async def browser(directory,*,background):
+        assert not background and directory==folder
+        yield object()
+    with patch("member_radar.browser_session",browser),patch("member_radar.single_tab",new_callable=AsyncMock),\
+         patch("member_radar.login",side_effect=[True,False,True,True,True,True]):
+        assert asyncio.run(run(tmp_path,{},"--vps-login"))==2
+        assert not journal.exists()
+        assert asyncio.run(run(tmp_path,{},"--vps-login"))==0
+        assert json.loads(journal.read_text())=={}
+        journal.write_text('{"one":{"status":"pending"}}')
+        assert asyncio.run(run(tmp_path,{},"--vps-login"))==0
+        assert json.loads(journal.read_text())["one"]["status"]=="pending"
+
 def test_tg_only_uses_saved_filters_and_no_browser(tmp_path):
     setup_catalog(tmp_path)
     async def telegram(root,folder,settings,radar):

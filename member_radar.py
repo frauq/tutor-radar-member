@@ -548,6 +548,21 @@ def add_recommendation(folder,choices,number,topic="tutoring",country=None):
 async def run(root,settings,mode):
     folder=Path(settings.get("MEMBER_DATA") or root/"member-data")
     validate_directory(folder)
+    if mode=="--vps-login":
+        # The graphical step exits before systemd starts the headless browser.
+        async with browser_session(folder,background=False) as ctx:
+            page=await single_tab(ctx)
+            for p,label in LABELS.items():
+                if not await login(page,p):
+                    print(f"{label} · вход не подтверждён. Повторите подключение.",flush=True)
+                    return 2
+        # --run uses the journal to distinguish a new web setup from sites-only mode.
+        try:
+            with (folder/"invites.json").open("x",encoding="utf8") as journal:
+                journal.write("{}")
+        except FileExistsError:
+            pass
+        return 0
     if mode=="--tg-login":
         import edu_telegram
         return await edu_telegram.login(folder,settings)
@@ -780,7 +795,7 @@ def main():
     logging.getLogger("aiogram").setLevel(logging.WARNING)
     root=Path(__file__).resolve().parent
     mode=sys.argv[1:] or ["--run"]
-    if len(mode)!=1 or mode[0] not in {"--run","--check","--status","--setup","--login","--start","--top","--leads","--more","--discover","--add","--tg","--tg-login","--tg-check","--sites","--sites-check","--daily"}:
+    if len(mode)!=1 or mode[0] not in {"--run","--check","--status","--setup","--login","--vps-login","--start","--top","--leads","--more","--discover","--add","--tg","--tg-login","--tg-check","--sites","--sites-check","--daily"}:
         print("python member_radar.py [--tg-login | --tg | --tg-check | --sites | --sites-check | --start | --setup | --login | --check | --run | --status | --daily | --leads | --top | --more | --discover | --add]")
         return 2
     try:
