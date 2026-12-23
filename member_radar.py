@@ -1,6 +1,7 @@
 """Одна вкладка для групп, к которым подключены отдельные рабочие профили."""
 import asyncio
 from contextlib import closing
+from datetime import datetime, timedelta
 from hashlib import sha256
 import json
 import logging
@@ -19,8 +20,9 @@ from dotenv import dotenv_values
 from playwright.async_api import Error as BrowserError
 
 from bot_api import ConfigError, Radar, normal, positive, daily_leads, completed_days
-from activity import Activity, INVITE
+from activity import Activity, INVITE, scan_priority
 from member_auto import Joiner, login, approved_rows, DEFER, active_chat, RETIRED
+from job_boards import published, MSK
 from source_policy import excluded_title, topic_for
 from niches import Preferences, SUBJECTS, COUNTRIES
 from catalog import catalog_rows, group_address, TOPICS
@@ -128,6 +130,24 @@ def register_discoveries(join,rows,additions):
         rows.extend(additions)
 
 
+class VisibleTexts(list):
+    """Метки принадлежат ровно тому же снимку ленты, что и текст."""
+    def __init__(self,batch):
+        super().__init__(batch["texts"])
+        self.dates=batch.get("dates",[])
+
+
+def dated_texts(texts,today):
+    dates=getattr(texts,"dates",[])
+    for index,text in enumerate(texts):
+        label=dates[index].strip().lower() if index<len(dates) else ""
+        if re.fullmatch(r"\d\d\.\d\d",label):
+            label+="."+str(today.year-(today.month==1 and label.endswith(".12")))
+        day=published(label,today) if re.fullmatch(
+            r"сегодня|вчера|\d{1,2} [а-я]+(?: 20\d\d)?|\d\d\.\d\d\.20\d\d",label) else None
+        yield text,day
+
+
 class MemberScan:
     def __init__(self, chats, radar, *, quiet=False, pause=3, settle=0.8, timeout=14,auto_new=True):
         self.chats = chats
@@ -168,7 +188,7 @@ class MemberScan:
                 warning=await page.evaluate(GUARD)
                 if warning:
                     return warning,[]
-                batch=await reader._extract(page,chat)
+                batch=await reader._extract(page,chat,latest=True)
                 if batch.get("error")=="empty":
                     empty_at=empty_at or time.monotonic()
                     if time.monotonic()-empty_at>=min(self.timeout/2,2.5):
@@ -178,9 +198,9 @@ class MemberScan:
                 if batch.get("texts"):
                     if self.settle:
                         await asyncio.sleep(self.settle)
-                        batch=await reader._extract(page,chat)
+                        batch=await reader._extract(page,chat,latest=True)
                     if batch.get("texts") and chat_address(chat.platform,page.url)==chat.url:
-                        return "read",batch["texts"]
+                        return "read",VisibleTexts(batch)
                 await asyncio.sleep(min(.3,self.timeout/5))
             return "error",[]
         except BrowserError:
@@ -197,10 +217,13 @@ class MemberScan:
         if diagnostic:
             report["preview"]={p:dict(matches=0,unique=0) for p in LABELS}
             fingerprints=set()
+            today=datetime.now(MSK).date()
+            recent=set()
+            report["window"]={p:dict(yesterday=0,today=0,undated=0,active=0,productive=0) for p in LABELS}
         ordered=self.chats
         if profile and not diagnostic:
             ranking=self.activity.rows(self.chats,profile)
-            score={r["key"]:(-r["leads"],-r["new"]) for r in ranking}
+            score={r["key"]:scan_priority(r) for r in ranking}
             ordered=sorted(self.chats,key=lambda c:score[c.catalog_id])
 
         async def read_one(chat,*,opened=False):
@@ -229,15 +252,30 @@ class MemberScan:
                 src=self.radar.scoped(source)
                 if src is not None:
                     preview=report["preview"][p]
-                    for text in texts:
+                    window=report["window"][p]
+                    active=productive=False
+                    for text,day in dated_texts(texts,today):
+                        current=day in (today,today-timedelta(days=1))
+                        active |= current
                         if not self.radar.matches(src,SocialMessage("preview",text,chat.url),None):
                             continue
                         preview["matches"]+=1
                         fingerprint=отпечаток(text)
+                        if day is None:
+                            window["undated"]+=1
+                        if current and fingerprint not in recent:
+                            recent.add(fingerprint)
+                            window["today" if day==today else "yesterday"]+=1
+                            productive=True
                         if fingerprint not in fingerprints:
                             fingerprints.add(fingerprint)
                             preview["unique"]+=1
+                    window["active"]+=int(active)
+                    window["productive"]+=int(productive)
                 return
+            received=datetime.now(MSK).date()
+            texts=[text for text,day in dated_texts(texts,received)
+                   if day is None or day in (received,received-timedelta(days=1))]
             with self.radar.db:
                 self.radar.mark_read(p)
                 profile=load_preferences(self.radar.db,self.radar.owner)
@@ -339,6 +377,9 @@ def print_report(report):
         number=sum(row["unique"] for row in preview.values())
         print(f"Проба фильтров на видимой ленте · {counts}, после удаления повторов {number}. "
               "Без отправки и записи в суточную статистику.",flush=True)
+    for platform,window in report.get("window",{}).items():
+        print(f"{LABELS[platform]} · за два дня активных групп {window['active']}, с уникальными заявками {window['productive']}. "
+              f"Вчера {window['yesterday']}, сегодня {window['today']}. Совпадений без даты вне подсчёта {window['undated']}.",flush=True)
     if "invites" in report:
         print(f"Вступление · ждём одобрения или подтверждения {report['invites']}",flush=True)
     if "auto" in report:
@@ -355,12 +396,12 @@ def update_metadata(radar,rows,chats):
                                                        "names":[row["name"],*row.get("aliases",[])]}
 
 
-async def rounds(folder, scan, interval, *, once=False, join=None, rows=None):
+async def rounds(folder, scan, interval, *, once=False, join=None, rows=None, browser_home=None):
     previous=None
     while True:
         started=time.monotonic()
         # После обхода Chromium закрывается, освобождая память до следующего прохода.
-        async with browser_session(folder,background=True) as context:
+        async with browser_session(browser_home or folder,background=True) as context:
             page=await single_tab(context)
             stats=await scan.cycle(page,diagnostic=once,join=join,rows=rows)
         if previous is not None:
@@ -510,6 +551,21 @@ async def run(root,settings,mode):
     if mode=="--tg-login":
         import edu_telegram
         return await edu_telegram.login(folder,settings)
+    if mode in {"--tg-check","--sites-check"}:
+        with closing(открыть(":memory:")) as db:
+            save_preferences(db,0,preview_profile(folder,settings))
+            radar=Radar(db,0,{},topic=settings.get("CHAT_TOPIC",""),query=settings.get("CHAT_QUERY",""))
+            if mode=="--sites-check":
+                import job_boards
+                return await job_boards.monitor(folder,radar,audit=True)
+            import edu_telegram
+            path=folder/("leads.sqlite3" if settings.get("BOT_TOKEN") else "local-leads.sqlite3")
+            if path.is_file():
+                with closing(sqlite3.connect(path.resolve().as_uri()+"?mode=ro",uri=True)) as old:
+                    if old.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='source_offsets'").fetchone():
+                        db.executemany("INSERT OR REPLACE INTO source_offsets(source,position) VALUES (?,?)",
+                                       old.execute("SELECT source,position FROM source_offsets WHERE source LIKE 'tg-origin:%'"))
+            return await edu_telegram.monitor(root,folder,settings,radar,audit=True)
     if mode=="--daily":
         return daily(folder,settings)
     sites=settings.get("SITES_ENABLED","no")
@@ -724,8 +780,8 @@ def main():
     logging.getLogger("aiogram").setLevel(logging.WARNING)
     root=Path(__file__).resolve().parent
     mode=sys.argv[1:] or ["--run"]
-    if len(mode)!=1 or mode[0] not in {"--run","--check","--status","--setup","--login","--start","--top","--leads","--more","--discover","--add","--tg","--tg-login","--sites","--daily"}:
-        print("python member_radar.py [--tg-login | --tg | --sites | --start | --setup | --login | --check | --run | --status | --daily | --leads | --top | --more | --discover | --add]")
+    if len(mode)!=1 or mode[0] not in {"--run","--check","--status","--setup","--login","--start","--top","--leads","--more","--discover","--add","--tg","--tg-login","--tg-check","--sites","--sites-check","--daily"}:
+        print("python member_radar.py [--tg-login | --tg | --tg-check | --sites | --sites-check | --start | --setup | --login | --check | --run | --status | --daily | --leads | --top | --more | --discover | --add]")
         return 2
     try:
         config=dotenv_values(root/"member.env",encoding="utf-8-sig",interpolate=False)

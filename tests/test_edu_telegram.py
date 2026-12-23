@@ -54,6 +54,40 @@ def client(monkeypatch):
     return mock
 
 
+def test_two_calendar_days_ignore_duplicates_stale_ads_and_missing_dates(tmp_path,client,radar,monkeypatch):
+    from datetime import datetime,timedelta
+    from job_boards import MSK
+    now=datetime.now(MSK)
+    yesterday=now-timedelta(days=1)
+    monkeypatch.setattr(tg,"PAGE",3)
+    client.get_messages.side_effect=[
+        [message(9,date=now),message(8,date=now,raw_text="Ищу учеников по математике онлайн."),
+         message(7,date=now,raw_text="Ищу репетитора по химии онлайн.")],
+        [message(6,date=yesterday),message(5,date=yesterday,raw_text="Нужен репетитор по математике онлайн для 5 класса."),
+         message(4,date=now-timedelta(days=2))]]
+    reader=tg.Reader(client,radar,setup_catalog(tmp_path))
+    stats=asyncio.run(reader.audit(now))
+    assert (stats["yesterday"],stats["today"])==(2,0)
+    assert stats["read"]==1 and stats["partial"]==0
+    assert client.get_messages.await_args.kwargs["offset_id"]==7
+    assert "математике" not in json.dumps(stats,ensure_ascii=False)
+    assert not radar.pending() and not radar.db.execute("SELECT * FROM source_offsets").fetchall()
+    client.get_messages.side_effect=[[message(3),message(2,date=now+timedelta(hours=1))]]
+    stats=asyncio.run(reader.audit(now))
+    assert stats["today"]==stats["yesterday"]==0
+
+def test_dated_check_reports_truncation_and_refuses_reassigned_groups(tmp_path,client,radar,monkeypatch):
+    from datetime import datetime
+    from job_boards import MSK
+    now=datetime.now(MSK)
+    monkeypatch.setattr(tg,"PAGE",1)
+    client.get_messages.side_effect=[[message(i,date=now)] for i in range(20,0,-1)]
+    reader=tg.Reader(client,radar,setup_catalog(tmp_path))
+    stats=asyncio.run(reader.audit(now))
+    assert stats["partial"]==stats["today"]==1
+    client.get_entity.return_value=public_group(broadcast=True)
+    assert asyncio.run(reader.audit(now))["error"]==1
+
 def test_catalog_unique_only_groups(tmp_path,radar):
     invalid=["fivetutors","@FIVETUTORS","-100023","https://t.me/+ExampleInvite","bad	name","a"*33,"a/b","@math_HELP"]
     data=[ROW]+[dict(ROW,username=u) for u in invalid]

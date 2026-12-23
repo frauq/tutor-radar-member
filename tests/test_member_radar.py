@@ -18,6 +18,39 @@ def group(n, network="vk"):
     return WebChat(network,url,f"Класс {n}","h2","main","p","ru",f"{n:016x}")
 
 
+def test_dates_only_count_labeled_requests_and_deduplicate_between_platforms():
+    from member_radar import VisibleTexts
+    from types import SimpleNamespace
+    with closing(открыть(":memory:")) as db:
+        save_preferences(db,0,Preferences({"math"},{"ru"}))
+        radar=Radar(db,0,{})
+        scan=MemberScan([group(1),group(2,"max")],radar,pause=0)
+        page=SimpleNamespace(context=SimpleNamespace(pages=[None]))
+        msg="Ищу репетитора по математике онлайн для дочки."
+        first=VisibleTexts(dict(texts=[msg]*3,dates=["01.01.2019","","Вчера"]))
+        second=VisibleTexts(dict(texts=[msg],dates=["Сегодня"]))
+        scan.visit=AsyncMock(side_effect=[("read",first),("read",second)])
+        result=asyncio.run(scan.cycle(page,diagnostic=True))["window"]
+        assert result["vk"]==dict(yesterday=1,today=0,undated=1,active=1,productive=1)
+        assert result["max"]==dict(yesterday=0,today=0,undated=0,active=1,productive=0)
+
+
+def test_old_visible_leads_not_delivered_or_ranked_as_new():
+    from member_radar import VisibleTexts
+    from types import SimpleNamespace
+    with closing(открыть(":memory:")) as db:
+        save_preferences(db,0,Preferences({"math"},{"ru"}))
+        radar=Radar(db,0,{})
+        scan=MemberScan([group(1)],radar,pause=0)
+        page=SimpleNamespace(context=SimpleNamespace(pages=[None]))
+        batch=VisibleTexts(dict(texts=["Ищу репетитора по математике онлайн для дочки.",
+                                      "Нужен репетитор по математике онлайн для 6 класса."],
+                                dates=["31.12.2020","Сегодня"]))
+        scan.visit=AsyncMock(return_value=("read",batch))
+        report=asyncio.run(scan.cycle(page))
+        assert radar.pending()==1 and report["activity"][0]["initial_leads"]==1
+
+
 def test_diagnostic_counts_visible_requests_without_delivery_or_recording(capsys):
     import json
     from types import SimpleNamespace

@@ -1,6 +1,7 @@
 """Чтение доступной истории публичных учебных супергрупп без вступления."""
 import asyncio
 from dataclasses import dataclass
+from datetime import datetime, timedelta, timezone
 import json
 import logging
 from pathlib import Path
@@ -9,12 +10,13 @@ import time
 
 from telethon import TelegramClient, errors, types, functions, utils
 
-from activity import Activity
+from activity import Activity, scan_priority
 from bot_api import ConfigError, normal
 from niches import COUNTRIES
 from social import Source, SocialMessage
 from source_policy import excluded_title, normal_title, topic_for, stale_message
-from store import load_preferences
+from store import load_preferences, отпечаток
+from job_boards import MSK
 
 USERNAME = re.compile(r"[a-zA-Z][a-zA-Z0-9_]{3,30}[a-zA-Z0-9]")
 AUTH_ERRORS = (errors.AuthKeyError, errors.UnauthorizedError)
@@ -187,6 +189,73 @@ class Reader:
                 unchanged.add(item[0])
         return unchanged
 
+    async def audit(self,now):
+        """Отдельная проба без продвижения курсоров и записи сообщений."""
+        start=now.replace(hour=0,minute=0,second=0,microsecond=0)-timedelta(days=1)
+        report=dict(read=0,active=0,partial=0,error=0,yesterday=0,today=0,top=[])
+        first={}
+        for row in self.groups:
+            name=row["username"]
+            try:
+                entity=await self._request(self.client.get_entity,name)
+                _verify(entity,name,row["name"])
+                if self._offset("tg-origin:"+name) not in (None,entity.id):
+                    raise ValueError("Сменилась группа")
+                src=self.radar.scoped(Source("telegram",name,entity.title,row.get("country")),name)
+                if src is None:
+                    continue
+                offset=0
+                active=False
+                hits={}
+                for _ in range(10):
+                    batch=await self._request(self.client.get_messages,entity,limit=PAGE,offset_id=offset)
+                    reached=False
+                    for item in batch:
+                        stamp=getattr(item,"date",None)
+                        if not isinstance(stamp,datetime):
+                            continue
+                        if stamp.tzinfo is None:
+                            stamp=stamp.replace(tzinfo=timezone.utc)
+                        if stamp<start:
+                            reached=True
+                            continue
+                        if stamp>now:
+                            continue
+                        if getattr(item,"chat",None) is not None:
+                            _verify(item.chat,name,row["name"])
+                            if item.chat.id!=entity.id:
+                                raise ValueError("Другая группа")
+                        msg=_source_message(item,name)
+                        if msg is None:
+                            continue
+                        active=True
+                        if self.radar.matches(src,msg,name):
+                            fp=отпечаток(msg.text)
+                            hits[fp]=min(stamp,hits.get(fp,stamp))
+                    if reached or len(batch)<PAGE:
+                        break
+                    next_id=min(m.id for m in batch)
+                    if offset and offset<=next_id:
+                        raise ValueError("Повтор страницы")
+                    offset=next_id
+                else:
+                    report["partial"]+=1
+            except AUTH_ERRORS:
+                raise ConfigError(LOGIN_REQUIRED) from None
+            except (errors.RPCError,OSError,ValueError):
+                report["error"]+=1
+                continue
+            report["read"]+=1
+            report["active"]+=int(active)
+            for fp,stamp in hits.items():
+                first[fp]=min((stamp,name),first.get(fp,(stamp,name)))
+        counts={}
+        for stamp,name in first.values():
+            report["today" if stamp.astimezone(MSK).date()==now.date() else "yesterday"]+=1
+            counts[name]=counts.get(name,0)+1
+        report["top"]=sorted(counts.items(),key=lambda pair:-pair[1])[:10]
+        return report
+
     async def _read(self,username):
         entity,expiry = self.cache.get(username,(None,0))
         label = self.labels[username]
@@ -234,9 +303,14 @@ class Reader:
         self.radar.clean_local()
         report = dict(bound=len(self.groups),read=0,empty=0,error=0,texts=0,unchanged=0)
         self.cycle_no+=1
-        for i,row in enumerate(self.groups):
+        profile=load_preferences(self.radar.db,self.radar.owner)
+        ordered=self.groups
+        if profile:
+            priority={r["key"]:scan_priority(r) for r in self.activity.rows(self.labels.values(),profile)}
+            ordered=sorted(self.groups,key=lambda r:priority[self.labels[r["username"]].catalog_id])
+        for i,row in enumerate(ordered):
             if i%DIALOG_BATCH==0:
-                unchanged=await self._unchanged(self.groups[i:i+DIALOG_BATCH])
+                unchanged=await self._unchanged(ordered[i:i+DIALOG_BATCH])
                 if unchanged:
                     with self.radar.db:
                         self.radar.mark_read("telegram")
@@ -268,7 +342,7 @@ class Reader:
         return report
 
 
-async def monitor(root,folder,settings,radar):
+async def monitor(root,folder,settings,radar,*,audit=False):
     groups = load_groups(root)
     pause = int(settings.get("CYCLE_PAUSE") or 90)
     if not 30 <= pause <= 86400:
@@ -282,6 +356,15 @@ async def monitor(root,folder,settings,radar):
         if not isinstance(me,types.User) or me.bot:
             raise ConfigError(LOGIN_REQUIRED)
         reader = Reader(client,radar,groups)
+        if audit:
+            report=await reader.audit(datetime.now(MSK))
+            print(f"Telegram · прочитано {report['read']}, активных {report['active']}, "
+                  f"история неполная {report['partial']}, ошибок {report['error']}. "
+                  f"Вчера {report['yesterday']}, сегодня {report['today']}, "
+                  f"уникальных заявок {report['yesterday']+report['today']}.")
+            for name,count in report["top"]:
+                print(f"@{name} · {count}")
+            return 0 if report["read"] else 2
         while True:
             # Не сдвигаем позицию до сохранения фильтров пользователя.
             if load_preferences(radar.db,radar.owner) is None:

@@ -22,11 +22,16 @@ READ = r"""
 config => {
     if (location.href !== config.url) return {error: 'address'};
     const header = document.querySelectorAll(config.heading);
-    const feeds = document.querySelectorAll(config.feed);
+    // Старые привязки сохраняют первый селектор. При двух разных лентах чтение запрещено.
+    const maxHistory = config.platform==='max' && config.feed==='.openedChat .history .scrollListContent--bottom';
+    const feeds = document.querySelectorAll(maxHistory ?
+        config.feed+', .openedChat .history .windowChatScrollListContent' : config.feed);
     const visible = el => el.getClientRects().length > 0 &&
         getComputedStyle(el).visibility === 'visible' && !el.closest('[hidden],[aria-hidden=true]');
     if (header.length !== 1 || !visible(header[0]) ||
         header[0].innerText.trim().replace(/\s+/g,' ') !== config.name) return {error: 'heading'};
+    if (maxHistory && (!header[0].closest('.openedChat') ||
+        feeds[0]?.closest('.openedChat') !== header[0].closest('.openedChat'))) return {error:'group'};
     if (config.platform === 'max' && header[0].closest('.openedChat') &&
         !Array.from(header[0].closest('.openedChat').querySelectorAll('.headerWrapper .subtitle'))
             .some(el=>visible(el) && /\d\s*(?:тыс\.?\s*)?участни[кц]|\d\s+из\s+[\d\s]+\s+в сети/i.test(el.innerText)))
@@ -36,10 +41,33 @@ config => {
     const excluded = 'nav,aside,form,[contenteditable=true],blockquote,[class*="quoted" i],'+
         '[class*="reply" i]:not([class*="--withReply" i]),[class*="forward" i],[class*="preview" i],[aria-hidden=true],'+
         '[data-outgoing=true],[data-is-out=true],[data-is-own=true],.message--out,.message--own,.is-outgoing';
-    const texts = elements.filter(el => visible(el) && !el.closest(excluded) &&
+    const messages = elements.filter(el => visible(el) && !el.closest(excluded) &&
         !el.parentElement?.closest(config.message))
-        .slice(-200).map(el => el.innerText.trim().slice(0, 12000)).filter(Boolean);
-    return texts.length ? {texts} : {error: 'empty'};
+        .slice(-200).filter(el => el.innerText.trim());
+    const texts = messages.map(el => el.innerText.trim().slice(0,12000));
+    const separators = [...feeds[0].querySelectorAll('.capsuleSeparator')].filter(el=>
+        visible(el) && !el.closest('.messageWrapper'));
+    let i=0, stamp='';
+    const dates = messages.map(el=>{
+        if (config.platform==='vk') {
+            const label=el.closest('.ConvoHistory__dateStack')?.querySelector('.StickyDateSeparator .DateSeparator');
+            return label && visible(label) ? label.innerText.trim().slice(0,32) : '';
+        }
+        while(i<separators.length && (separators[i].compareDocumentPosition(el)&Node.DOCUMENT_POSITION_FOLLOWING))
+            stamp=separators[i++].innerText.trim().slice(0,32);
+        return stamp;
+    });
+    const scroll=maxHistory && feeds[0].closest('.windowChatScrollListScrollable');
+    if (scroll && config.latest && scroll.scrollHeight-scroll.clientHeight-scroll.scrollTop>32) {
+        const buttons=[...header[0].closest('.openedChat').querySelectorAll(
+            '.scrollButtonContainer button.fab-icon-button')].filter(visible);
+        if (buttons.length===1 && !buttons[0].closest('form,.messageWrapper,[role=dialog]') &&
+            /^[0-9\s+]*$/.test(buttons[0].innerText)) {
+            buttons[0].click();
+            return {error:'scrolling'};
+        }
+    }
+    return texts.length ? {texts,dates} : {error: 'empty'};
 }
 """
 
@@ -189,11 +217,11 @@ class WebChatReader:
         self.last_read = {}
         self.empty = set()
 
-    async def _extract(self, page, chat):
+    async def _extract(self, page, chat, *, latest=False):
         address = page.url
         if chat_address(chat.platform, address) != chat.url:
             return {"error": "address"}
-        return await page.evaluate(READ, dict(asdict(chat), url=address))
+        return await page.evaluate(READ, dict(asdict(chat), url=address,latest=latest))
 
     async def _open(self, chat):
         async with self.opening:

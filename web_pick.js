@@ -133,11 +133,12 @@ options => new Promise(resolve => {
         // Выбираем только прямой текст входящего пузыря в истории открытой группы.
         const maxHeading = '.openedChat .headerWrapper .title .name .text';
         const maxFeed = '.openedChat .history .scrollListContent--bottom';
+        const maxFeeds = maxFeed+', .openedChat .history .windowChatScrollListContent';
         const maxTitles = all(document,maxHeading);
         if (document.querySelector('.openedChat')) {
             const members = all(document,'.openedChat .headerWrapper .subtitle')
                 .some(el=>/\d\s*(?:тыс\.?\s*)?участни[кц]|\d\s+из\s+[\d\s]+\s+в сети/i.test(clean(el)));
-            if (maxTitles.length !== 1 || !matches(maxTitles[0]) || !members || all(document,maxFeed).length !== 1) {
+            if (maxTitles.length !== 1 || !matches(maxTitles[0]) || !members || all(document,maxFeeds).length !== 1) {
                 resolve(null);
                 return;
             }

@@ -34,6 +34,11 @@ def recommended_links(text):
             yield urls[0],topic
 
 
+def scan_priority(row):
+    """Сначала свежие заявки, затем история и новые сообщения без рекламы."""
+    return (-row["leads"],-row["initial_leads"],row["ads"]-row["new"],row["ads"])
+
+
 def profile_key(profile):
     return отпечаток(json.dumps([sorted(profile.subjects), sorted(profile.countries),
                                  profile.allow_unknown_format]))

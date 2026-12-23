@@ -52,6 +52,30 @@ def fixture(scenario):
     asyncio.run(offline())
 
 
+def test_group_date_and_new_max_feed_are_bound_to_visible_messages():
+    from member_setup import _confirmed
+    from web_chats import WebChatReader
+    async def scenario(page,pages,visits):
+        message='<div class="messageWrapper"><div class="bordersWrapper bordersWrapper--left"><div class="bubbleContent"><span class="text">Текст</span></div></div></div>'
+        pages[MAX_CHAT]=MAX_HTML.replace("scrollListContent--bottom","windowChatScrollListContent").replace(
+            "Событие", message+'<div class="capsuleSeparator">Вчера</div>'+message+
+            '<div class="capsuleSeparator">Сегодня</div>'+message.replace('--left','--right')+message)
+        await page.goto(MAX_CHAT)
+        chat=await _confirmed(page,MAX,[MAX["name"]])
+        assert chat
+        reader=WebChatReader(page.context,[chat])
+        batch=await reader._extract(page,chat)
+        assert batch["texts"]==["Текст"]*3 and batch["dates"]==["","Вчера","Сегодня"]
+        pages[MAX_CHAT]=MAX_HTML.replace("Событие",message)
+        await page.reload()
+        assert (await reader._extract(page,chat))["texts"]==["Текст"]
+        pages[VK_CHAT]=VK_HTML.replace('<div class="ConvoHistory__messageBlock">','<div class="ConvoHistory__dateStack"><div class="StickyDateSeparator"><span class="DateSeparator">22 декабря</span></div><div class="ConvoHistory__messageBlock">')+'</div>'
+        await page.goto(VK_CHAT)
+        vk=await _confirmed(page,VK,[VK["invite_title"]])
+        assert (await reader._extract(page,vk))["dates"]==["22 декабря"]
+    fixture(scenario)
+
+
 def test_each_confirmed_group_saved_immediately_and_resumable(tmp_path):
     path = tmp_path / "groups.json"
 

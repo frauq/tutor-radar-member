@@ -10,12 +10,15 @@ async def same_group(page, chat):
     if (not chat.catalog_id or not group_address(chat.platform, chat.url)
             or chat_address(chat.platform, page.url) != chat.url):
         return False
+    feed=chat.feed
+    if chat.platform=="max" and feed==".openedChat .history .scrollListContent--bottom":
+        feed+=", .openedChat .history .windowChatScrollListContent"
     return await page.evaluate("""({heading,feed,name})=>{
         const title=document.querySelectorAll(heading), history=document.querySelectorAll(feed);
         return title.length===1 && history.length===1 && title[0].getClientRects().length>0 &&
            history[0].getClientRects().length>0 &&
            title[0].innerText.trim().replace(/\\s+/g,' ')===name
-    }""",dict(heading=chat.heading,feed=chat.feed,name=chat.name))
+    }""",dict(heading=chat.heading,feed=feed,name=chat.name))
 
 
 async def reveal_row(page, row):

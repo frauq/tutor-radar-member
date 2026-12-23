@@ -186,6 +186,14 @@ def test_does_not_commit_caller_transaction(db):
     assert Activity(db).rows([A], MATH, now=9)[0]["samples"] == 0
 
 
+def test_ranking_discounts_ads_and_prioritizes_requests():
+    from activity import scan_priority
+    quiet=dict(leads=0,initial_leads=0,new=2,ads=0)
+    ads=dict(quiet,new=100,ads=99)
+    snapshot=dict(quiet,initial_leads=1)
+    live=dict(quiet,leads=1)
+    assert sorted([ads,quiet,snapshot,live],key=scan_priority)==[live,snapshot,quiet,ads]
+
 def test_rank_by_new_then_stable_order(db):
     tracker = Activity(db)
     with db:

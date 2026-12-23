@@ -49,19 +49,69 @@ EXTRAS={"german":("languages","nemetskij-yazyk"), "french":("languages","frantsu
         "social_ege":("social","repetitor-po-podgotovke-k-ege-po-obshchestvoznaniyu"),
         "social_oge":("social","repetitor-oge-obshchestvoznaniyu"),
         "piano":("music","pupils-at-piano"), "keyboards":("music","klavishnye-muzykalnye-instrumenty")}
+EXTRAS.update({
+    "english_school":("english","podrabotka-repetitorom-anglijskogo-yazyka-dlya-shkolnikov"),
+    "web_programming":("cs","repetitor-po-web-programmirovaniyu"),
+    "russian_lessons":("russian","podrabotka-repetitorom-po-russkomu-yazyku"),
+    "history_oge":("history","repetitor-oge-istorii"),
+    "turkish":("languages","turetskij-yazyk"),
+    "italian":("languages","italyanskij-yazyk"),
+    "chem_ege":("chem","repetitor-ege-po-himii"),
+    "geo_oge":("geo","repetitor-oge-geografii"),
+    "chem_prep":("chem","repetitor-po-podgotovke-k-ege-po-himii"),
+})
+# Общая региональная страница и разделы с явно указанным предметом.
+# В разделе без специализации проверяем предмет каждой карточки.
+MORE_REGIONS={
+    "kzn":("Казань",("german",)),
+    "rnd":("Ростов-на-Дону",("french",)),
+    "spb":("Санкт-Петербург",("english_school",)),
+    "smr":("Самара",("bio",)),
+    "tomsk":("Томск",("math",)), "dagestan":("Махачкала",("math","regional")),
+    "yar":("Ярославль",("russian",)),
+    "irkutsk":("Иркутск",("regional",)), "primorie":("Владивосток",("regional",)),
+    "stavropol":("Ставрополь",("regional",)), "vladimir":("Владимир",("regional",)),
+    "chechnya":("Грозный",("regional",)),
+}
+
+def regional_page(city,key):
+    base=PROFI.replace("/rabota/",f"/geo-{city}/rabota/")
+    if key=="regional":
+        return base
+    return base+(EXTRAS[key][1] if key in EXTRAS else SLUGS[key])+"/"
+
+SECTIONS={
+    "prog_rnd":("cs","Ростов-на-Дону","https://profi.ru/geo-rnd/registration/repetitor/prog/"),
+    "rki_moscow":("russian","Москва","https://profi.ru/registration/repetitor/rki/"),
+    "russian_brest":("russian","Брест","https://profi-bel.by/geo-brest/registration/repetitor/russian/"),
+    "exams_almaty":(None,"Алматы","https://profi.kz/geo-alm/registration/repetitor/"),
+    "chem_minsk_orders_by":("chem","Минск","https://profi-bel.by/registration/repetitor/chemistry/"),
+    "greek_moscow":("languages","Москва","https://profi.ru/registration/repetitor/greek/"),
+    "italian_moscow":("languages","Москва","https://profi.ru/registration/repetitor/italiano/"),
+}
 PAGES = {
+    **{key:("Профи · "+city,url) for key,(_,city,url) in SECTIONS.items()},
     "tutorio":("Tutorio","https://tutorio.ru/orders/online"),
     "rulesay":("Rulesay","https://rulesay.com/vacancies/online"),
     "repetitorov":("Репетиторов.Нет","https://repetitorov.net/ucheniki/"),
     **{key:("Профи.ру",PROFI+slug+"/") for key,slug in SLUGS.items()},
     **{key:("Профи.ру",PROFI+slug+"/") for key,(_,slug) in EXTRAS.items()},
+    **{key+"_"+city:("Профи.ру · "+label,regional_page(city,key))
+       for city,(label,keys) in MORE_REGIONS.items() for key in keys},
     **{key+"_"+city:("Профи.ру · "+label,PROFI.replace("/rabota/","/geo-"+city+"/rabota/")+SLUGS[key]+"/")
        for city,label in REGIONS.items() for key in (SLUGS if city in FULL_REGIONS else REGIONAL_SUBJECTS)},
     **{key+"_"+city:("Профи · "+label,base+"/rabota/repetitor/"+SLUGS[key]+"/")
        for city,(label,_,base) in ABROAD.items() for key in REGIONAL_SUBJECTS},
 }
-SPECIALTY={k:EXTRAS[k][0] if k in EXTRAS else k.split("_")[0] for k in PAGES if "/rabota/repetitor/" in PAGES[k][1]}
+def section(key):
+    base=key if key in EXTRAS else key.rsplit("_",1)[0]
+    return EXTRAS[base][0] if base in EXTRAS else base
+
+SPECIALTY={k:section(k) for k in PAGES if "/rabota/repetitor/" in PAGES[k][1] and not k.startswith("regional_")}
+SPECIALTY.update({key:subject for key,(subject,_,_) in SECTIONS.items() if subject})
 COUNTRY={key:ABROAD[key.split("_")[-1]][1] if key.split("_")[-1] in ABROAD else "ru" for key in PAGES}
+for key,(_,_,url) in SECTIONS.items():
+    COUNTRY[key]={"profi.kz":"kz","profi-bel.by":"by","profi.ru":"ru"}[urlsplit(url).netloc]
 DATE = re.compile(r"\b(?:сегодня|вчера|только что|(?:\d+|час|минуту) (?:минут\w*|час\w*|секунд\w*|день|дня|дней) назад|"
                   r"\d{1,2} (?:"+"|".join(MONTHS)+r")(?: 20\d\d)?)\b",re.I)
 CONTACT = re.compile(r"https?://\S+|[\w.-]+@[\w.-]+|@\w+|\+?\d(?:[\s()\-]*\d){9,}")
@@ -75,12 +125,13 @@ LIMIT = 3_000_000
 def clean(s):
     return " ".join(html.unescape(re.sub(r"<[^>]*>", " ",s)).split())
 
-def published(label,today):
+def published(label,today,*,now=None):
     value=normalize_text(label.strip())
     if value=="вчера":
         return today-timedelta(days=1)
-    if value in ("только что","сегодня","час назад","минуту назад"):
+    if value in ("только что","сегодня"):
         return today
+    value={"час назад":"1 час назад","минуту назад":"1 минуту назад"}.get(value,value)
     if "назад" in value:
         match=re.fullmatch(r"(\d+) (д\w+|час\w*|минут\w*|секунд\w*) назад",value)
         if not match:
@@ -88,8 +139,12 @@ def published(label,today):
         n=int(match[1])
         if n>99999:
             return None
-        return today-timedelta(days=n if match[2].startswith("д") else
-                               n//24 if match[2].startswith("час") else n//1440 if match[2].startswith("мин") else n//86400)
+        if match[2].startswith("д"):
+            return today-timedelta(days=n)
+        seconds=3600 if match[2].startswith("час") else 60 if match[2].startswith("мин") else 1
+        if now is not None:
+            return (now-timedelta(seconds=n*seconds)).date()
+        return today-timedelta(seconds=n*seconds)
     try:
         if re.fullmatch(r"\d{1,2}\.\d{1,2}\.20\d\d",value):
             return datetime.strptime(value,"%d.%m.%Y").date()
@@ -102,6 +157,25 @@ def published(label,today):
 def plain_body(page):
     # Данные берутся из видимых карточек. Не анализируем скрипты и встроенное состояние.
     return re.sub(r"<!--.*?-->|<(script|style)\b[^>]*>.*?</\1>","",page,flags=re.S|re.I)
+
+EXAM_SUBJECT=re.compile(r"\b(?:егэ|огэ|впр|госэкзамен\w*|экзамен\w*|сесси[яию]) по ("+SUBJECT.pattern+r")")
+
+def order_title(title,details):
+    """Уточняем только общее название услуги и только по явной цели уроков."""
+    heading=normalize_text(title)
+    if heading not in {"репетитор (подготовка к экзаменам)","репетитор (госэкзамены)",
+                       "репетитор по рки (рки)","репетитор (рки)"}:
+        return title
+    text=normalize_text(details)
+    if re.search(r"\b(?:не нуж\w*|не требуется|не ищ\w*|уже сдал\w*|сдал\w* уже|не по|вместо)\b",text):
+        return title
+    if "рки" in heading:
+        return title+" · Русский язык как иностранный" if "русский язык как иностранный" in text else title
+    exams={m[1] for m in EXAM_SUBJECT.finditer(text)}
+    if len(exams)!=1:
+        return title
+    subject=next(iter(exams))
+    return title+" · "+subject
 
 def _cards(key,page):
     if key=="repetitorov":
@@ -144,7 +218,7 @@ def _cards(key,page):
                 continue
             card=block[:button.start()]
             title=re.search('<h3[^>]*>(.*?)</h3>',card,re.S)
-            dates=DATE.findall(clean(card))
+            dates=DATE.findall(clean(card.partition("desktop_orderRow__")[2]))
             if not dates or not title:
                 continue
             # Названия станций и адреса выездного занятия не собираем.
@@ -153,15 +227,17 @@ def _cards(key,page):
             details=clean(card[title.end():].split("desktop_orderRow__")[0].rsplit("<div",1)[0])
             if details:
                 domain=urlsplit(PAGES[key][1]).netloc
-                yield "pr-"+button[1],clean(title[1]),details,dates[-1],"https://"+domain+"/backoffice/n.php?o="+button[1]
+                yield "pr-"+button[1],order_title(clean(title[1]),details),details,dates[-1],"https://"+domain+"/backoffice/n.php?o="+button[1]
 
-def orders(key,page,*,today=None):
-    today=today or datetime.now(MSK).date()
+def orders(key,page,*,today=None,now=None):
+    if today is None:
+        now=now or datetime.now(MSK)
+        today=now.date()
     seen=set()
     for ident,subject,body,label,link in _cards(key,plain_body(page)):
         if ident in seen:
             continue
-        day=published(label,today)
+        day=published(label,today,now=now)
         if day is None or not 0<=(today-day).days<=1:
             continue
         seen.add(ident)
@@ -224,7 +300,7 @@ def observe(radar,key,page):
     source=Source("sites",key,name,COUNTRY[key])
     markers={"tutorio":"publicOrders_", "repetitorov":"rep-order-card", "rulesay":"чтобы выполнить этот заказ"}
     visible=plain_body(page)
-    empty=(key in SPECIALTY and "Заказов не найдено" in visible and
+    empty=("/repetitor/" in url and "Заказов не найдено" in visible and
            "Актуальные заказы от клиентов Заказов не найдено" in clean(visible))
     if not empty and markers.get(key,"desktop_orderCard__") not in visible:
         raise ValueError("Не найдены карточки заказов")
@@ -238,12 +314,17 @@ def observe(radar,key,page):
         for msg in orders(key,page):
             count+=1
             item=отпечаток(host+"/"+msg.id)
+            # Перепубликация с другим номером, городом или датой.
+            content="body:"+отпечаток(normalize_text(msg.text.rsplit("\n",1)[0]))
             previous=radar.db.execute("SELECT selected FROM board_seen WHERE item=?",(item,)).fetchone()
-            if previous and previous[0]:
+            repeated=radar.db.execute("SELECT selected FROM board_seen WHERE item=? AND stamp>=?",
+                                      (content,stamp-48*3600)).fetchone()
+            if (previous and previous[0]) or (repeated and repeated[0]):
                 continue
             # Смена фильтра не превращает уже видимую заявку в новую.
-            selected=bool(radar.put(source,msg,initial=initial or previous is not None))
-            radar.db.execute("INSERT OR REPLACE INTO board_seen VALUES (?,?,?)",(item,stamp,int(selected)))
+            selected=bool(radar.put(source,msg,initial=initial or previous is not None or repeated is not None))
+            radar.db.executemany("INSERT OR REPLACE INTO board_seen VALUES (?,?,?)",
+                                 [(k,stamp,int(selected)) for k in (item,content)])
             if selected:
                 matched+=1
         radar.db.execute("INSERT OR REPLACE INTO source_offsets VALUES (?,?)",(rowkey,str(stamp)))
@@ -289,7 +370,19 @@ async def cycle(session,radar):
             result["matched"]+=matched
     return result
 
-async def monitor(folder,radar):
+def breakdown(radar):
+    """Только для отдельной пробы с пустой очередью в оперативной памяти."""
+    today=datetime.now(MSK).date()
+    result=dict(yesterday=0,today=0,online=0,unspecified=0)
+    for (raw,) in radar.db.execute("SELECT message FROM outbox"):
+        _,details,label=json.loads(raw)["text"].split("\n")
+        if label not in {today.isoformat(),(today-timedelta(days=1)).isoformat()}:
+            continue
+        result["today" if label==today.isoformat() else "yesterday"]+=1
+        result["online" if lesson_format(details)=="online" else "unspecified"]+=1
+    return result
+
+async def monitor(folder,radar,*,audit=False):
     configure(radar)
     async with aiohttp.ClientSession(timeout=aiohttp.ClientTimeout(total=22),cookie_jar=aiohttp.DummyCookieJar(),
                                     headers={"User-Agent":"TutorRadar/2.0 (public order listings)"}) as session:
@@ -298,6 +391,12 @@ async def monitor(folder,radar):
                 await asyncio.sleep(5)
                 continue
             stats=await cycle(session,radar)
+            if audit:
+                summary=breakdown(radar)
+                print(f"Сайты · проверено {stats['checked']}, ошибок {stats['failed']}. "
+                      f"Вчера {summary['yesterday']}, сегодня {summary['today']}. "
+                      f"Онлайн {summary['online']}, формат не указан {summary['unspecified']}.")
+                return 0 if stats["checked"] else 2
             temp=Path(folder)/"sites-status.tmp"
             temp.write_text(json.dumps(dict(stats,updated=int(time.time()))),encoding="utf8")
             temp.replace(Path(folder)/"sites-status.json")

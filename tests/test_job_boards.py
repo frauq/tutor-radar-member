@@ -75,6 +75,12 @@ def test_dates_across_years_and_duplicates():
     assert not list(boards.orders("tutorio","<script>"+tutor()+"</script>"))
     assert not list(boards.orders("tutorio",tutor("31 декабря 2021"),today=t))
 
+def test_do_not_count_lesson_date_or_round_relative_dates_to_today():
+    now=datetime(2026,12,23,10,30,tzinfo=boards.MSK)
+    assert boards.published("18 часов назад",now.date(),now=now)==date(2026,12,22)
+    assert boards.published("35 часов назад",now.date(),now=now)==date(2026,12,21)
+    assert not list(boards.orders("physics",profi("","Начинаем сегодня")))
+
 def test_rulesay():
     html='''<div class="break-inside-avoid"><h3>Химия</h3>
     <p class="font-semibold">Цель занятий</p><p>Готовимся к ОГЭ</p>
@@ -106,6 +112,53 @@ def test_reports_first_snapshot_duplicates_and_refresh():
         assert db.execute("SELECT COUNT(*) FROM reading_hours WHERE platform='sites'").fetchone()[0]>=1
         with pytest.raises(ValueError):
             boards.observe(r,"physics","<html>Страница временно недоступна</html>")
+
+def test_relisted_text_across_two_days_and_cities_counts_once():
+    with closing(открыть(":memory:")) as db:
+        save_preferences(db,0,Preferences({"physics"},allow_unknown_format=True))
+        r=Radar(db,0,{})
+        boards.configure(r)
+        assert boards.observe(r,"physics",profi("Вчера"))==(1,1)
+        assert boards.observe(r,"physics_spb",profi().replace("?o=234","?o=235"))==(1,0)
+        assert boards.breakdown(r)=={"yesterday":1,"today":0,"online":0,"unspecified":1}
+
+def test_hub_filters_by_order_title_and_verified_location():
+    assert boards.COUNTRY["regional_irkutsk"]=="ru"
+    assert boards.SPECIALTY["math_tomsk"]=="math"
+    assert boards.SPECIALTY["web_programming"]=="cs"
+    assert boards.SPECIALTY["english_school_spb"]=="english"
+    assert boards.SPECIALTY["greek_moscow"]=="languages"
+    assert boards.SPECIALTY["french_rnd"]=="languages"
+    assert boards.COUNTRY["chem_minsk_orders_by"]=="by"
+    with closing(открыть(":memory:")) as db:
+        save_preferences(db,0,Preferences({"math"},allow_unknown_format=True))
+        r=Radar(db,0,{})
+        boards.configure(r)
+        assert boards.observe(r,"regional_irkutsk",profi())==(1,0)
+        assert boards.observe(r,"regional_irkutsk",profi(body="Онлайн, подготовка к ОГЭ").replace("Физика","Математика").replace("?o=234","?o=238"))==(1,1)
+        assert boards.breakdown(r)["online"]==1
+
+@pytest.mark.parametrize("heading,body,topic",[
+    ("Репетитор (подготовка к экзаменам)","10 класс. ЕГЭ по математике (профильный уровень)","math"),
+    ("Репетитор (госэкзамены)","Скоро сессия по англ языку, нужно подготовиться.","english"),
+    ("Репетитор по РКИ (РКИ)","Русский язык как иностранный","russian"),
+])
+def test_generic_board_heading_requires_explicit_subject(heading,body,topic):
+    src=Source("sites","regional_dagestan","Профи.ру","ru")
+    page=profi(body=body).replace("Физика",heading)
+    msg,=boards.orders(src.identifier,page)
+    assert boards.matches_order(src,msg,Preferences({topic},allow_unknown_format=True))
+    assert not boards.matches_order(src,msg,Preferences({"history"},allow_unknown_format=True))
+    assert not boards.matches_order(src,msg,Preferences({topic}))
+
+@pytest.mark.parametrize("body",["Хочу заниматься на английском языке","Экзамен по вождению. В школе изучал математику.",
+                                "Не нужна подготовка к ЕГЭ по математике","Сессия по экономике, на английском языке.",
+                                "Решить за меня контрольную, ЕГЭ по математике", "Экзамен по математике уже сдал"])
+def test_generic_exam_does_not_infer_incidental_subject(body):
+    src=Source("sites","regional_dagestan","Профи.ру","ru")
+    page=profi(body=body).replace("Физика","Репетитор (госэкзамены)")
+    assert not any(boards.matches_order(src,msg,Preferences(allow_unknown_format=True))
+                   for msg in boards.orders(src.identifier,page))
 
 def test_no_requests_when_outside_allowlist():
     with pytest.raises(ValueError):
