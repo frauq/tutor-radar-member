@@ -6,7 +6,8 @@
     "evidence": "https://maxsurge.ru/catalog/collection/education",
     "topic": "tutoring",
     "country": null,
-    "note": "Принимают запросы на услуги преподавателей и предложения репетиторов."
+    "note": "Принимают запросы на услуги преподавателей и предложения репетиторов.",
+    "subjects": []
   },
   {
     "platform": "max",
@@ -15,7 +16,8 @@
     "evidence": "https://maxsurge.ru/catalog/collection/education",
     "topic": "tutoring",
     "country": null,
-    "note": "Встречаются публикации учащихся и преподавателей, в том числе объявления."
+    "note": "Встречаются публикации учащихся и преподавателей, в том числе объявления.",
+    "subjects": []
   },
   {
     "platform": "max",
@@ -24,7 +26,8 @@
     "evidence": "https://maxsurge.ru/catalog/collection/education",
     "topic": "tutoring",
     "country": null,
-    "note": "Поиск преподавателей школьных предметов и подготовки к экзаменам. Также допускаются предложения услуг."
+    "note": "Поиск преподавателей школьных предметов и подготовки к экзаменам. Также допускаются предложения услуг.",
+    "subjects": []
   },
   {
     "platform": "vk",
@@ -40,7 +43,8 @@
       "REPETERA",
       "Чат Репетиторов"
     ],
-    "invite_title": "Чат Репетиторов"
+    "invite_title": "Чат Репетиторов",
+    "subjects": []
   },
   {
     "platform": "max",
@@ -49,7 +53,8 @@
     "evidence": "https://maxsurge.ru/catalog/collection/education",
     "topic": "exchange",
     "country": "ru",
-    "note": "Региональный чат репетиторов из каталога. Наличие запросов от родителей не подтверждено."
+    "note": "Региональный чат репетиторов из каталога. Наличие запросов от родителей не подтверждено.",
+    "subjects": []
   },
   {
     "platform": "max",
@@ -59,7 +64,8 @@
     "evidence": "https://maxcatalog.vercel.app/c/chat-220bed8f8d",
     "topic": "exchange",
     "country": null,
-    "note": "Чат преподавателей по приглашению. Формат обмена заявками не подтверждён."
+    "note": "Чат преподавателей по приглашению. Формат обмена заявками не подтверждён.",
+    "subjects": []
   },
   {
     "platform": "vk",
@@ -73,218 +79,8 @@
       "Клуб репетиторов Асамовой",
       "Репетиторы AsamovaSchool"
     ],
-    "invite_title": "Репетиторы AsamovaSchool"
-  },
-  {
-    "platform": "max",
-    "name": "Развивашки Абакана. Детские центры Абакана",
-    "url": "https://max.ru/join/BiJLX4my1NeJ7O8YETIYhXQfLlkmJeoNlVF9lxE8SZo",
-    "evidence": "https://maxchatik.ru/chat/razvivashki-abakana-detskie-centry-abakana",
-    "topic": "parents",
-    "country": "ru",
-    "note": "В описании указаны поиск преподавателей, вопросы родителей и подготовка к школе. Встречается реклама центров."
-  },
-  {
-    "platform": "max",
-    "name": "Мамочки ТиНАО / Новая Москва",
-    "invite_title": "МАМОЧКИ и ПАПОЧКИ ТИНАО 🌸",
-    "url": "https://max.ru/join/JN3AnlW3uBnCQFn4nmxU_qYrkQRFPAS8pXqb4P90G4k",
-    "evidence": "https://max.ru/mami_tinao",
-    "topic": "parents",
-    "country": "ru",
-    "note": "Группа для родителей Новой Москвы. Ссылка ведёт в отдельный чат сообщества.",
-    "aliases": [
-      "Мамочки ТиНАО"
-    ]
-  },
-  {
-    "platform": "max",
-    "name": "Болталка Мамы Тушино",
-    "invite_title": "БОЛТАЛКА МАМЫ ТУШИНО",
-    "url": "https://max.ru/join/69aP6snNeHKHK5bI0JxI-y950oroEGG6fMxiXzeA6VQ",
-    "evidence": "https://telemetr.io/ch/channels/1679275898-mami_tushino/posts",
-    "topic": "parents",
-    "country": "ru",
-    "note": "Районное общение родителей. В публикации отделено от новостей и барахолки."
-  },
-  {
-    "platform": "max",
-    "name": "Раменское Мамочки · Болталка",
-    "invite_title": "Раменское Мамочки чат",
-    "url": "https://max.ru/join/GyDmmrDG7_ittQEcRg5XTFIqWNQSKbLKqyfq72-pALw",
-    "evidence": "https://www.mega-stat.ru/c/mamochki_ramenskoe",
-    "topic": "parents",
-    "country": "ru",
-    "note": "В списке ресурсов родительского сообщества дана отдельная ссылка на беседу.",
-    "aliases": [
-      "Раменское Мамочки"
-    ]
-  },
-  {
-    "platform": "max",
-    "name": "Крылатское и Кунцево · Чат мам",
-    "invite_title": "Мамы Крылатского-Кунцево-Зао",
-    "url": "https://max.ru/join/icc62YtWIv_uHixK5XIS5rrtH8PyvbTyYDT55JlYZRM",
-    "evidence": "https://t.me/s/KrylatskoeLIVE?before=22767",
-    "topic": "parents",
-    "country": "ru",
-    "note": "Организаторы районного сообщества опубликовали приглашение в отдельную беседу для мам."
-  },
-  {
-    "platform": "max",
-    "name": "Мамы по соседству · Парк Победы",
-    "invite_title": "Мамы по соседству | Парк Победы , Лиговский, Мозайка, Новелла",
-    "url": "https://max.ru/join/ef4GuA2guSMPmbWAv8VHYFxl4lzFptNXInFbqy-76IQ",
-    "evidence": "https://max.ru/id10301899194_biz/AZ_RrjQfCpo",
-    "topic": "parents",
-    "country": "ru",
-    "note": "Чат по бытовым вопросам района и поиску рекомендаций от других родителей."
-  },
-  {
-    "platform": "vk",
-    "name": "Практика семейного обучения",
-    "url": "https://vk.me/join/8oO6APlulQ0F521qxyvli4BmgnZZMVO4HY8=",
-    "evidence": "https://tmaks.ru/en/c/vk/onfaed",
-    "topic": "parents",
-    "country": "ru",
-    "note": "Сообщество «Семейное образование» приглашает родителей обсудить практику обучения дома.",
-    "aliases": [
-      "Практические вопросы семейного образования"
-    ],
-    "invite_title": "Практические вопросы семейного образования"
-  },
-  {
-    "platform": "vk",
-    "name": "Семейное образование и поступление",
-    "url": "https://vk.me/join/03lX9UEhWO_R5DO4uqf3UE5q7m8R2HVXQ3I=",
-    "evidence": "https://mom.life/post/66cd86bd9c201f784f5a07d6-est-tut-roditeliu-kogo-deti",
-    "topic": "parents",
-    "country": null,
-    "note": "В обсуждении перехода на обучение дома родители рекомендуют группу о семейном образовании и поступлении.",
-    "aliases": [
-      "ОГЭ, ЕГЭ на СО"
-    ],
-    "invite_title": "ОГЭ, ЕГЭ на СО"
-  },
-  {
-    "platform": "vk",
-    "name": "Семейное обучение · обмен опытом",
-    "url": "https://vk.me/join/AJQ1dwBO9BmInh_iJ6A5xDVG",
-    "evidence": "https://mom.life/post/6463b4f6ec0ae175bc628e9d-devochki-u-kogonibud-byl-opy",
-    "topic": "parents",
-    "country": null,
-    "note": "Вторая беседа ВК из подборки в обсуждении дистанционного и семейного обучения.",
-    "aliases": [
-      "Болталка СОтворчества"
-    ],
-    "invite_title": "Болталка СОтворчества"
-  },
-  {
-    "platform": "vk",
-    "name": "Мурино · Афиша мам",
-    "url": "https://vk.me/join/6W7WR9JDbuN6nCu/tG7Qxp7xuHeO8PPakuY=",
-    "evidence": "https://vkchats.ru/chat/0bdc9f57-1098-42b5-8828-b3dc2a58654b",
-    "topic": "parents",
-    "country": "ru",
-    "note": "Районный чат родителей из подборки о детях и развивающих занятиях в Мурино.",
-    "aliases": [
-      "Чат Афиши Мам в Мурино с Валентиной",
-      "Чат Лучших Мам в Мурино с Валентиной"
-    ],
-    "invite_title": "Чат Лучших Мам в Мурино с Валентиной"
-  },
-  {
-    "platform": "vk",
-    "name": "Мамочки Тосно · Болталка",
-    "url": "https://vk.me/join/wht00VOi9OWsYkAe/tTmhpNx_s6srquhU0E=",
-    "evidence": "https://www.tmaks.ru/c/vk/mamytosno",
-    "topic": "parents",
-    "country": "ru",
-    "note": "Общий разговорный чат из списка бесед сообщества «Мамочки Тосно».",
-    "aliases": [
-      "Мамочки Тосно",
-      "Мамочки Тосно, чат-болталка"
-    ],
-    "invite_title": "Мамочки Тосно, чат-болталка"
-  },
-  {
-    "platform": "vk",
-    "name": "Многодетные мамы Тосно",
-    "url": "https://vk.me/join/YpuOIYhKenOojuxOyJB89voiU8Tv1k9vIDk=",
-    "evidence": "https://www.tmaks.ru/c/vk/mamytosno",
-    "topic": "parents",
-    "country": "ru",
-    "note": "Отдельное приглашение в группу многодетных семей из подборки родительского сообщества Тосно.",
-    "aliases": [
-      "Многодетные мамочки ❤️"
-    ],
-    "invite_title": "Многодетные мамочки ❤️"
-  },
-  {
-    "platform": "vk",
-    "name": "Мамы Янаула",
-    "url": "https://vk.me/join/CnK9bG_61Tbdj9rieZlQaMqJQhh1JjpiDa8=",
-    "evidence": "https://www.tmaks.ru/c/vk/yanaul_702",
-    "topic": "parents",
-    "country": "ru",
-    "note": "Городское сообщество публикует приглашение в беседу для местных мам.",
-    "aliases": [
-      "❤ ЯНАУЛ ❤ 🇷🇺 ️Общение для мамочек! 🇷🇺"
-    ],
-    "invite_title": "❤ ЯНАУЛ ❤ 🇷🇺 ️Общение для мамочек! 🇷🇺"
-  },
-  {
-    "platform": "vk",
-    "name": "Мамы Орла и области",
-    "url": "https://vk.me/join/AJQ1dwWDnCG_o2l0FcXIv5ok",
-    "evidence": "https://mom.life/post/682e1f1684141a44d215dfec-devochki-podelites-v-kommenta",
-    "topic": "parents",
-    "country": "ru",
-    "note": "Городская беседа рекомендована в обсуждении местных групп для общения родителей.",
-    "aliases": [
-      "Мамы Орёл☀️"
-    ],
-    "invite_title": "Мамы Орёл☀️"
-  },
-  {
-    "platform": "vk",
-    "name": "Мамы Калининского района Санкт-Петербурга",
-    "url": "https://vk.me/join/SHvdf7Je365GmBTW9MkHtoMry28fTVxPtFE=",
-    "evidence": "https://mom.life/post/69ebd55e05cce42ae206a0e9-slyshite-chtoto-babahaet-v-ka",
-    "topic": "parents",
-    "country": "ru",
-    "note": "В районном обсуждении опубликовано приглашение в беседу ВК для местных мам.",
-    "aliases": [
-      "чат мам калининский район"
-    ],
-    "invite_title": "чат мам калининский район"
-  },
-  {
-    "platform": "max",
-    "name": "Мамы Коммунарки",
-    "url": "https://max.ru/join/pXZSYnsZMW8iTm7u2OK3Exa8WGR5QQNiNDgBfG0MPx8",
-    "evidence": "https://max.ru/kommunarka_tinao/AZuYH2xVfzw",
-    "topic": "parents",
-    "country": "ru",
-    "note": "Родительский чат района Коммунарка, Москва. Опубликован отдельно от общего чата и барахолки."
-  },
-  {
-    "platform": "max",
-    "name": "Мамы Купелинки",
-    "url": "https://max.ru/join/J-hmKMV7UmiS3-Z6247qSrBBF_18NjORFxERsiF-hlI",
-    "evidence": "https://mega-stat.ru/post/-70971951693942/117755261040098555",
-    "topic": "parents",
-    "country": "ru",
-    "note": "Отдельный чат мам Купелинки в публикации районного сообщества."
-  },
-  {
-    "platform": "max",
-    "name": "Мамочки Владивостока",
-    "url": "https://max.ru/join/U78u08-Nu2y-xzyBgLZZ8IFRE9D4YDVL9kWHqASfpNQ",
-    "evidence": "https://telegram.me/s/mamochki_vldk/16587",
-    "topic": "parents",
-    "country": "ru",
-    "note": "В публичном сообщении сообщества мам дана ссылка для общения отдельно от адреса канала."
+    "invite_title": "Репетиторы AsamovaSchool",
+    "subjects": []
   },
   {
     "platform": "max",
@@ -293,101 +89,8 @@
     "evidence": "https://maxsurge.ru/catalog/198621-%D0%BB%D1%83%D1%87%D1%88%D0%B8%D0%B5-%D1%80%D0%B5%D0%BF%D0%B5%D1%82%D0%B8%D1%82%D0%BE%D1%80%D1%8B-%D0%BC%D0%BE%D1%81%D0%BA%D0%B2%D0%B0-%D0%B8-%D0%BC%D0%BE",
     "topic": "tutoring",
     "country": "ru",
-    "note": "Чат по подбору репетиторов в Москве и области, включая дистанционные занятия."
-  },
-  {
-    "platform": "max",
-    "name": "Мамы Выхино-Жулебино чат",
-    "url": "https://max.ru/join/wyDeCskw3PlMHMvIS0UUKFnsFW5jLM2Z1ZbqG_aqvLI",
-    "evidence": "https://maxsurge.ru/catalog/195145-%D0%BC%D0%B0%D0%BC%D1%8B-%D0%B2%D1%8B%D1%85%D0%B8%D0%BD%D0%BE-%D0%B6%D1%83%D0%BB%D0%B5%D0%B1%D0%B8%D0%BD%D0%BE-%D1%87%D0%B0%D1%82",
-    "topic": "parents",
-    "country": "ru",
-    "note": "Родительский чат района Выхино-Жулебино, Москва."
-  },
-  {
-    "platform": "max",
-    "name": "Чат родителей «Дети в Казани»",
-    "url": "https://max.ru/join/WLKEdT0fcJyB51zbhrlcr0GeC9AaQJT-SQsxTmo9tN8",
-    "evidence": "https://maxsurge.ru/catalog/200340-%D1%87%D0%B0%D1%82-%D1%80%D0%BE%D0%B4%D0%B8%D1%82%D0%B5%D0%BB%D0%B5%D0%B9-%D0%B4%D0%B5%D1%82%D0%B8-%D0%B2-%D0%BA%D0%B0%D0%B7%D0%B0%D0%BD%D0%B8",
-    "topic": "parents",
-    "country": "ru",
-    "note": "Группа для обсуждения вопросов родителей Казани и Татарстана."
-  },
-  {
-    "platform": "max",
-    "name": "Родители ЖК Царицыно",
-    "url": "https://max.ru/join/qs4BrocWokIaTDPM1fKP3gObzoMRR-IZxyL8FF0-pyg",
-    "evidence": "https://maxsurge.ru/catalog/195200-%D1%80%D0%BE%D0%B4%D0%B8%D1%82%D0%B5%D0%BB%D0%B8-%D0%B6%D0%BA-%D1%86%D0%B0%D1%80%D0%B8%D1%86%D1%8B%D0%BD%D0%BE",
-    "topic": "parents",
-    "country": "ru",
-    "note": "Родители обсуждают основное и дополнительное образование детей."
-  },
-  {
-    "platform": "max",
-    "name": "Мамы и папы Московского ТИНАО",
-    "url": "https://max.ru/join/SD3fcS-iuBbp1JfA0scSitq-XnDMjorRXhIw6rHYvCk",
-    "evidence": "https://maxsurge.ru/catalog/18310-%D0%BC%D0%B0%D0%BC%D1%8B-%D0%B8-%D0%BF%D0%B0%D0%BF%D1%8B-%D0%BC%D0%BE%D1%81%D0%BA%D0%BE%D0%B2%D1%81%D0%BA%D0%BE%D0%B3%D0%BE-%D1%82%D0%B8%D0%BD%D0%B0%D0%BE",
-    "topic": "parents",
-    "country": "ru",
-    "note": "Родительский чат Московского в Новой Москве."
-  },
-  {
-    "platform": "max",
-    "name": "1 класс для родителей",
-    "url": "https://max.ru/join/H_gwdiR-stpaD58fU7E5XiG4_uEDsHeWeCsspADLdbk",
-    "evidence": "https://maxsurge.ru/catalog/196203-1-%D0%BA%D0%BB%D0%B0%D1%81%D1%81-%D0%B4%D0%BB%D1%8F-%D1%80%D0%BE%D0%B4%D0%B8%D1%82%D0%B5%D0%BB%D0%B5%D0%B9",
-    "topic": "parents",
-    "country": "ru",
-    "note": "Чат родителей первоклассников."
-  },
-  {
-    "platform": "max",
-    "name": "Родители России",
-    "url": "https://max.ru/join/Cdun2jnbY8cjyAJ7XttT1uTqEfc3KJLNc2ALt1Wo2AU",
-    "evidence": "https://maxsurge.ru/catalog/68677-%D1%80%D0%BE%D0%B4%D0%B8%D1%82%D0%B5%D0%BB%D0%B8-%D1%80%D0%BE%D1%81%D1%81%D0%B8%D0%B8",
-    "topic": "parents",
-    "country": "ru",
-    "note": "Общероссийская площадка для вопросов родителей."
-  },
-  {
-    "platform": "max",
-    "name": "Мамочки Новосибирска",
-    "url": "https://max.ru/join/FDFZM_5KuaEVG8vu12yZOM9b50y-oXUevCSXHKTpvXw",
-    "evidence": "https://maxchatik.ru/chat/mamochki-novosibirska",
-    "topic": "parents",
-    "country": "ru",
-    "note": "Городское обсуждение детсадов, школьных вопросов и воспитания в Новосибирске.",
-    "invite_title": "👩‍🍼Мамочки Новосибирска"
-  },
-  {
-    "platform": "max",
-    "name": "От мамы к маме · Екатеринбург",
-    "url": "https://max.ru/join/cQYKFR838NiYQgFt1pSRyxxHy5tZzOLKIPcS3cNNZTg",
-    "evidence": "https://maxchatik.ru/chat/ot-mamy-k-mame-ekaterinburg",
-    "topic": "parents",
-    "country": "ru",
-    "note": "Городская группа мам для рекомендаций и обсуждений. Встречаются частные объявления.",
-    "invite_title": "\"От мамы к маме\" 👶Екатеринбург❤"
-  },
-  {
-    "platform": "vk",
-    "name": "Мамский чат Тулы",
-    "url": "https://vk.me/join/j_GnHEHdOVq0zre3wUoAHyJl7R5imrTTuUk=",
-    "evidence": "https://mom.life/post/65b2caeb30ea3753c1512893-httpsvkmejoinj_gnhehdovq",
-    "topic": "parents",
-    "country": "ru",
-    "note": "Публичное приглашение в городской чат для общения мам Тулы.",
-    "invite_title": "Mommy👩🏼‍🍼🤍"
-  },
-  {
-    "platform": "vk",
-    "name": "Санкт-Петербург · мамы Московского района",
-    "url": "https://vk.me/join/6YWb1MufBVnpHOEq9E/gSv9BU5Isq0rKON4=",
-    "evidence": "https://mom.life/post/6b099ba8144bf47e910131a8-vsem-privetik-u-menya-takoj-v",
-    "topic": "parents",
-    "country": "ru",
-    "note": "Приглашение в районную беседу в обсуждении встреч и общения мам.",
-    "invite_title": "Чат Афиши Мам Московского района с Наташей и Катей"
+    "note": "Чат по подбору репетиторов в Москве и области, включая дистанционные занятия.",
+    "subjects": []
   },
   {
     "platform": "vk",
@@ -397,7 +100,10 @@
     "topic": "exam",
     "country": "ru",
     "note": "Публичный общий чат для вопросов при подготовке к ЕГЭ по физике.",
-    "invite_title": "ЕГЭ-2027 Физика | Бегунов М.И."
+    "invite_title": "ЕГЭ-2027 Физика | Бегунов М.И.",
+    "subjects": [
+      "physics"
+    ]
   },
   {
     "platform": "vk",
@@ -407,7 +113,10 @@
     "topic": "exam",
     "country": "ru",
     "note": "Публичный общий чат для вопросов при подготовке к ОГЭ по физике.",
-    "invite_title": "ОГЭ-2027 Физика | Бегунов М.И."
+    "invite_title": "ОГЭ-2027 Физика | Бегунов М.И.",
+    "subjects": [
+      "physics"
+    ]
   },
   {
     "platform": "vk",
@@ -417,17 +126,10 @@
     "topic": "exam",
     "country": "ru",
     "note": "Приглашение для обсуждения подготовки к ЕГЭ по математике, опубликовано под видео с разбором заданий.",
-    "invite_title": "ЕГЭ по математике | top.matesha"
-  },
-  {
-    "platform": "vk",
-    "name": "Открытый физфак МГУ · подготовка к ЕГЭ",
-    "url": "https://vk.me/join/GIEe4SeAwfinRb_5ZibwtF4gaviAZZTqBco=",
-    "evidence": "https://t.me/s/open_ff/965",
-    "topic": "exam",
-    "country": "ru",
-    "note": "Чат открытого лектория по физике и подготовки абитуриентов МГУ.",
-    "invite_title": "Чат абитуриентов физфака МГУ"
+    "invite_title": "ЕГЭ по математике | top.matesha",
+    "subjects": [
+      "math"
+    ]
   },
   {
     "platform": "vk",
@@ -437,7 +139,10 @@
     "topic": "exam",
     "country": "ru",
     "note": "Общедоступная ссылка на беседу по подготовке к экзамену по информатике.",
-    "invite_title": "Беседа Лёни Шастина"
+    "invite_title": "Беседа Лёни Шастина",
+    "subjects": [
+      "cs"
+    ]
   },
   {
     "platform": "vk",
@@ -447,6 +152,7 @@
     "topic": "exam",
     "country": "ru",
     "note": "Взаимопомощь и обсуждение подготовки к ЕГЭ. В публикации указано более 2500 участников.",
-    "invite_title": "Неосемья | Чат NeoFamily"
+    "invite_title": "Неосемья | Чат NeoFamily",
+    "subjects": []
   }
 ]

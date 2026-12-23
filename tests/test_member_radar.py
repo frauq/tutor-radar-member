@@ -127,7 +127,7 @@ def test_discovery_only_opens_explicit_choice(tmp_path):
     url="https://max.ru/join/zRC123456789987654321"
     validate_directory(tmp_path)
     with closing(открыть(tmp_path/"local-leads.sqlite3")) as db, db:
-        Activity(db).observe(group(1),["Для родителей школьников есть чат "+url],Preferences({"math"}))
+        Activity(db).observe(group(1),["Для поиска репетитора есть чат "+url],Preferences({"math"}))
     choices=recommendations(tmp_path,{},[])
     assert choices==[{"url":url,"groups":1,"mentions":1}]
     assert not (tmp_path/"selected").exists()

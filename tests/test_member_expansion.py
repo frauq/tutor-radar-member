@@ -23,7 +23,7 @@ def scan_for(db, join):
 REQUEST="Ищу репетитора по математике онлайн для 7 класса."
 
 
-def test_service_upgrade_from_42_joins_ten_without_reentering_old(tmp_path):
+def test_service_upgrade_joins_subject_groups_without_reentering_old(tmp_path):
     async def scenario(page,pages,events):
         chosen=approved_rows(bundled_rows())
         folder=tmp_path/"member-data"
@@ -31,7 +31,7 @@ def test_service_upgrade_from_42_joins_ten_without_reentering_old(tmp_path):
         old=[]
         for i,r in enumerate(chosen,1):
             template=dict(row(i,r["platform"]),name=r["name"])
-            if i<=42:
+            if not r.get("candidate"):
                 old.append(WebChat(r["platform"],address(template),r["name"],"h2","main","p","ru",r["key"]))
                 pages[address(template)]=f"<h2>{r['name']}</h2><main><p>Добрый день!</p></main>"
             else:
@@ -45,15 +45,15 @@ def test_service_upgrade_from_42_joins_ten_without_reentering_old(tmp_path):
         async def cycle(folder,scan,interval,**kwargs):
             scan.pause=scan.settle=kwargs["join"].pause=0
             result=await scan.cycle(page,**kwargs)
-            assert result["vk"]["read"]==25
-            assert result["max"]["read"]==27
+            assert result["vk"]["read"]==27
+            assert result["max"]["read"]==18
             assert scan.radar.pending()==1
             return 0
         with patch("member_radar.catalog_rows",return_value=chosen),patch("member_radar.approved_rows",return_value=chosen),patch("member_radar.browser_session",local),patch("member_radar.rounds",side_effect=cycle):
             assert await run(tmp_path,{"QUIET":"no"},"--run")==0
-            assert len(events)==10
+            assert len(events)==32
             assert await run(tmp_path,{"QUIET":"no"},"--run")==0
-            assert len(events)==10
+            assert len(events)==32
     simulate(scenario)
 
 
@@ -74,10 +74,10 @@ def test_pending_rotation_before_next_batch(tmp_path):
 def test_discovery_joins_reads_and_restarts_in_same_profile(tmp_path):
     async def scenario(page,pages,events):
         a,b=row(31),row(32,"max")
-        b["name"]="Родители школьников"
+        b["name"]="Репетиторы для школьников"
         for r in (a,b):
             pages[invitation_url(r)]=invite(r)
-        pages[address(a)]=group(a).replace(REQUEST,"Рекомендую чат родителей школьников "+b["url"])
+        pages[address(a)]=group(a).replace(REQUEST,"Рекомендую чат репетиторов по математике "+b["url"])
         pages[address(b)]=group(b)
         join=Joiner(tmp_path,[a],pause=0,timeout=2)
         with closing(открыть(tmp_path/"local-leads.sqlite3")) as db:
@@ -88,7 +88,7 @@ def test_discovery_joins_reads_and_restarts_in_same_profile(tmp_path):
             assert data["vk"]["read"]==data["max"]["read"]==1
             assert data["max"]["bound"]==1 and data["auto"]["joined"]==1
             assert len(scan.chats)==len(rows)==2
-            assert rows[-1]["topic"]=="parents"
+            assert rows[-1]["topic"]=="tutoring"
             recovered=[a]+discovered_rows(tmp_path)
             assert len(bindings(recovered,join.path))==2
             assert REQUEST not in (tmp_path/"discovered.json").read_text("utf8")
@@ -104,7 +104,7 @@ def test_discovered_pending_read_on_approval_no_repeat(tmp_path):
     async def scenario(page,pages,events):
         a,b=row(41,"max"),row(42)
         pages[invitation_url(a)]=invite(a)
-        pages[address(a)]=group(a).replace(REQUEST,"Советую чат родителей школьников "+b["url"])
+        pages[address(a)]=group(a).replace(REQUEST,"Советую чат репетиторов по математике "+b["url"])
         pages[invitation_url(b)]=invite(b,label="Подать заявку",custom="this.textContent='Отменить заявку'")
         join=Joiner(tmp_path,[a],pause=0,timeout=2)
         with closing(открыть(tmp_path/"local-leads.sqlite3")) as db:
@@ -139,7 +139,7 @@ def test_no_auto_in_check_or_when_disabled_and_limit_is_resumable(tmp_path):
             await scan.cycle(page,join=join,rows=rows)
             assert len(events)==1
             def findings(known):
-                return [dict(url=r["url"],topic="parents",groups=1,mentions=1) for r in links
+                return [dict(url=r["url"],topic="tutoring",groups=1,mentions=1) for r in links
                         if r["url"] not in {x["url"] for x in known}]
             with patch.object(scan.activity,"auto_candidates",side_effect=findings):
                 await scan.cycle(page,join=join,rows=rows)

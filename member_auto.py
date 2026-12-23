@@ -10,21 +10,19 @@ from urllib.parse import urlsplit
 from playwright.async_api import Error as BrowserError
 
 from catalog import NETWORKS, invitation_url
+from source_policy import excluded_title,topic_for
 from member_setup import _visit, _confirmed, _identity, _state, _direct_group
 from web_chats import START, load_web_chats, save_web_chats, chat_address
 
-# Фиксированный стартовый список. Ссылки из сообщений проверяются отдельно.
-APPROVED = """bf52f60efdd7ccae 44997db66c5495e6 7934adbddae6e820 d239e835dc153b19 995bcfb694b29188
-f0c81911866291ea ed269b8ac96e2a8f 93bad0549e3b1d2b 25f8e4c834245cc3 d552e0d5e1ea1e78
-9fe94604393cff27 026dcd61c5c871d2 2a3f10b021b4b829 59d8dcde5b3d05b2 ebdb2d258ec20acc
-d42bd35b0ba6342b e7f89f93f6035af3 8bd7928f67da9e49 99eb25af1d143c29 2e0d385c8b24d1b2
-c7afd81664177cb0 6d201f2fc161a63c 93e774886264eb13 386ff13783575bd3 be1626f5a0100698
-5062eec12c655a53 08b9d86ba7bdc528 bb9bf00d40765e15 95d783198fb9f7e6 706bf3cdc2bd72ad
-b62a11e5f40df9f4 10e28d76aa1a7c29 a9b548d92372a69f 37fe79ae1d4a0505 05fede1e67a2916a
-eea86748f3f30b48 8cfedb7f216ac135 00c39f885cbc28c2 c2627d6cbfaf6a59 cd58b70a13ffe6d2
-c7d3411cee176f96 786eb781651526f4
-de6b88a2dd6526dc 3717fbf49bf83e4a 1db3d2978f5f679b f410ac1fedc3ea71 25d4febe8f1d835f
-7c6e1b6191b9b0e6 aae5999da79d19a5 2b59ee80b0d6a53f 25f4ac3605517828 ebe56576a1ca172d""".split()
+MANIFEST = json.loads(Path(__file__).with_name("web_sources.json").read_text(encoding="utf8"))
+APPROVED = MANIFEST["approved"]
+RETIRED = frozenset(MANIFEST["retired"])
+
+
+def active_chat(chat):
+    return chat.catalog_id not in RETIRED and not excluded_title(chat.name)
+
+
 STOP = {"limited","login","challenge","blocked","tab"}
 DEFER = {"pending","attempt","waiting"}
 VK_HOSTS = {"vk.com","vk.ru","www.vk.com","www.vk.ru","web.vk.me","messenger.vk.com","messenger.vk.ru"}
@@ -46,7 +44,7 @@ CARD = r"""p=>{
  if (heads.length>1) return {risk:true};
  const title=txt(heads[0]);
  const buttons=[...m.querySelectorAll('button,[role=button]')].filter(visible).map(txt).filter(Boolean);
- const risk=/подпис|канал|(?:^|[^а-яё])платн|оплат|плат[её]ж|рублей|стоимость входа|взнос|₽|предоставить доступ|отправить сообщение|поделиться номером|начать звонок/i.test(t)
+ const risk=/подпис|вступить в канал|перейти в канал|(?:^|[^а-яё])платн|оплат|плат[её]ж|рублей|стоимость входа|взнос|₽|предоставить доступ|отправить сообщение|поделиться номером|начать звонок/i.test(t)
      || /\d\s*(?:руб|р\.|₸|₴|€|\$)|сообщить номер|передать данные|подтвердить оплату/i.test(t)
      || !!m.querySelector('input:not([type=hidden]),textarea,[contenteditable=true]');
  const pending=/отменить заявку|отозвать заявку|заявк[ауи].{0,26}(отправ|одобрен|рассмотр)|ожидайте одобрения|запрос отправлен/i.test(t);
@@ -54,11 +52,6 @@ CARD = r"""p=>{
 }"""
 
 # У новых ссылок подпись публикации не обязательно совпадает с названием в мессенджере.
-TOPICAL = re.compile(
-    r"\b(?:школ|родител|мам(?:а|ы|о|у|е|и|к|очки|\b)|пап[аы]|репетитор|учител|училк|ученик|уч[её]б|"
-    r"олимпиад|экзамен|лице[йяеи]|гимнази|физмат|математик|алгебр|геометри|русский язык|"
-    r"английск|физик|хими[яиюе]|менделеев|обществознан|географ|информатик|литератур|биолог|"
-    r"логопед|развиваш|[ео]гэ\b|впр\b|\d{1,2}\s*[-а-я]?\s*класс)",re.I)
 UNSUITABLE = re.compile(
     r"подпис|канал|\bплатн|оплат|плат[её]ж|рублей|взнос|₽|казино|крипт|ставки|заработ|"
     r"инвестиц|розыгрыш|лотере|продаж|барахол|реклам|18\+|https?://|[\x00-\x1f\u202a-\u202e\u2066-\u2069]",re.I)
@@ -80,8 +73,9 @@ def approved_rows(rows):
     result=[]
     for key in APPROVED:
         r=by_key.get(key)
-        if not r or sha256(r["url"].encode()).hexdigest()[:16]!=key:
-            raise ValueError("Стартовый каталог из 52 ссылок изменился.")
+        if (not r or sha256(r["url"].encode()).hexdigest()[:16]!=key or r.get("topic")=="parents"
+                or excluded_title(r["name"])):
+            raise ValueError("Изменился стартовый каталог учебных чатов.")
         result.append(r)
     return result
 
@@ -118,7 +112,7 @@ def pick_action(row,card):
     if not card or card.get("risk") or card.get("pending"):
         return None
     title=" ".join((row.get("invite_title") or row["name"]).split())
-    if not title or card.get("title")!=title:
+    if not title or excluded_title(title) or card.get("title")!=title:
         return None
     buttons=card.get("buttons",[])
     for action in ("Присоединиться","Вступить","Вступить в чат","Подать заявку","Отправить заявку","Принять"):
@@ -138,7 +132,7 @@ class Joiner:
         self.state=json.loads(self.journal.read_text("utf8")) if self.journal.exists() else {}
         self.pause,self.timeout=pause,timeout
         self.stopped={}
-        self.chats=load_web_chats(self.path)
+        self.chats=[c for c in load_web_chats(self.path) if active_chat(c)]
 
     def mark(self,row,status,*,attempted=False,title=None):
         key=row["key"]
@@ -220,7 +214,7 @@ class Joiner:
             if title:
                 if pinned and title!=pinned:
                     return "mismatch"
-                if len(title)>160 or UNSUITABLE.search(title) or not TOPICAL.search(title):
+                if len(title)>160 or UNSUITABLE.search(title) or not topic_for(title):
                     return "review"
             if pending:
                 if title and card and not card.get("risk"):
@@ -244,7 +238,7 @@ class Joiner:
             if not state and (title or not row.get("candidate")):
                 chat=await _confirmed(page,current,names)
                 if chat:
-                    if title and chat.name!=title:
+                    if excluded_title(chat.name) or title and chat.name!=title:
                         return "mismatch"
                     if any(_identity(c)==_identity(chat) for c in self.chats):
                         return "duplicate"
@@ -266,7 +260,7 @@ class Joiner:
             order=sorted(order,key=lambda r:self.state.get(r["key"],{}).get("checked",0))
         for row in order:
             p,key=row["platform"],row["key"]
-            if key in bound or p in self.stopped:
+            if key in bound or key in RETIRED or p in self.stopped:
                 continue
             old=self.state.get(key,{})
             if only_check and (old.get("status") not in DEFER or stamp-old["checked"]<300):

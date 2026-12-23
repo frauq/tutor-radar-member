@@ -56,14 +56,14 @@ def test_find_repeated_recommendations_no_external_requests(db):
     tracker=Activity(db)
     first="https://vk.me/join/abcdefghijklmnOPQr=="
     second="https://max.ru/join/ZyxWVutsrQ987654321"
-    msg="Для родителей школьников рекомендую чат "+first
+    msg="По математике рекомендую чат "+first
     with db:
         tracker.observe(A,[msg, "Вот группа с репетиторами "+second+".",
                            "Репетиторы https://vk.me.bad/join/123456789012345",
                            AD+" https://vk.me/join/adabcdefghijklmnop",
                            "Игры https://max.ru/join/zzzabcdefghijklmnop"],MATH,now=3)
-        tracker.observe(B,[msg,"Чат про школы "+first],MATH,now=5)
-        tracker.observe(B,[msg,"Чат про школы "+first],MATH,now=7)
+        tracker.observe(B,[msg,"Чат про ЕГЭ "+first],MATH,now=5)
+        tracker.observe(B,[msg,"Чат про ЕГЭ "+first],MATH,now=7)
     result=tracker.discover([],now=9)
     assert [r["url"] for r in result]==[first,second]
     assert result[0]["groups"]==2 and result[0]["mentions"]==2
@@ -74,7 +74,7 @@ def test_find_repeated_recommendations_no_external_requests(db):
 
 @pytest.mark.parametrize("message, topic", [
     ("Вот чат для обмена учениками между репетиторами", "exchange"),
-    ("Чат родителей школьников, обсуждают выбор гимназии", "parents"),
+    ("Ищем репетитора по физике", "tutoring"),
     ("Бесплатная группа по поиску репетиторов", "tutoring"),
     ("Вот беседа о подготовке к ЕГЭ и ОГЭ", "exam"),
 ])
@@ -118,14 +118,14 @@ def test_auto_candidates_rank_by_groups_and_separate_each_link(db):
         tracker.observe(B,["Тут есть репетиторы "+first, "Чат родителей "+first],MATH,now=4)
         tracker.observe(B,["Чат родителей "+first],MATH,now=5)
     assert tracker.auto_candidates([],now=6)==[
-        dict(url=first,groups=2,mentions=3,topic="tutoring"),
+        dict(url=first,groups=2,mentions=2,topic="tutoring"),
         dict(url=second,groups=1,mentions=1,topic="exam"),
     ]
 
 
 def test_legacy_recommendation_needs_fresh_context(db):
     url="https://max.ru/join/ZyxWVutsrQ987654321"
-    message="Группа для родителей школьников "+url
+    message="Группа для подготовки к ЕГЭ "+url
     with db:
         db.execute("""CREATE TABLE suggestions (
                        url TEXT,chat TEXT,fingerprint BLOB,stamp INTEGER,
@@ -141,7 +141,7 @@ def test_legacy_recommendation_needs_fresh_context(db):
         db.execute("INSERT INTO activity_seen VALUES (?,?,?,?)",
                    (A.catalog_id,bytes.fromhex(отпечаток(message)),6,0))
         tracker.observe(A,[message],MATH,now=7)
-    assert tracker.auto_candidates([],now=8)==[dict(**discover[0],topic="parents")]
+    assert tracker.auto_candidates([],now=8)==[dict(**discover[0],topic="exam")]
     assert tracker.discover([],now=8)==discover
     assert tracker.rows([A],MATH,now=8)[0]["new"]==0
     assert tracker.auto_candidates([],now=4+7*DAY)==[]

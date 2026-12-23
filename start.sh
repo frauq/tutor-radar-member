@@ -5,9 +5,17 @@ umask 077
 if [ ! -x .venv/bin/python ]; then
   python3 -m venv .venv
 fi
-if [ ! -f .venv/installed-2793806f67 ]; then
+mode="${1:---start}"
+if [ ! -f .venv/installed-8ffbfb46a4 ]; then
   .venv/bin/python -m pip install -r requirements.txt
-  .venv/bin/python -m playwright install --with-deps chromium
-  touch .venv/installed-2793806f67
+  touch .venv/installed-8ffbfb46a4
 fi
-exec .venv/bin/python -B -u -X utf8 member_radar.py "${1:---start}"
+case "$mode" in
+  --start|--run|--check|--setup|--login|--more|--add)
+    if [ ! -f .venv/chromium-1.66.0 ]; then
+      .venv/bin/python -m playwright install --with-deps chromium
+      touch .venv/chromium-1.66.0
+    fi
+    ;;
+esac
+exec .venv/bin/python -B -u -X utf8 member_radar.py "$mode"

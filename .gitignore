@@ -1,4 +1,7 @@
 member.env
+.env
+*.session*
+*.log
 member-data/
 .venv/
 *.sqlite3*

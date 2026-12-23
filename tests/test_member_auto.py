@@ -14,7 +14,7 @@ from member_radar import run
 
 def row(n=1,platform="vk"):
     host="vk.me" if platform=="vk" else "max.ru"
-    return dict(name=f"Школа {n}",platform=platform,topic="parents",key=f"{n:016x}",
+    return dict(name=f"Репетиторы {n}",platform=platform,topic="tutoring",key=f"{n:016x}",
                 country="ru",url=f"https://{host}/join/abcdefghijklmnop{n}")
 
 
@@ -75,11 +75,11 @@ def bundled_rows():
     return catalog_rows(root)+catalog_rows(root/"more")
 
 
-def test_approved_catalog_fixed_to_52():
+def test_approved_catalog_fixed_to_subject_groups():
     rows=bundled_rows()
     approved=approved_rows(rows)
-    assert len(approved)==52 and sum(r["platform"]=="vk" for r in approved)==25
-    assert sum(bool(r.get("candidate")) for r in approved)==10
+    assert len(approved)==45 and sum(r["platform"]=="vk" for r in approved)==27
+    assert sum(bool(r.get("candidate")) for r in approved)==32
     assert row(55) not in approved_rows([*rows,row(55)])
     first=approved[0]
     with pytest.raises(ValueError):
@@ -190,7 +190,7 @@ def test_start_without_bot_reaches_reader(tmp_path):
     simulate(scenario)
 
 
-def test_52_saved_invitation_titles_with_no_live_network(tmp_path):
+def test_all_saved_invitation_titles_with_no_live_network(tmp_path):
     async def scenario(page,pages,events):
         chosen=approved_rows(bundled_rows())
         for i,entry in enumerate(chosen,1):
@@ -201,8 +201,8 @@ def test_52_saved_invitation_titles_with_no_live_network(tmp_path):
             pages[address(template)]=group(template)
         join=Joiner(tmp_path,chosen,pause=0,timeout=1.5)
         await join.batch(page)
-        assert len(events)==52
-        assert len(load_web_chats(tmp_path/"bindings.json"))==52
+        assert len(events)==len(chosen)
+        assert len(load_web_chats(tmp_path/"bindings.json"))==len(chosen)
         assert set(s["status"] for s in join.state.values())=={"connected"}
     simulate(scenario)
 

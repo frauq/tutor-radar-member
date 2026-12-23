@@ -7,6 +7,7 @@ from urllib.parse import urlsplit
 
 from playwright.async_api import Error as BrowserError
 
+from source_policy import excluded_title, topic_for
 from catalog import NETWORKS, group_address, invitation_url
 from web_chats import (PICKER, START, WebChat, WebChatReader, chat_address,
                        load_web_chats, save_web_chats)
@@ -87,7 +88,8 @@ async def _confirmed(page, row, names):
     if not _direct_group(platform,address):
         return None
     choice = await page.evaluate(PICKER, {"auto":True,"names":names})
-    if not choice or chat_address(platform,page.url) != address:
+    if (not choice or chat_address(platform,page.url) != address or excluded_title(choice["name"])
+            or row.get("candidate") and not topic_for(choice["name"])):
         return None
     # Для MAX это также требует видимого числа участников в шапке открытой группы.
     if platform == "max" and choice["feed"] != ".openedChat .history .scrollListContent--bottom":

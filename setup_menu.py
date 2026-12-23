@@ -106,7 +106,7 @@ def info_panel(action, saved, source_counts, source_status=None):
             if count is None:
                 return "проверьте конфигурацию"
             result = f"<b>{count}</b>"
-            if key != "telegram" and count and source_status is not None:
+            if (key != "telegram" or source_counts.get("member")) and count and source_status is not None:
                 states = [value for chat, value in source_status.items() if chat.startswith(key + ":")]
                 result += f" · читается {states.count('доступен')}"
                 if "пусто" in states:
@@ -118,14 +118,17 @@ def info_panel(action, saved, source_counts, source_status=None):
             return result
 
         if source_counts.get("member"):
-            counts = "\n".join(f"{PLATFORMS[key]} · {display(key)}" for key in ("vk","max"))
-            best = source_counts.get("activity", [])
+            counts = "\n".join(f"{PLATFORMS[key]} · {display(key)}" for key in ("telegram","vk","max"))
+            if source_counts.get("telegram_error"):
+                counts+="\nЧтение Telegram остановлено. Проверьте вход."
+            best = sorted(source_counts.get("activity", [])+source_counts.get("tg_activity",[]),
+                          key=lambda r:(-r["leads"],-r["new"]))[:5]
             ranking = ("\n\n<b>За 7 дней · заявки / новые тексты</b>\n"+
                        "\n".join(f"{escape(r['name'][:55])} · {r['leads']} / {r['new']}" for r in best)
                        + "\nПервый снимок истории не учитывается.") if best else ""
             return (f"<b>Источники</b>\n\n{counts}\n\n"
-                    "Показаны только подключённые группы рабочих профилей. "
-                    "Чаты проверяются по очереди в одной вкладке. Telegram используется для меню и выдачи."+ranking,
+                    "Telegram показывает размер списка, ВК и MAX — подключённые беседы. "
+                    "В Telegram «пусто» означает, что за проход нет новых входящих текстов."+ranking,
                     menu_keyboard())
         counts = "\n".join(f"{label} · {display(key)}" for key, label in PLATFORMS.items())
         if source_counts.get("bot_only"):

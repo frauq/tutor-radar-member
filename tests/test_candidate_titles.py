@@ -14,7 +14,7 @@ def test_title_from_card_or_direct_group_and_original_unchanged(tmp_path):
     async def scenario(page,pages,events):
         rows=[candidate(1),candidate(2,"vk"),candidate(3),candidate(4,"vk"),row(5)]
         rows[1].pop("discovered")
-        titles=["Мамы Тушино","Физмат лицеи СПб","Ищу репетитора","Родители 5 класса","Школа 77"]
+        titles=["Ищу репетитора по математике","Физмат лицеи СПб","Ищу репетитора","Занятия английским","Школа 77"]
         for i,(r,title) in enumerate(zip(rows,titles)):
             real=dict(r,name=title)
             pages[invitation_url(r)]=address(real) if i in (2,3) else invite(real)
@@ -49,7 +49,7 @@ def test_recommendations_reject_irrelevant_paid_and_ambiguous_invites(tmp_path):
 def test_pin_title_before_click_and_on_pending_restart(tmp_path):
     async def scenario(page,pages,events):
         first,second=candidate(1),candidate(2,"vk")
-        real=dict(first,name="Родители школьников")
+        real=dict(first,name="Репетиторы по химии")
         other=dict(second,name="Репетиторы математики")
         pages[invitation_url(first)]=invite(real)
         pages[address(first)]=group(dict(real,name="Родители 7 класса"))

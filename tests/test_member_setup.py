@@ -8,7 +8,7 @@ from web_chats import START, load_web_chats
 
 VK = dict(key="a"*16, name="Математика", platform="vk", country="ru",
           url="https://vk.me/join/abcdefghijklmnop", invite_title="Учим математику")
-MAX = dict(key="b"*16, name="Родители", platform="max", country="ru",
+MAX = dict(key="b"*16, name="Учимся решать ЕГЭ", platform="max", country="ru",
            url="https://max.ru/join/abcdefghijklmnop")
 VK_CHAT = "https://vk.ru/im/convo/2000000055"
 MAX_CHAT = "https://web.max.ru/-4242"
@@ -21,7 +21,7 @@ VK_HTML = """
 """
 MAX_HTML = """
 <div class="openedChat"><div class="headerWrapper">
-<h3 class="title"><span class="name"><span class="text">Родители</span></span></h3>
+<h3 class="title"><span class="name"><span class="text">Учимся решать ЕГЭ</span></span></h3>
 <div class="subtitle">240 участников</div></div>
 <div class="history"><div class="scrollListContent--bottom">Событие</div></div></div>
 """
@@ -94,7 +94,7 @@ def test_refuse_private_chat_changed_title_or_invitation(tmp_path):
         wrong = "https://web.max.ru/-4567"
         dialog = "https://web.max.ru/-6789"
         pages[private] = MAX_HTML
-        pages[wrong] = MAX_HTML.replace("Родители","Хобби")
+        pages[wrong] = MAX_HTML.replace("Учимся решать ЕГЭ","Хобби")
         pages[dialog] = MAX_HTML.replace("240 участников","в сети")
         invite = "https://web.max.ru/join/abcdefghijklmnop"
         pages[invite] = '<button onclick="window.accepted=true">Присоединиться</button>'

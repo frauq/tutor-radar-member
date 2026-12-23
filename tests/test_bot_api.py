@@ -13,8 +13,8 @@ from niches import Preferences
 from store import открыть, save_preferences, radar_option
 from setup_menu import info_panel
 
-VK = Source("vk","2000000011","Родители", "ru")
-MX = Source("max","-22","Мамы", "ru")
+VK = Source("vk","2000000011","Подбор репетиторов", "ru")
+MX = Source("max","-22","Математика ЕГЭ", "ru")
 TG = Source("telegram","-1001234567890","Группа")
 ASK = "Ищу репетитора по математике онлайн для 7 класса."
 def msg(n, text=ASK):
@@ -178,11 +178,24 @@ def test_failed_discovery_does_not_skip_known_vk_groups(radar):
 
 
 def test_escaped_name_and_automatic_scope(radar):
-    meta={"vk:родители":{"country":"ru","topic":"parents","names":["Москва"]}}
-    r=Radar(radar.db,123,meta,topic="parents",query="москва")
-    r.put(Source("vk","2000000021","Родители"),msg(1))
-    r.put(Source("max","-445","Родители"),msg(2,ASK+" Москва"))
+    meta={"vk:репетиторы":{"country":"ru","topic":"tutoring","names":["Москва"]}}
+    r=Radar(radar.db,123,meta,topic="tutoring",query="москва")
+    r.put(Source("vk","2000000021","Репетиторы"),msg(1))
+    r.put(Source("max","-445","Репетиторы"),msg(2,ASK+" Москва"))
     assert r.pending()==1
+
+
+def test_ignore_legacy_parent_groups_even_for_matching_request(radar):
+    sources=[Source("vk",str(2000000030+i),name,"ru")
+             for i,name in enumerate(["Родители","Мамы","ЖКХ и репетиторы","Школа 19"])]
+    radar.metadata["vk:школа 19"]={"topic":"parents"}
+    adapter=AsyncMock()
+    adapter.discover.return_value=sources[1:]
+    assert asyncio.run(ApiReader(radar,"vk",adapter,sources[:1],True).scan())==0
+    adapter.read_since.assert_not_called()
+    for src in sources:
+        radar.put(src,msg(10))
+    assert not radar.pending()
 
 
 def test_revalidate_max_identity_before_read(radar):

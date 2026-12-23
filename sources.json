@@ -1,0 +1,939 @@
+{
+  "tutoring_groups": [
+    {
+      "username": "repetitor_repetitori",
+      "name": "РЕПЕТИТОРЫ ИЩУ репетитора",
+      "country": null,
+      "topic": "tutoring",
+      "subjects": [],
+      "evidence": "https://t.me/repetitor_repetitori"
+    },
+    {
+      "username": "chat_repetitori_help",
+      "name": "Репетиторы чат",
+      "country": null,
+      "topic": "tutoring",
+      "subjects": [],
+      "evidence": "https://t.me/chat_repetitori_help"
+    },
+    {
+      "username": "xoy_repetitor",
+      "name": "ХОУ Репетиторы - Онлайн чат.",
+      "country": null,
+      "topic": "tutoring",
+      "subjects": [],
+      "evidence": "https://t.me/xoy_repetitor"
+    },
+    {
+      "username": "tutorss_online",
+      "name": "📚 Репетиторы | Онлайн • Оффлайн",
+      "country": null,
+      "topic": "tutoring",
+      "subjects": [],
+      "evidence": "https://t.me/tutorss_online"
+    },
+    {
+      "username": "repetitor_poisk",
+      "name": "Репетиторы Онлайн: Поиск репетитора",
+      "country": null,
+      "topic": "tutoring",
+      "subjects": [],
+      "evidence": "https://t.me/repetitor_poisk"
+    },
+    {
+      "username": "repetitormoskv",
+      "name": "Репетиторы Москва - Онлайн чат.",
+      "country": "ru",
+      "topic": "tutoring",
+      "subjects": [],
+      "evidence": "https://t.me/repetitormoskv"
+    },
+    {
+      "username": "repetitoryi",
+      "name": "Репетиторы",
+      "country": "ru",
+      "topic": "tutoring",
+      "subjects": [
+        "math",
+        "english",
+        "russian",
+        "chem",
+        "physics",
+        "primary",
+        "bio",
+        "social",
+        "history"
+      ],
+      "evidence": "https://t.me/repetitoryi"
+    },
+    {
+      "username": "repetitor_kazan",
+      "name": "Репетиторы Казань КЗН Преподаватели Учителя в Казани",
+      "country": "ru",
+      "topic": "tutoring",
+      "subjects": [],
+      "evidence": "https://t.me/repetitor_kazan"
+    },
+    {
+      "username": "vserepetitors",
+      "name": "ИЩУ РЕПЕТИТОРА🔥",
+      "country": null,
+      "topic": "tutoring",
+      "subjects": [],
+      "evidence": "https://t.me/vserepetitors"
+    },
+    {
+      "username": "ishu_repetitora",
+      "name": "Ищу репетитора онлайн",
+      "country": null,
+      "topic": "tutoring",
+      "subjects": [],
+      "evidence": "https://t.me/ishu_repetitora"
+    },
+    {
+      "username": "repetitorhm",
+      "name": "Репетиторы Югры",
+      "country": "ru",
+      "topic": "tutoring",
+      "subjects": [],
+      "evidence": "https://t.me/repetitorhm"
+    },
+    {
+      "username": "repetitori_kaliningrad",
+      "name": "Репетиторы Калининград. Чат. Группа.",
+      "country": "ru",
+      "topic": "tutoring",
+      "subjects": [],
+      "evidence": "https://t.me/repetitori_kaliningrad"
+    },
+    {
+      "username": "repetitortut",
+      "name": "*РЕПЕТИТОРы*",
+      "country": null,
+      "topic": "tutoring",
+      "subjects": [],
+      "evidence": "https://t.me/repetitortut"
+    },
+    {
+      "username": "repetitori_chat",
+      "name": "ЧАТ репетиторов",
+      "country": null,
+      "topic": "tutoring",
+      "subjects": [],
+      "evidence": "https://t.me/repetitori_chat"
+    },
+    {
+      "username": "repetitor_msk",
+      "name": "Репетиторы Москва | в москве",
+      "country": "ru",
+      "topic": "tutoring",
+      "subjects": [
+        "math",
+        "english",
+        "russian",
+        "chem",
+        "physics",
+        "bio",
+        "cs",
+        "social",
+        "history",
+        "languages"
+      ],
+      "evidence": "https://t.me/repetitor_msk"
+    },
+    {
+      "username": "repetitori_chat_ru",
+      "name": "Объявления. Репетиторы, преподаватели",
+      "country": null,
+      "topic": "tutoring",
+      "subjects": [],
+      "evidence": "https://t.me/repetitori_chat_ru"
+    },
+    {
+      "username": "novosibirsk_repetitor",
+      "name": "Репетиторы Новосибирск Нск Преподаватели Учителя Няни",
+      "country": "ru",
+      "topic": "tutoring",
+      "subjects": [
+        "math",
+        "english",
+        "russian",
+        "chem",
+        "physics",
+        "primary",
+        "cs",
+        "languages",
+        "music",
+        "history",
+        "social"
+      ],
+      "evidence": "https://t.me/novosibirsk_repetitor"
+    },
+    {
+      "username": "repetitorcheb",
+      "name": "Репетиторы Чебоксары/Новочебоксарск",
+      "country": "ru",
+      "topic": "tutoring",
+      "subjects": [],
+      "evidence": "https://t.me/repetitorcheb"
+    },
+    {
+      "username": "repetitori_surgut",
+      "name": "Репетиторы Сургут. Чат. Группа.",
+      "country": "ru",
+      "topic": "tutoring",
+      "subjects": [],
+      "evidence": "https://t.me/repetitori_surgut"
+    },
+    {
+      "username": "repetitori_tumen",
+      "name": "Репетиторы Тюмень. Онлайн чат. Группа.",
+      "country": "ru",
+      "topic": "tutoring",
+      "subjects": [],
+      "evidence": "https://t.me/repetitori_tumen"
+    },
+    {
+      "username": "repetitori_sankt_peterburg",
+      "name": "Репетиторы Санкт-Петербург - Онлайн чат.",
+      "country": "ru",
+      "topic": "tutoring",
+      "subjects": [],
+      "evidence": "https://t.me/repetitori_sankt_peterburg"
+    },
+    {
+      "username": "repetitori_Niznii_Novgorod",
+      "name": "Репетиторы Нижний Новгород. Онлайн Чат. Группа.",
+      "country": "ru",
+      "topic": "tutoring",
+      "subjects": [],
+      "evidence": "https://t.me/repetitori_Niznii_Novgorod"
+    },
+    {
+      "username": "repetitori_ekaterinburg",
+      "name": "Репетиторы Екатеринбург. Чат. Группа.",
+      "country": "ru",
+      "topic": "tutoring",
+      "subjects": [],
+      "evidence": "https://t.me/repetitori_ekaterinburg"
+    },
+    {
+      "username": "repetitorhmao",
+      "name": "РЕПЕТИТОРЫ | ХМАО-ЮГРА | СУРГУТ 86 |",
+      "country": "ru",
+      "topic": "tutoring",
+      "subjects": [],
+      "evidence": "https://t.me/repetitorhmao"
+    },
+    {
+      "username": "repetitor_zayvka",
+      "name": "Чат Репетиторы | заявки | помощь",
+      "country": null,
+      "topic": "tutoring",
+      "subjects": [],
+      "evidence": "https://t.me/repetitor_zayvka"
+    },
+    {
+      "username": "repetitor_novosib",
+      "name": "Репетиторы Новосибирск. Онлайн чат.",
+      "country": "ru",
+      "topic": "tutoring",
+      "subjects": [],
+      "evidence": "https://t.me/repetitor_novosib"
+    },
+    {
+      "username": "repetitor_help",
+      "name": "Репетиторы, помощь в учебе",
+      "country": null,
+      "topic": "tutoring",
+      "subjects": [],
+      "evidence": "https://t.me/repetitor_help"
+    },
+    {
+      "username": "razan_reptitor",
+      "name": "Репетиторы Рязань. Онлайн Чат. Группа.",
+      "country": "ru",
+      "topic": "tutoring",
+      "subjects": [],
+      "evidence": "https://t.me/razan_reptitor"
+    },
+    {
+      "username": "repetitori_krasnodar",
+      "name": "Репетиторы Краснодар. Онлайн чат. Группа. Объявления.",
+      "country": "ru",
+      "topic": "tutoring",
+      "subjects": [],
+      "evidence": "https://t.me/repetitori_krasnodar"
+    },
+    {
+      "username": "repettut",
+      "name": "Ищу репетитора/ищу ученика",
+      "country": null,
+      "topic": "tutoring",
+      "subjects": [],
+      "evidence": "https://t.me/repettut"
+    },
+    {
+      "username": "repetitory_belarus",
+      "name": "Репетиторы Беларусь 🇧🇾",
+      "country": "by",
+      "topic": "tutoring",
+      "subjects": [],
+      "evidence": "https://t.me/repetitory_belarus"
+    },
+    {
+      "username": "repetitori_tula",
+      "name": "Репетиторы Тула. Онлайн чат. Группа.",
+      "country": "ru",
+      "topic": "tutoring",
+      "subjects": [],
+      "evidence": "https://t.me/repetitori_tula"
+    },
+    {
+      "username": "repetitori_tver",
+      "name": "Репетиторы Тверь. Онлайн чат. Группа.",
+      "country": "ru",
+      "topic": "tutoring",
+      "subjects": [],
+      "evidence": "https://t.me/repetitori_tver"
+    },
+    {
+      "username": "tutors_and_courses",
+      "name": "Репетиторы и учебные курсы Ташкента",
+      "country": "uz",
+      "topic": "tutoring",
+      "subjects": [],
+      "evidence": "https://t.me/tutors_and_courses"
+    },
+    {
+      "username": "repetitor_tyumen",
+      "name": "Репетиторы Тюмени/Тюменской области",
+      "country": "ru",
+      "topic": "tutoring",
+      "subjects": [],
+      "evidence": "https://t.me/repetitor_tyumen"
+    },
+    {
+      "username": "repetitori_samara",
+      "name": "Репетиторы Самара. Чат. Группа.",
+      "country": "ru",
+      "topic": "tutoring",
+      "subjects": [],
+      "evidence": "https://t.me/repetitori_samara"
+    },
+    {
+      "username": "repetitori_vladivostok",
+      "name": "Репетиторы Владивосток. Онлайн чат.",
+      "country": "ru",
+      "topic": "tutoring",
+      "subjects": [],
+      "evidence": "https://t.me/repetitori_vladivostok"
+    },
+    {
+      "username": "repetitori_kazan",
+      "name": "Репетиторы Казань. Онлайн чат. Группа.",
+      "country": "ru",
+      "topic": "tutoring",
+      "subjects": [],
+      "evidence": "https://t.me/repetitori_kazan"
+    },
+    {
+      "username": "reperitorNovayaMos",
+      "name": "Репетиторы/тренеры👩‍💻👨🏼‍🔬👩🏻‍🎨Новая Москва",
+      "country": "ru",
+      "topic": "tutoring",
+      "subjects": [],
+      "evidence": "https://t.me/reperitorNovayaMos"
+    },
+    {
+      "username": "repetitoriucheniki",
+      "name": "Репетиторы | Ищу учеников / Ищу репетитора👩‍🏫📚",
+      "country": null,
+      "topic": "tutoring",
+      "subjects": [],
+      "evidence": "https://t.me/repetitoriucheniki"
+    },
+    {
+      "username": "study_help_spb",
+      "name": "Репетиторы Санкт-Петербург",
+      "country": "ru",
+      "topic": "tutoring",
+      "subjects": [],
+      "evidence": "https://t.me/study_help_spb"
+    },
+    {
+      "username": "repetitoriuz",
+      "name": "Репетиторы Ташкента",
+      "country": "uz",
+      "topic": "tutoring",
+      "subjects": [],
+      "evidence": "https://t.me/repetitoriuz"
+    },
+    {
+      "username": "repetitorChel74",
+      "name": "Репетиторы: поиск и заявки | Ученики и преподаватели. Челябинск",
+      "country": "ru",
+      "topic": "tutoring",
+      "subjects": [],
+      "evidence": "https://t.me/repetitorChel74"
+    },
+    {
+      "username": "tumenchatrepetitors",
+      "name": "РЕПЕТИТОРЫ ТЮМЕНЬ",
+      "country": "ru",
+      "topic": "tutoring",
+      "subjects": [],
+      "evidence": "https://t.me/tumenchatrepetitors"
+    },
+    {
+      "username": "Repetitor_XMAO",
+      "name": "Репетиторы Сургута",
+      "country": "ru",
+      "topic": "tutoring",
+      "subjects": [],
+      "evidence": "https://t.me/Repetitor_XMAO"
+    },
+    {
+      "username": "repetitor_only",
+      "name": "РЕПЕТИТОР ОНЛАЙН",
+      "country": null,
+      "topic": "tutoring",
+      "subjects": [],
+      "evidence": "https://t.me/repetitor_only"
+    },
+    {
+      "username": "mentortrain",
+      "name": "Ищу ученика, ментора, репетитора",
+      "country": null,
+      "topic": "tutoring",
+      "subjects": [],
+      "evidence": "https://t.me/mentortrain"
+    },
+    {
+      "username": "repetitorkaliningrad",
+      "name": "Репетиторы Калининград",
+      "country": "ru",
+      "topic": "tutoring",
+      "subjects": [],
+      "evidence": "https://t.me/repetitorkaliningrad"
+    },
+    {
+      "username": "repetitor_dagestan",
+      "name": "Репетиторы - Дагестан",
+      "country": "ru",
+      "topic": "tutoring",
+      "subjects": [],
+      "evidence": "https://t.me/repetitor_dagestan"
+    }
+  ],
+  "exam_groups": [
+    {
+      "username": "B2_C2_Deutsch",
+      "name": "Немецкий язык В2 - С2",
+      "country": null,
+      "topic": "exam",
+      "subjects": [
+        "languages"
+      ],
+      "evidence": "https://t.me/B2_C2_Deutsch"
+    },
+    {
+      "username": "a1_b1_deutsch",
+      "name": "Немецкий язык, А1-В1",
+      "country": null,
+      "topic": "exam",
+      "subjects": [
+        "languages"
+      ],
+      "evidence": "https://t.me/a1_b1_deutsch"
+    },
+    {
+      "username": "luchshiye_rusovedi",
+      "name": "Лучшие русоведы️️",
+      "country": null,
+      "topic": "exam",
+      "subjects": [
+        "russian"
+      ],
+      "evidence": "https://t.me/luchshiye_rusovedi"
+    },
+    {
+      "username": "neofamily_chat",
+      "name": "neofamily | биология | биосемья",
+      "country": "ru",
+      "topic": "exam",
+      "subjects": [
+        "bio"
+      ],
+      "evidence": "https://t.me/neofamily_chat"
+    },
+    {
+      "username": "math_code",
+      "name": "Physics.Math.Code",
+      "country": null,
+      "topic": "exam",
+      "subjects": [
+        "math",
+        "physics",
+        "cs"
+      ],
+      "evidence": "https://t.me/math_code"
+    },
+    {
+      "username": "MathLiveOpen",
+      "name": "MathLiveOpen",
+      "country": null,
+      "topic": "exam",
+      "subjects": [
+        "math"
+      ],
+      "evidence": "https://t.me/MathLiveOpen"
+    },
+    {
+      "username": "matolimp_chat",
+      "name": "matolimp_chat",
+      "country": null,
+      "topic": "exam",
+      "subjects": [
+        "math"
+      ],
+      "evidence": "https://t.me/matolimp_chat"
+    },
+    {
+      "username": "digital_sat",
+      "name": "Digital SAT Подготовка/советы",
+      "country": null,
+      "topic": "exam",
+      "subjects": [
+        "sat"
+      ],
+      "evidence": "https://t.me/digital_sat"
+    },
+    {
+      "username": "ege100ballov_chat",
+      "name": "Реальный ЕГЭ 2026: ЕГЭ 100баллов",
+      "country": "ru",
+      "topic": "exam",
+      "subjects": [],
+      "evidence": "https://t.me/ege100ballov_chat"
+    },
+    {
+      "username": "japanese2everyone",
+      "name": "ЯПОНСКИЙ ЯЗЫК 日本語 ЧАТ",
+      "country": null,
+      "topic": "exam",
+      "subjects": [
+        "languages"
+      ],
+      "evidence": "https://t.me/japanese2everyone"
+    },
+    {
+      "username": "math_shtilman",
+      "name": "Математика Штильмана",
+      "country": null,
+      "topic": "exam",
+      "subjects": [
+        "math"
+      ],
+      "evidence": "https://t.me/math_shtilman"
+    },
+    {
+      "username": "chessclubsochi",
+      "name": "Шахматы в Сочи♟️ Школа шахмат города Сочи \"White&chess\"",
+      "country": "ru",
+      "topic": "exam",
+      "subjects": [
+        "chess"
+      ],
+      "evidence": "https://t.me/chessclubsochi"
+    },
+    {
+      "username": "chategeoge100ballov",
+      "name": "чатик ЕГЭ 100 баллов",
+      "country": "ru",
+      "topic": "exam",
+      "subjects": [],
+      "evidence": "https://t.me/chategeoge100ballov"
+    },
+    {
+      "username": "kegechat",
+      "name": "Ботай и точка.",
+      "country": "ru",
+      "topic": "exam",
+      "subjects": [
+        "cs"
+      ],
+      "evidence": "https://t.me/kegechat"
+    },
+    {
+      "username": "litumsch_chat",
+      "name": "Чат | Даша Королёва | Литература | ЕГЭ",
+      "country": "ru",
+      "topic": "exam",
+      "subjects": [
+        "literature"
+      ],
+      "evidence": "https://t.me/litumsch_chat"
+    },
+    {
+      "username": "flash_ege_chat",
+      "name": "Артем Флэш | информатика ЕГЭ чат",
+      "country": "ru",
+      "topic": "exam",
+      "subjects": [
+        "cs"
+      ],
+      "evidence": "https://t.me/flash_ege_chat"
+    },
+    {
+      "username": "digitalsatkaz",
+      "name": "Готовимся к SAT вместе 🚀🩵",
+      "country": null,
+      "topic": "exam",
+      "subjects": [
+        "sat"
+      ],
+      "evidence": "https://t.me/digitalsatkaz"
+    },
+    {
+      "username": "han_ort_math",
+      "name": "Математика ОРТ",
+      "country": null,
+      "topic": "exam",
+      "subjects": [
+        "math",
+        "physics"
+      ],
+      "evidence": "https://t.me/han_ort_math"
+    },
+    {
+      "username": "biozhann",
+      "name": "Чат биологов УМСКУЛ",
+      "country": "ru",
+      "topic": "exam",
+      "subjects": [
+        "bio"
+      ],
+      "evidence": "https://t.me/biozhann"
+    },
+    {
+      "username": "mayurovalogo",
+      "name": "Логопед Маюрова | Группа комментариев",
+      "country": null,
+      "topic": "exam",
+      "subjects": [
+        "speech"
+      ],
+      "evidence": "https://t.me/mayurovalogo"
+    },
+    {
+      "username": "geoinschool",
+      "name": "География в школе",
+      "country": "ru",
+      "topic": "exam",
+      "subjects": [
+        "geo"
+      ],
+      "evidence": "https://t.me/geoinschool"
+    },
+    {
+      "username": "brainflexchat",
+      "name": "Онлайн-школа BrainFlex. Подготовка к ЕГЭ",
+      "country": "ru",
+      "topic": "exam",
+      "subjects": [
+        "math",
+        "russian"
+      ],
+      "evidence": "https://t.me/brainflexchat"
+    },
+    {
+      "username": "grammatikasnulya",
+      "name": "ГРАММАТИКА с нуля",
+      "country": null,
+      "topic": "exam",
+      "subjects": [
+        "russian"
+      ],
+      "evidence": "https://t.me/grammatikasnulya"
+    },
+    {
+      "username": "vba_chat",
+      "name": "Обучение VBA",
+      "country": null,
+      "topic": "exam",
+      "subjects": [
+        "cs"
+      ],
+      "evidence": "https://t.me/vba_chat"
+    },
+    {
+      "username": "chemistryeasyru",
+      "name": "Чатик «Химия – Просто»",
+      "country": null,
+      "topic": "exam",
+      "subjects": [
+        "chem"
+      ],
+      "evidence": "https://t.me/chemistryeasyru"
+    },
+    {
+      "username": "stopointschat",
+      "name": "100балльный || чат",
+      "country": "ru",
+      "topic": "exam",
+      "subjects": [],
+      "evidence": "https://t.me/stopointschat"
+    },
+    {
+      "username": "chessinschools",
+      "name": "Шахматы в школах",
+      "country": null,
+      "topic": "exam",
+      "subjects": [
+        "chess"
+      ],
+      "evidence": "https://t.me/chessinschools"
+    },
+    {
+      "username": "typ_math_chat",
+      "name": "Математический чат",
+      "country": null,
+      "topic": "exam",
+      "subjects": [
+        "math"
+      ],
+      "evidence": "https://t.me/typ_math_chat"
+    },
+    {
+      "username": "akintsev_italian",
+      "name": "Итальянский язык",
+      "country": null,
+      "topic": "exam",
+      "subjects": [
+        "languages"
+      ],
+      "evidence": "https://t.me/akintsev_italian"
+    },
+    {
+      "username": "satprepare_chat",
+      "name": "Готовимся к SAT/поступлению вместе !",
+      "country": null,
+      "topic": "exam",
+      "subjects": [
+        "sat"
+      ],
+      "evidence": "https://t.me/satprepare_chat"
+    },
+    {
+      "username": "csca_math_exam",
+      "name": "CSСA math exam",
+      "country": null,
+      "topic": "exam",
+      "subjects": [
+        "math",
+        "physics"
+      ],
+      "evidence": "https://t.me/csca_math_exam"
+    },
+    {
+      "username": "higher_math",
+      "name": "higher.math",
+      "country": null,
+      "topic": "exam",
+      "subjects": [
+        "math"
+      ],
+      "evidence": "https://t.me/higher_math"
+    },
+    {
+      "username": "webcaegechat",
+      "name": "Чатиус ботаем ЕГЭ webcaege.ru",
+      "country": "ru",
+      "topic": "exam",
+      "subjects": [],
+      "evidence": "https://t.me/webcaegechat"
+    },
+    {
+      "username": "guitar_chat",
+      "name": "🔥 Гитара с нуля / гитарный чат",
+      "country": null,
+      "topic": "exam",
+      "subjects": [
+        "music"
+      ],
+      "evidence": "https://t.me/guitar_chat"
+    },
+    {
+      "username": "rustiliC1attestatsiya",
+      "name": "С1 РУДН. ГЕРЦЕН. Любим Изучать Русский Язык. Аттестация",
+      "country": null,
+      "topic": "exam",
+      "subjects": [
+        "russian"
+      ],
+      "evidence": "https://t.me/rustiliC1attestatsiya"
+    },
+    {
+      "username": "chatlogopedov",
+      "name": "Спроси логопеда",
+      "country": null,
+      "topic": "exam",
+      "subjects": [
+        "speech"
+      ],
+      "evidence": "https://t.me/chatlogopedov"
+    },
+    {
+      "username": "comput_math",
+      "name": "comput.math",
+      "country": null,
+      "topic": "exam",
+      "subjects": [
+        "math"
+      ],
+      "evidence": "https://t.me/comput_math"
+    },
+    {
+      "username": "GUTAPA",
+      "name": "ЧАТ | Гитара | Аккорды",
+      "country": null,
+      "topic": "exam",
+      "subjects": [
+        "music"
+      ],
+      "evidence": "https://t.me/GUTAPA"
+    },
+    {
+      "username": "globalee_phys_chat",
+      "name": "Физика. Global_EE. Чат",
+      "country": null,
+      "topic": "exam",
+      "subjects": [
+        "physics"
+      ],
+      "evidence": "https://t.me/globalee_phys_chat"
+    },
+    {
+      "username": "fizika_community",
+      "name": "Физика - совместное решение задач",
+      "country": null,
+      "topic": "exam",
+      "subjects": [
+        "physics"
+      ],
+      "evidence": "https://t.me/fizika_community"
+    },
+    {
+      "username": "solomaha_pro_students",
+      "name": "Solomaha Production - Ученики",
+      "country": null,
+      "topic": "exam",
+      "subjects": [
+        "music"
+      ],
+      "evidence": "https://t.me/solomaha_pro_students"
+    },
+    {
+      "username": "physicss_chat",
+      "name": "Чат с физиками, бро",
+      "country": null,
+      "topic": "exam",
+      "subjects": [
+        "physics"
+      ],
+      "evidence": "https://t.me/physicss_chat"
+    },
+    {
+      "username": "starter_math",
+      "name": "Starter Math",
+      "country": null,
+      "topic": "exam",
+      "subjects": [
+        "math"
+      ],
+      "evidence": "https://t.me/starter_math"
+    },
+    {
+      "username": "ptnlab_chat",
+      "name": "Python lab ЧАТ",
+      "country": null,
+      "topic": "exam",
+      "subjects": [
+        "cs"
+      ],
+      "evidence": "https://t.me/ptnlab_chat"
+    },
+    {
+      "username": "EngInPhrasesChat",
+      "name": "EngInPhrases чат",
+      "country": null,
+      "topic": "exam",
+      "subjects": [
+        "english"
+      ],
+      "evidence": "https://t.me/EngInPhrasesChat"
+    },
+    {
+      "username": "matemaks",
+      "name": "Математика и наставничество с Максимом Долговым",
+      "country": null,
+      "topic": "exam",
+      "subjects": [
+        "math"
+      ],
+      "evidence": "https://t.me/matemaks"
+    },
+    {
+      "username": "biotg_chat",
+      "name": "BIOLOGY | БИОЛОГИЯ - ЧАТ",
+      "country": null,
+      "topic": "exam",
+      "subjects": [
+        "bio"
+      ],
+      "evidence": "https://t.me/biotg_chat"
+    },
+    {
+      "username": "rustili_test",
+      "name": "Русский язык и литература для всех!",
+      "country": null,
+      "topic": "exam",
+      "subjects": [
+        "literature",
+        "russian"
+      ],
+      "evidence": "https://t.me/rustili_test"
+    },
+    {
+      "username": "tbilisi_math",
+      "name": "Математика в Тбилиси",
+      "country": "ge",
+      "topic": "exam",
+      "subjects": [
+        "math"
+      ],
+      "evidence": "https://t.me/tbilisi_math"
+    },
+    {
+      "username": "bioctege",
+      "name": "Биология (ЦТ и ЕГЭ) 🍀",
+      "country": null,
+      "topic": "exam",
+      "subjects": [
+        "bio"
+      ],
+      "evidence": "https://t.me/bioctege"
+    }
+  ],
+  "exchange_groups": [
+    {
+      "username": "tolkopod",
+      "name": "Только по делу (предложения учеников)",
+      "country": null,
+      "topic": "exchange",
+      "subjects": [],
+      "evidence": "https://t.me/tolkopod"
+    }
+  ]
+}

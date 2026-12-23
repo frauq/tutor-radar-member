@@ -20,6 +20,7 @@ from aiogram.utils.token import TokenValidationError
 from dotenv import dotenv_values
 
 from classifier import decision
+from source_policy import excluded_title
 from max_source import MaxSource
 from setup_menu import setup_dispatcher, lead_card
 from social import SocialMessage, Source, SourceError, load_sources
@@ -75,8 +76,12 @@ class Radar:
         """)
 
     def scoped(self, src, username=None):
+        if excluded_title(src.name):
+            return None
         label = (username or src.identifier) if src.platform == "telegram" else src.name
         meta = self.metadata.get(src.platform + ":" + normal(label), {})
+        if meta.get("topic")=="parents":
+            return None
         if self.topic and meta.get('topic') != self.topic:
             return None
         if self.query and not any(self.query in normal(name) for name in (src.name, *meta.get("names",[]))):
@@ -219,7 +224,8 @@ class ApiReader:
                 except SourceError as error:
                     self.discovery_error = True
                     logging.warning("MAX · нет подтверждения группы. %s", error)
-        return self.known | self.manual
+        return {key:src for key,src in (self.known | self.manual).items()
+                if self.radar.scoped(src) is not None}
 
     async def scan(self, check=False):
         r = self.radar
@@ -363,7 +369,7 @@ async def run(root, settings, mode):
     if not vk and not mx and allowed == set():
         raise ConfigError("Все источники выключены.")
     topic = settings.get("CHAT_TOPIC","")
-    if topic not in ("","parents","tutoring","exam","exchange"):
+    if topic not in ("","tutoring","exam","exchange"):
         raise ConfigError("Проверьте CHAT_TOPIC.")
     data = Path(settings.get("RADAR_DATA") or root/"data")
     data.mkdir(mode=0o700,parents=True,exist_ok=True)

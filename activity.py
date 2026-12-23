@@ -4,17 +4,12 @@ import re
 import time
 
 from classifier import decision
+from source_policy import topic_for
 from store import отпечаток
 
 
 WINDOW = 7 * 86400
 INVITE = re.compile(r"(?<![\w/])https://(?:vk\.me|max\.ru)/join/[A-Za-z0-9_+/=-]{15,140}(?=[.,!?»)\]]*(?:$|\s))")
-TOPIC_PATTERNS = (
-    ("exchange", re.compile(r"\bобмен\w*\s+(?:учениками|заявками|занятиями)|переда\w*\s+ученик",re.I)),
-    ("exam", re.compile(r"\b(?:[ео]гэ|гиа|впр)\b|олимпиад|подготовк\w*.{0,16}экзамен",re.I)),
-    ("tutoring", re.compile(r"репетитор|частн\w+\s+(?:урок|преподавател)|индивидуальн\w+\s+занят",re.I)),
-    ("parents", re.compile(r"\b(?:родител|школ|гимнази|лице[йяеи]|ученик|мамочк|мамы\b|папы\b)",re.I)),
-)
 PROMO = re.compile(
     r"набираю|записывайтесь|скидк|промокод|заработ|распродаж|продаж|прода[её]м|ваканси|реклам|подпис"
     r"|\bплатн|оплат|плат[её]ж|взнос|стоимост|комисси|₽|\d\s*(?:руб|р\.|р\b|[$€])"
@@ -34,10 +29,9 @@ def recommended_links(text):
         if len(urls)!=1:
             continue
         context=INVITE.sub(" ",line)
-        for topic,pattern in TOPIC_PATTERNS:
-            if pattern.search(context):
-                yield urls[0],topic
-                break
+        topic=topic_for(context)
+        if topic:
+            yield urls[0],topic
 
 
 def profile_key(profile):
@@ -83,7 +77,7 @@ class Activity:
         now=int(time.time() if now is None else now)
         known={r["url"] for r in rows}
         results=self.db.execute("""SELECT url, COUNT(DISTINCT chat), COUNT(DISTINCT fingerprint)
-            FROM suggestions WHERE stamp>? AND stamp<=? AND (?=0 OR topic IS NOT NULL)
+            FROM suggestions WHERE stamp>? AND stamp<=? AND (topic IN ('tutoring','exam','exchange') OR (?=0 AND topic IS NULL))
             GROUP BY url ORDER BY 2 DESC,3 DESC,url""", (now-WINDOW,now,automatic))
         found=[]
         for url,groups,mentions in results:
@@ -92,7 +86,7 @@ class Activity:
                 if automatic:
                     # Одна ссылка может встречаться в нескольких разных контекстах.
                     row["topic"]=self.db.execute("""SELECT topic FROM suggestions
-                        WHERE url=? AND stamp>? AND stamp<=? AND topic IS NOT NULL
+                        WHERE url=? AND stamp>? AND stamp<=? AND topic IN ('tutoring','exam','exchange')
                         GROUP BY topic ORDER BY COUNT(DISTINCT chat) DESC,
                         COUNT(DISTINCT fingerprint) DESC, MAX(stamp) DESC, topic LIMIT 1""",
                         (url,now-WINDOW,now)).fetchone()[0]

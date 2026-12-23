@@ -46,7 +46,7 @@ def fixture(i,*,vk_count=19):
 
 
 async def bench(root, *, paced=False):
-    pairs=[fixture(i,vk_count=25) for i in range(1,53)]
+    pairs=[fixture(i,vk_count=27) for i in range(1,46)]
     groups=[g for g,_ in pairs]
     html={c.url:body for c,body in pairs}
     delivered=[]
@@ -70,16 +70,16 @@ async def bench(root, *, paced=False):
                 await ctx.route("**/*",reply)
                 page=await single_tab(ctx)
                 stats=await scan.cycle(page)
-                assert stats["vk"]["read"]==25 and stats["max"]["read"]==27
-                assert stats["vk"]["texts"]+stats["max"]["texts"]==5200
-                assert len(events)==52 and max(events)==1
+                assert stats["vk"]["read"]==27 and stats["max"]["read"]==18
+                assert stats["vk"]["texts"]+stats["max"]["texts"]==4500
+                assert len(events)==45 and max(events)==1
                 n=radar.pending()
-                assert n==(52 if iteration==1 else 0)
+                assert n==(45 if iteration==1 else 0)
                 while await radar.send_one(sink):
                     pass
-                print(f"cycle={iteration}, tabs={max(events)}, groups=52, texts=5200, selected={n}, "
+                print(f"cycle={iteration}, tabs={max(events)}, groups=45, texts=4500, selected={n}, "
                       f"seconds={stats['seconds']}",flush=True)
-        assert len(set(delivered))==len(delivered)==52
+        assert len(set(delivered))==len(delivered)==45
         print("Offline HTML fixture. No live accounts or message delivery.",flush=True)
 
 
